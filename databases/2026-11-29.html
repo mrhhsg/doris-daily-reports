@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="digest-sha256" content="4b09848052b0d26e4514dc62083d240704d5dcd2fc2354b951463d6304ab571c"><title>DuckDB / ClickHouse / StarRocks 聚焦日报｜2026-11-29（北京时间）</title><style>*{box-sizing:border-box}body{margin:0;background:#f7f6f2;color:#202b36;font:17px/1.9 -apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif}main{max-width:940px;margin:52px auto;padding:0 28px 64px}a{color:#126a70;text-decoration:none;overflow-wrap:anywhere}a:hover{text-decoration:underline}nav,.meta,footer{font-size:14px;color:#64717b}header{border-bottom:1px solid #d7dedb;padding-bottom:24px;margin-bottom:32px}h1{font-size:clamp(27px,5vw,39px);line-height:1.4;letter-spacing:-.03em}h2{font-size:25px;margin-top:42px}h3{font-size:20px;margin-top:30px}p{overflow-wrap:anywhere}ul{padding-left:24px}li{margin:10px 0}.card{background:white;border:1px solid #dde3df;border-radius:14px;padding:24px 28px;margin:20px 0}.tag{font-size:12px;letter-spacing:.15em;color:#126a70}footer{border-top:1px solid #d7dedb;margin-top:48px;padding-top:20px}@media(max-width:600px){main{margin:24px auto;padding:0 18px 40px}.card{padding:18px}body{font-size:16px}}code{font:0.88em/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#e9efeb;border-radius:4px;padding:2px 5px;overflow-wrap:anywhere}pre{background:#edf1ee;border:1px solid #d7dedb;border-radius:8px;padding:16px;overflow-x:auto;line-height:1.6}pre code{background:transparent;padding:0;white-space:pre;overflow-wrap:normal}.table-scroll{max-width:100%;overflow-x:auto;margin:24px 0}table{border-collapse:collapse;width:100%;min-width:640px;font-size:15px;line-height:1.6;background:white}th,td{border:1px solid #d7dedb;padding:10px 14px;text-align:left;vertical-align:top}th{background:#e9efeb;font-weight:600}tbody tr:nth-child(even){background:#f6f8f6}blockquote{margin:20px 0;padding:0 20px;border-left:3px solid #b7cdc6;color:#53636d}li{margin:6px 0}hr{border:0;border-top:1px solid #d7dedb;margin:32px 0}
+html{scroll-behavior:smooth}
+.reading-layout{max-width:1240px;margin:52px auto;display:grid;grid-template-columns:250px minmax(0,1fr);gap:40px;padding:0 28px}
+.reading-layout main{min-width:0;width:100%;margin:0;padding:0 0 64px}
+.toc-sidebar{align-self:start;position:sticky;top:24px;max-height:calc(100dvh - 48px);overflow-y:auto;overscroll-behavior:contain;padding:4px 16px 16px 0;border-right:1px solid #d7dedb;scrollbar-width:thin}
+.toc-title{font-size:13px;font-weight:700;letter-spacing:.12em;color:#64717b;margin:0 0 12px}
+.toc-nav{font-size:13px;line-height:1.6}.toc-nav ol{list-style:none;margin:10px 0 0;padding:0}
+.toc-nav li{margin:2px 0}.toc-nav a{display:block;padding:5px 8px;border-radius:5px;color:#53636d}
+.toc-nav a:hover,.toc-nav a:focus-visible{background:#e5efea;color:#126a70;text-decoration:none}
+.toc-nav .toc-level-2>a{font-weight:650;color:#202b36;margin-top:10px}
+.toc-nav .toc-level-3>a{padding-left:18px}.toc-nav .toc-level-4>a{padding-left:28px;font-size:12px;color:#64717b}
+.toc-mobile{display:none}.pr-title{font-weight:600;margin-top:28px}
+main [id]{scroll-margin-top:24px}main [id]:target{background:#e5efea;border-radius:5px}
+@media(max-width:1050px){
+ .reading-layout{display:block;max-width:940px}.toc-sidebar{display:none}
+ .toc-mobile{display:block;border:1px solid #d7dedb;border-radius:10px;margin:24px 0 32px;padding:12px 16px;background:#fff}
+ .toc-mobile summary{cursor:pointer;font-size:15px;font-weight:600;color:#126a70}
+ .toc-mobile .toc-nav{max-height:55dvh;overflow-y:auto;overscroll-behavior:contain;margin-top:12px}
+}
+@media(max-width:600px){.reading-layout{margin:24px auto;padding:0 18px}.reading-layout main{padding-bottom:40px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body><div class="reading-layout"><aside class="toc-sidebar"><p class="toc-title">本文目录</p><nav class="toc-nav" aria-label="本文目录"><a href="#digest-title">↑ 返回开篇</a><ol><li class="toc-level-2"><a href="#digest-section-1">摘要</a></li><li class="toc-level-2"><a href="#digest-section-2">范围与证据</a></li><li class="toc-level-2"><a href="#digest-section-3">DuckDB</a></li><li class="toc-level-2"><a href="#digest-section-4">ClickHouse</a></li><li class="toc-level-3"><a href="#digest-section-5">性能优化</a></li><li class="toc-level-4"><a href="#digest-pr-clickhouse-133919">PR #133919｜主线 / master</a></li><li class="toc-level-4"><a href="#digest-pr-clickhouse-135150">PR #135150｜主线 / master</a></li><li class="toc-level-4"><a href="#digest-pr-clickhouse-131728">PR #131728｜主线 / master</a></li><li class="toc-level-4"><a href="#digest-pr-clickhouse-135046">PR #135046｜主线 / master</a></li><li class="toc-level-4"><a href="#digest-pr-clickhouse-135170">PR #135170｜主线 / master</a></li><li class="toc-level-4"><a href="#digest-pr-clickhouse-134522">PR #134522｜主线 / master</a></li><li class="toc-level-4"><a href="#digest-pr-clickhouse-135154">PR #135154｜主线 / master</a></li><li class="toc-level-4"><a href="#digest-pr-clickhouse-133869">PR #133869｜主线 / master</a></li><li class="toc-level-4"><a href="#digest-pr-clickhouse-135279">PR #135279｜主线 / master</a></li><li class="toc-level-2"><a href="#digest-section-15">StarRocks</a></li></ol></nav></aside><main><nav><a href="../index.html">← 日报归档</a> · <a href="2026-11-29.md">Markdown</a></nav><header><div class="tag">DAILY DIGEST</div><h1 id="digest-title">DuckDB / ClickHouse / StarRocks 聚焦日报｜2026-11-29（北京时间）</h1><div class="meta">北京时间 2026-11-29</div></header><details class="toc-mobile"><summary>本文目录</summary><nav class="toc-nav" aria-label="本文目录"><a href="#digest-title">↑ 返回开篇</a><ol><li class="toc-level-2"><a href="#digest-section-1">摘要</a></li><li class="toc-level-2"><a href="#digest-section-2">范围与证据</a></li><li class="toc-level-2"><a href="#digest-section-3">DuckDB</a></li><li class="toc-level-2"><a href="#digest-section-4">ClickHouse</a></li><li class="toc-level-3"><a href="#digest-section-5">性能优化</a></li><li class="toc-level-4"><a href="#digest-pr-clickhouse-133919">PR #133919｜主线 / master</a></li><li class="toc-level-4"><a href="#digest-pr-clickhouse-135150">PR #135150｜主线 / master</a></li><li class="toc-level-4"><a href="#digest-pr-clickhouse-131728">PR #131728｜主线 / master</a></li><li class="toc-level-4"><a href="#digest-pr-clickhouse-135046">PR #135046｜主线 / master</a></li><li class="toc-level-4"><a href="#digest-pr-clickhouse-135170">PR #135170｜主线 / master</a></li><li class="toc-level-4"><a href="#digest-pr-clickhouse-134522">PR #134522｜主线 / master</a></li><li class="toc-level-4"><a href="#digest-pr-clickhouse-135154">PR #135154｜主线 / master</a></li><li class="toc-level-4"><a href="#digest-pr-clickhouse-133869">PR #133869｜主线 / master</a></li><li class="toc-level-4"><a href="#digest-pr-clickhouse-135279">PR #135279｜主线 / master</a></li><li class="toc-level-2"><a href="#digest-section-15">StarRocks</a></li></ol></nav></details><h2 id="digest-section-1">摘要</h2>
+<p>2026-11-29（北京时间）三库聚焦更新：筛选后 9 项，只关注性能优化、重大新功能及有官方明确修复证据的安全修复。合并记录不等于已发布；回移与原始改动关联展示，正式发布和预发布以官方公告为准。分类统计：安全修复 0 项、性能优化 9 项、重大新功能 0 项。</p>
+<p>DuckDB：当日所检查官方来源未发现符合筛选边界的更新。</p>
+<p>ClickHouse：为滑动窗口上的聚合函数引入双栈滑动聚合算法，优化窗口移动过程中的聚合执行路径，支持更快地执行滑动窗口聚合计算。</p>
+<p>StarRocks：当日所检查官方来源未发现符合筛选边界的更新。</p>
+<h2 id="digest-section-2">范围与证据</h2>
+<p>统计前一完整自然日：PR 按实际 merged_at；Release 与公开安全公告按 published_at。公开安全公告不覆盖未披露漏洞；GitHub Releases 不包含仅有 tag 或独立官网文章。模型仅依据标题与正文，未读取完整 diff；性能适用条件以所链官方证据为准。</p>
+<h2 id="digest-section-3">DuckDB</h2>
+<p>来源读取成功：2 条已合并 PR、0 条发布公告、0 条公开安全公告；开发默认分支 main。</p>
+<p>当日未发现符合性能优化、重大新功能或官方已确认安全修复边界的更新；不列普通功能、小修复、CI 或文档变化。</p>
+<h2 id="digest-section-4">ClickHouse</h2>
+<p>来源读取成功：82 条已合并 PR、4 条发布公告、0 条公开安全公告；开发默认分支 master。</p>
+<h3 id="digest-section-5">性能优化</h3>
+<p class="pr-title" id="digest-pr-clickhouse-133919"><a href="https://github.com/ClickHouse/ClickHouse/pull/133919" rel="noreferrer">PR #133919｜主线 / master</a></p>
+<p>为滑动窗口上的聚合函数引入双栈滑动聚合算法，优化窗口移动过程中的聚合执行路径，支持更快地执行滑动窗口聚合计算。</p>
+<p>重要性与适用范围：适用于使用滑动窗口执行聚合函数的查询，优化对象是窗口聚合的运行时计算，而非基准或测试维护；来源未提供具体工作负载下的量化收益。</p>
+<p>官方原文证据（保留基准及适用条件）：</p>
+<h3>Changelog category (leave one):</h3>
+<ul>
+<li>Performance Improvement</li>
+</ul>
+<h3>Changelog entry (a <a href="https://github.com/ClickHouse/ClickHouse/blob/master/docs/changelog_entry_guidelines.md" rel="noreferrer">user-readable short description</a> of the changes that goes into CHANGELOG.md):</h3>
+<p>This patch supports fast execution of aggregate functions over sliding windows.</p>
+<p>Implementation of the <code>Low-Latency Sliding-Window Aggregation in Worst-Case Constant Time</code> Two-stack approach.</p>
+<hr />
+<p>状态：本日已合并；除下列明确发布证据外，未确认已进入发布版。</p>
+<p><a href="https://github.com/ClickHouse/ClickHouse/pull/133919" rel="noreferrer">本日合并 PR #133919｜主线 / master｜2026-11-28T17:24:32Z</a></p>
+<p class="pr-title" id="digest-pr-clickhouse-135150"><a href="https://github.com/ClickHouse/ClickHouse/pull/135150" rel="noreferrer">PR #135150｜主线 / master</a></p>
+<p>优化 partial_merge 连接的左侧数据块排序：仅在开始处理该块时按连接键排序，结果分块后继续处理同一左侧块时不再重复排序。</p>
+<p>重要性与适用范围：适用于使用部分归并连接且单个左侧块的连接结果超过 max_joined_block_size_rows 的查询，可避免每次继续生成结果块都重排整个左侧块，减少冗余排序开销。</p>
+<p>官方原文证据（保留基准及适用条件）：<br />
+Related: https://github.com/ClickHouse/ClickHouse/pull/123890</p>
+<p><code>MergeJoin::joinBlock</code> sorts the left block by the join keys before it joins it. When the result of a left block exceeds <code>max_joined_block_size_rows</code>, the join returns a part of the result and is called again with the same block and a position in it. The block is already sorted then, but every such call sorted the whole block once more.</p>
+<p>So a left block that is slightly larger than <code>max_joined_block_size_rows</code> (65409 by default) is sorted twice, and a join whose result is many times larger than its left block sorts the block once per block of the result. This change sorts the block only in the call that starts it.</p>
+<p>状态：本日已合并；除下列明确发布证据外，未确认已进入发布版。</p>
+<p><a href="https://github.com/ClickHouse/ClickHouse/pull/135150" rel="noreferrer">本日合并 PR #135150｜主线 / master｜2026-11-28T18:15:03Z</a></p>
+<p class="pr-title" id="digest-pr-clickhouse-131728"><a href="https://github.com/ClickHouse/ClickHouse/pull/131728" rel="noreferrer">PR #131728｜主线 / master</a></p>
+<p>调整 LDAPAccessStorage 的只读查询路径，不再获取 LDAP 网络操作期间持有的互斥锁，使用户目录查询无需等待无关的 LDAP 登录完成。</p>
+<p>重要性与适用范围：适用于配置 LDAP 用户目录且查询与登录并发发生的场景，可减少 LDAP 网络操作对只读目录查询的锁阻塞；来源未提供量化性能收益。</p>
+<p>官方原文证据（保留基准及适用条件）：</p>
+<ul>
+<li>the read-only methods of <code>LDAPAccessStorage</code> no longer lock the mutex which is held during LDAP network operations, so these lookups do not wait for unrelated LDAP logins;</li>
+<li><code>AccessControl::insertUnlocked</code> checks other directories for a name collision when the destination storage is chosen implicitly too.</li>
+<li><code>CREATE ... OR REPLACE</code> replaces only an entity of the destination directory, and is refused if another directory has the name;</li>
+</ul>
+<p>状态：本日已合并；除下列明确发布证据外，未确认已进入发布版。</p>
+<p><a href="https://github.com/ClickHouse/ClickHouse/pull/131728" rel="noreferrer">本日合并 PR #131728｜主线 / master｜2026-11-28T18:22:46Z</a></p>
+<p class="pr-title" id="digest-pr-clickhouse-135046"><a href="https://github.com/ClickHouse/ClickHouse/pull/135046" rel="noreferrer">PR #135046｜主线 / master</a></p>
+<p>assignCentroid 对同时含 level 和 parent 列的字典采用两级搜索：先比较全部粗粒度质心，再仅搜索最近的16个粗粒度质心下的叶质心，以近似结果减少逐向量的质心比较量。</p>
+<p>重要性与适用范围：适用于使用分层质心字典的向量归类场景，可避免穷举全部叶质心，但结果变为近似值，需评估精度要求；不含这两列的字典仍使用穷举搜索。</p>
+<p>官方原文证据（保留基准及适用条件）：<br />
+<code>assignCentroid(vec, 'dictionary')</code> searches in two levels when the dictionary has the columns <code>level</code> and <code>parent</code>: it compares the vector with every coarse centroid (<code>level</code> 1), then only with the leaf centroids (<code>level</code> 0) under the 16 nearest coarse ones. The result is approximate, and the search is about 5 times faster with 65536 leaf centroids under 256 coarse ones. Dictionaries without these columns are still searched exhaustively.</p>
+<h3>Description</h3>
+<p>状态：本日已合并；除下列明确发布证据外，未确认已进入发布版。</p>
+<p><a href="https://github.com/ClickHouse/ClickHouse/pull/135046" rel="noreferrer">本日合并 PR #135046｜主线 / master｜2026-11-28T18:22:46Z</a></p>
+<p class="pr-title" id="digest-pr-clickhouse-135170"><a href="https://github.com/ClickHouse/ClickHouse/pull/135170" rel="noreferrer">PR #135170｜主线 / master</a></p>
+<p>通过链接脚本将 clickhouse 二进制的代码段起始地址固定为 2 MiB 对齐，避免只读数据大小变化改变代码相对边界的位置，减少与查询代码本身无关的运行时性能波动。</p>
+<p>重要性与适用范围：适用于使用 lld 链接的 x86_64 和 AArch64 二进制，不覆盖 sanitizer 和覆盖率构建。此改动稳定代码布局而非普遍加速，部分查询可能变慢，代码段内部变更仍会移动后续代码。</p>
+<p>官方原文证据（保留基准及适用条件）：<br />
+| ratio | 1.168 | 1.015 |</p>
+<p>A linker script with <code>INSERT</code> (<code>programs/text_alignment.ld</code>) puts an empty executable section (<code>programs/text_alignment.S</code>) in front of <code>.text</code> at an address aligned to 2 MiB, and <code>.text</code> starts at the same address. Only the address space is padded: the file offset and the alignment of the segment do not change, and the file grows by 80 bytes. It is done for the <code>clickhouse</code> binary only, with <code>lld</code>, on x86_64 and AArch64, not in sanitizer and coverage builds.</p>
+<p>Checked by relinking an AArch64 build (static, musl, without LTO): <code>.text</code> moves from 0xa3c0000 to 0xa400000 with the same file offset; with 0x1e0000 more bytes of read-only data it is at 0xa600000 with the script and at 0xa5a0000 without; the binary gives the same output for a set of queries and the same symbolized stack trace, and it runs after the <code>objcopy</code> and <code>strip</code> steps of <code>clickhouse_split_debug_symbols</code>.</p>
+<p>What this does not do, and what to expect:</p>
+<ul>
+<li>It fixes the placement of the start of the code. A change inside <code>.text</code> still moves the code after it.</li>
+<li>This pull request moves all the code relative to <code>master</code> once, so its own performance comparison will show shifts in both directions. The aligned placement is about 2% slower for this query than the placement <code>master</code> happens to have today.</li>
+</ul>
+<p>状态：本日已合并；除下列明确发布证据外，未确认已进入发布版。</p>
+<p><a href="https://github.com/ClickHouse/ClickHouse/pull/135170" rel="noreferrer">本日合并 PR #135170｜主线 / master｜2026-11-28T18:32:32Z</a></p>
+<p class="pr-title" id="digest-pr-clickhouse-134522"><a href="https://github.com/ClickHouse/ClickHouse/pull/134522" rel="noreferrer">PR #134522｜主线 / master</a></p>
+<p>LogicalExpressionOptimizerPass 改为仅缓存被多个子句共享的表达式节点，并在第二个访问器运行前销毁首个访问器，减少查询规划中的无效内存分配与引用计数更新。</p>
+<p>重要性与适用范围：优化针对大型表达式树查询的规划阶段，例如 ClickBench Q29；单引用节点不再承担无用缓存开销，共享节点仍保留重写结果复用机制，不代表查询执行阶段整体提速。</p>
+<p>官方原文证据（保留基准及适用条件）：</p>
+<ul>
+<li>Performance Improvement</li>
+</ul>
+<h3>Changelog entry (a <a href="https://github.com/ClickHouse/ClickHouse/blob/master/docs/changelog_entry_guidelines.md" rel="noreferrer">user-readable short description</a> of the changes that goes into CHANGELOG.md):</h3>
+<p>Faster planning of queries with large expression trees, such as ClickBench Q29: <code>LogicalExpressionOptimizerPass</code> now records only the nodes shared by several clauses instead of every node it visits. <code>EXPLAIN PLAN</code> of Q29 takes 2.7% fewer CPU cycles.</p>
+<h3>Description</h3>
+<p><code>LogicalExpressionOptimizerVisitor::leaveImpl</code> inserted every visited node into <code>visited_nodes</code>, and the pass runs two visitors. Each entry costs an allocation and reference-count updates; a single-reference node's entry is never read.</p>
+<p>The memo (#123925) is for nodes the identifier resolve cache puts into several slots (an alias reused in several clauses): the first visit rewrites the node and <code>needChildVisit</code> points the other slots at the result. A node whose <code>use_count()</code> is 1 when it is left is in no other slot, so it is never presented again. Now only nodes with <code>use_count() &gt; 1</code>, read before the rewrite, get an entry, and the first visitor is destroyed before the second: its caches held every node below an <code>and</code>, making t</p>
+<p>状态：本日已合并；除下列明确发布证据外，未确认已进入发布版。</p>
+<p><a href="https://github.com/ClickHouse/ClickHouse/pull/134522" rel="noreferrer">本日合并 PR #134522｜主线 / master｜2026-11-28T18:36:41Z</a></p>
+<p class="pr-title" id="digest-pr-clickhouse-135154"><a href="https://github.com/ClickHouse/ClickHouse/pull/135154" rel="noreferrer">PR #135154｜主线 / master</a></p>
+<p>为 ZooKeeper 节点消失等待改用每次调用独立的监听回调，同次调用的轮询仍共享回调，避免按路径向会话缓存永久累积条目，并使重复等待及时由监听唤醒。</p>
+<p>重要性与适用范围：适用于长期 Keeper 会话中等待大量不同路径，以及零拷贝数据片段移动等重复等待场景，可减少缓存滞留和轮询等待；代价是节点持续存在时每次重新等待都会注册回调，直至节点变化或删除后释放。</p>
+<p>官方原文证据（保留基准及适用条件）：<br />
+tead of by the next one-second poll.</p>
+<h3>Description</h3>
+<p>Closes: https://github.com/ClickHouse/ClickHouse/issues/135030<br />
+Related: https://github.com/ClickHouse/ClickHouse/pull/86660</p>
+<p>Since #86660, <code>ZooKeeper::waitForDisappear</code> gets its watch from <code>createWatchFromRawCallback(&quot;ZooKeeper::waitForDisappear::&quot; + path, ...)</code>. That cache keeps the first callback created for an id for the whole session, but this callback captures the state of the call that created it. So a later or concurrent wait on the same path is never woken by the watch: it notices the removal only on the next 1 s poll, and misses a node that is removed and recreated within one poll. Every waited path also leaves a permanent entry in the session's watch map (measured: about 255 bytes per path, none with this change).</p>
+<p>Change: the callback is created once per call, before the poll loop. All <code>get</code> requests of one call still share it, so the poll iterations are still deduplicated as #86660 intended, and nothing is put into the session cache. The price: a caller that re-waits a node that stays (the zero-copy move loop, every 3 s while another replica holds the lock) now has one callback registered per call instead of one per path; all of them are released when the node changes or is removed.</p>
+<p>状态：本日已合并；除下列明确发布证据外，未确认已进入发布版。</p>
+<p><a href="https://github.com/ClickHouse/ClickHouse/pull/135154" rel="noreferrer">本日合并 PR #135154｜主线 / master｜2026-11-28T18:36:41Z</a></p>
+<p class="pr-title" id="digest-pr-clickhouse-133869"><a href="https://github.com/ClickHouse/ClickHouse/pull/133869" rel="noreferrer">PR #133869｜主线 / master</a></p>
+<p>索引分析中受 max_threads_for_indexes 控制的线程改为从 ConcurrencyControl 或工作负载调度器获取 CPU 槽位，采用与流水线执行器一致的资源分配方式。</p>
+<p>重要性与适用范围：该改动将索引分析线程纳入统一的 CPU 并发资源管理，适用于需要协调索引分析与查询执行资源的负载；优化重点是调度与资源竞争控制，未提供量化性能收益。</p>
+<p>官方原文证据（保留基准及适用条件）：</p>
+<h3>Changelog category (leave one):</h3>
+<ul>
+<li>Performance Improvement</li>
+</ul>
+<h3>Changelog entry (a <a href="https://github.com/ClickHouse/ClickHouse/blob/master/docs/changelog_entry_guidelines.md" rel="noreferrer">user-readable short description</a> of the changes that goes into CHANGELOG.md):</h3>
+<p>Use CPU slots for index analysis threads</p>
+<p>Threads of <code>max_threads_for_indexes</code> now take CPU slots from <code>ConcurrencyControl</code> or the workload scheduler, like the pipeline executor (<code>allocateCPUSlots</code>, moved out of <code>PipelineExecutor</code>).</p>
+<p>状态：本日已合并；除下列明确发布证据外，未确认已进入发布版。</p>
+<p><a href="https://github.com/ClickHouse/ClickHouse/pull/133869" rel="noreferrer">本日合并 PR #133869｜主线 / master｜2026-11-29T12:28:12Z</a></p>
+<p class="pr-title" id="digest-pr-clickhouse-135279"><a href="https://github.com/ClickHouse/ClickHouse/pull/135279" rel="noreferrer">PR #135279｜主线 / master</a></p>
+<p>针对常量列表的 col IN (...) 过滤，新增从使用 array 分词器且无预处理器或后处理器的文本索引精确直读的路径，无需读取原列；带此类过滤的 count() 可仅通过索引完成。</p>
+<p>重要性与适用范围：适用于已配置上述文本索引的常量列表成员判断查询，可避免过滤时读取原列；计数查询还能完全依靠索引执行，减少列数据读取需求，但不适用于带预处理器或后处理器的索引。</p>
+<p>官方原文证据（保留基准及适用条件）：<br />
+A filter <code>col IN (...)</code> with a list of constant values is now answered by an exact direct read from a text index with the <code>array</code> tokenizer (without a preprocessor or postprocessor), without reading the column, like <code>equals</code> and <code>hasAny</code> already were. <code>count()</code> with such a filter is answered from the index alone.</p>
+<p>🤖 Generated with Claude Code (https://claude.com/claude-code)</p>
+<hr />
+<p>状态：本日已合并；除下列明确发布证据外，未确认已进入发布版。</p>
+<p><a href="https://github.com/ClickHouse/ClickHouse/pull/135279" rel="noreferrer">本日合并 PR #135279｜主线 / master｜2026-11-29T15:57:14Z</a></p>
+<p><a href="https://github.com/ClickHouse/ClickHouse/releases/tag/v26.10.17.2-stable" rel="noreferrer">本日官方发布来源：v26.10.17.2-stable（正式发布）</a></p>
+<p><a href="https://github.com/ClickHouse/ClickHouse/releases/tag/v26.8.51.4-lts" rel="noreferrer">本日官方发布来源：v26.8.51.4-lts（正式发布）</a></p>
+<p><a href="https://github.com/ClickHouse/ClickHouse/releases/tag/v26.3.75.5-lts" rel="noreferrer">本日官方发布来源：v26.3.75.5-lts（正式发布）</a></p>
+<p><a href="https://github.com/ClickHouse/ClickHouse/releases/tag/v26.8.50.9-lts" rel="noreferrer">本日官方发布来源：v26.8.50.9-lts（正式发布）</a></p>
+<h2 id="digest-section-15">StarRocks</h2>
+<p>来源读取成功：0 条已合并 PR、0 条发布公告、0 条公开安全公告；开发默认分支 main。</p>
+<p>当日未发现符合性能优化、重大新功能或官方已确认安全修复边界的更新；不列普通功能、小修复、CI 或文档变化。</p>
+<footer>基于开源项目官方公开来源生成的中文日报。合并不等同于已发布，release 回移不作为新增功能。</footer></main></div></body></html>
