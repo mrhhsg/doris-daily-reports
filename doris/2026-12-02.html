@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="digest-sha256" content="b7bad8148e77fda32e1fbe739f812a39c3eb84ebec9d881d6d2df31686a5348d"><title>Apache Doris 合并日报｜2026-12-02（北京时间）</title><style>*{box-sizing:border-box}body{margin:0;background:#f7f6f2;color:#202b36;font:17px/1.9 -apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif}main{max-width:940px;margin:52px auto;padding:0 28px 64px}a{color:#126a70;text-decoration:none;overflow-wrap:anywhere}a:hover{text-decoration:underline}nav,.meta,footer{font-size:14px;color:#64717b}header{border-bottom:1px solid #d7dedb;padding-bottom:24px;margin-bottom:32px}h1{font-size:clamp(27px,5vw,39px);line-height:1.4;letter-spacing:-.03em}h2{font-size:25px;margin-top:42px}h3{font-size:20px;margin-top:30px}p{overflow-wrap:anywhere}ul{padding-left:24px}li{margin:10px 0}.card{background:white;border:1px solid #dde3df;border-radius:14px;padding:24px 28px;margin:20px 0}.tag{font-size:12px;letter-spacing:.15em;color:#126a70}footer{border-top:1px solid #d7dedb;margin-top:48px;padding-top:20px}@media(max-width:600px){main{margin:24px auto;padding:0 18px 40px}.card{padding:18px}body{font-size:16px}}code{font:0.88em/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#e9efeb;border-radius:4px;padding:2px 5px;overflow-wrap:anywhere}pre{background:#edf1ee;border:1px solid #d7dedb;border-radius:8px;padding:16px;overflow-x:auto;line-height:1.6}pre code{background:transparent;padding:0;white-space:pre;overflow-wrap:normal}.table-scroll{max-width:100%;overflow-x:auto;margin:24px 0}table{border-collapse:collapse;width:100%;min-width:640px;font-size:15px;line-height:1.6;background:white}th,td{border:1px solid #d7dedb;padding:10px 14px;text-align:left;vertical-align:top}th{background:#e9efeb;font-weight:600}tbody tr:nth-child(even){background:#f6f8f6}blockquote{margin:20px 0;padding:0 20px;border-left:3px solid #b7cdc6;color:#53636d}li{margin:6px 0}hr{border:0;border-top:1px solid #d7dedb;margin:32px 0}
+html{scroll-behavior:smooth}
+.reading-layout{max-width:1240px;margin:52px auto;display:grid;grid-template-columns:250px minmax(0,1fr);gap:40px;padding:0 28px}
+.reading-layout main{min-width:0;width:100%;margin:0;padding:0 0 64px}
+.toc-sidebar{align-self:start;position:sticky;top:24px;max-height:calc(100dvh - 48px);overflow-y:auto;overscroll-behavior:contain;padding:4px 16px 16px 0;border-right:1px solid #d7dedb;scrollbar-width:thin}
+.toc-title{font-size:13px;font-weight:700;letter-spacing:.12em;color:#64717b;margin:0 0 12px}
+.toc-nav{font-size:13px;line-height:1.6}.toc-nav ol{list-style:none;margin:10px 0 0;padding:0}
+.toc-nav li{margin:2px 0}.toc-nav a{display:block;padding:5px 8px;border-radius:5px;color:#53636d}
+.toc-nav a:hover,.toc-nav a:focus-visible{background:#e5efea;color:#126a70;text-decoration:none}
+.toc-nav .toc-level-2>a{font-weight:650;color:#202b36;margin-top:10px}
+.toc-nav .toc-level-3>a{padding-left:18px}.toc-nav .toc-level-4>a{padding-left:28px;font-size:12px;color:#64717b}
+.toc-mobile{display:none}.pr-title{font-weight:600;margin-top:28px}
+main [id]{scroll-margin-top:24px}main [id]:target{background:#e5efea;border-radius:5px}
+@media(max-width:1050px){
+ .reading-layout{display:block;max-width:940px}.toc-sidebar{display:none}
+ .toc-mobile{display:block;border:1px solid #d7dedb;border-radius:10px;margin:24px 0 32px;padding:12px 16px;background:#fff}
+ .toc-mobile summary{cursor:pointer;font-size:15px;font-weight:600;color:#126a70}
+ .toc-mobile .toc-nav{max-height:55dvh;overflow-y:auto;overscroll-behavior:contain;margin-top:12px}
+}
+@media(max-width:600px){.reading-layout{margin:24px auto;padding:0 18px}.reading-layout main{padding-bottom:40px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body><div class="reading-layout"><aside class="toc-sidebar"><p class="toc-title">本文目录</p><nav class="toc-nav" aria-label="本文目录"><a href="#digest-title">↑ 返回开篇</a><ol><li class="toc-level-2"><a href="#digest-section-1">摘要</a></li><li class="toc-level-2"><a href="#digest-section-2">合并概览</a></li><li class="toc-level-2"><a href="#digest-section-3">master 主线（26 条）</a></li><li class="toc-level-3"><a href="#digest-section-4">功能（7 条）</a></li><li class="toc-level-4"><a href="#digest-pr-doris-70123">PR #70123</a></li><li class="toc-level-4"><a href="#digest-pr-doris-70636">PR #70636</a></li><li class="toc-level-4"><a href="#digest-pr-doris-70801">PR #70801</a></li><li class="toc-level-4"><a href="#digest-pr-doris-70803">PR #70803</a></li><li class="toc-level-4"><a href="#digest-pr-doris-71133">PR #71133</a></li><li class="toc-level-4"><a href="#digest-pr-doris-71294">PR #71294</a></li><li class="toc-level-4"><a href="#digest-pr-doris-71301">PR #71301</a></li><li class="toc-level-3"><a href="#digest-section-12">性能（5 条）</a></li><li class="toc-level-4"><a href="#digest-pr-doris-71098">PR #71098</a></li><li class="toc-level-4"><a href="#digest-pr-doris-71103">PR #71103</a></li><li class="toc-level-4"><a href="#digest-pr-doris-71179">PR #71179</a></li><li class="toc-level-4"><a href="#digest-pr-doris-71303">PR #71303</a></li><li class="toc-level-4"><a href="#digest-pr-doris-71308">PR #71308</a></li><li class="toc-level-3"><a href="#digest-section-18">修复（14 条）</a></li><li class="toc-level-4"><a href="#digest-pr-doris-69585">PR #69585</a></li><li class="toc-level-4"><a href="#digest-pr-doris-70480">PR #70480</a></li><li class="toc-level-4"><a href="#digest-pr-doris-70907">PR #70907</a></li><li class="toc-level-4"><a href="#digest-pr-doris-70909">PR #70909</a></li><li class="toc-level-4"><a href="#digest-pr-doris-71022">PR #71022</a></li><li class="toc-level-4"><a href="#digest-pr-doris-71031">PR #71031</a></li><li class="toc-level-4"><a href="#digest-pr-doris-71084">PR #71084</a></li><li class="toc-level-4"><a href="#digest-pr-doris-71093">PR #71093</a></li><li class="toc-level-4"><a href="#digest-pr-doris-71122">PR #71122</a></li><li class="toc-level-4"><a href="#digest-pr-doris-71128">PR #71128</a></li><li class="toc-level-4"><a href="#digest-pr-doris-71143">PR #71143</a></li><li class="toc-level-4"><a href="#digest-pr-doris-71206">PR #71206</a></li><li class="toc-level-4"><a href="#digest-pr-doris-71282">PR #71282</a></li><li class="toc-level-4"><a href="#digest-pr-doris-71300">PR #71300</a></li><li class="toc-level-2"><a href="#digest-section-33">release 回移 / branch-4.1（4 条）</a></li><li class="toc-level-3"><a href="#digest-section-34">功能（1 条）</a></li><li class="toc-level-4"><a href="#digest-pr-doris-71227">PR #71227</a></li><li class="toc-level-3"><a href="#digest-section-36">修复（2 条）</a></li><li class="toc-level-4"><a href="#digest-pr-doris-71074">PR #71074</a></li><li class="toc-level-4"><a href="#digest-pr-doris-71096">PR #71096</a></li><li class="toc-level-3"><a href="#digest-section-39">测试（1 条）</a></li><li class="toc-level-4"><a href="#digest-pr-doris-71207">PR #71207</a></li><li class="toc-level-2"><a href="#digest-section-41">release 回移 / branch-4.2（26 条）</a></li><li class="toc-level-3"><a href="#digest-section-42">功能（6 条）</a></li><li class="toc-level-4"><a href="#digest-pr-doris-70295">PR #70295</a></li><li class="toc-level-4"><a href="#digest-pr-doris-70985">PR #70985</a></li><li class="toc-level-4"><a href="#digest-pr-doris-71127">PR #71127</a></li><li class="toc-level-4"><a href="#digest-pr-doris-71180">PR #71180</a></li><li class="toc-level-4"><a href="#digest-pr-doris-71212">PR #71212</a></li><li class="toc-level-4"><a href="#digest-pr-doris-71228">PR #71228</a></li><li class="toc-level-3"><a href="#digest-section-49">性能（4 条）</a></li><li class="toc-level-4"><a href="#digest-pr-doris-70713">PR #70713</a></li><li class="toc-level-4"><a href="#digest-pr-doris-70870">PR #70870</a></li><li class="toc-level-4"><a href="#digest-pr-doris-71139">PR #71139</a></li><li class="toc-level-4"><a href="#digest-pr-doris-71165">PR #71165</a></li><li class="toc-level-3"><a href="#digest-section-54">修复（13 条）</a></li><li class="toc-level-4"><a href="#digest-pr-doris-70297">PR #70297</a></li><li class="toc-level-4"><a href="#digest-pr-doris-70887">PR #70887</a></li><li class="toc-level-4"><a href="#digest-pr-doris-70975">PR #70975</a></li><li class="toc-level-4"><a href="#digest-pr-doris-71015">PR #71015</a></li><li class="toc-level-4"><a href="#digest-pr-doris-71053">PR #71053</a></li><li class="toc-level-4"><a href="#digest-pr-doris-71097">PR #71097</a></li><li class="toc-level-4"><a href="#digest-pr-doris-71136">PR #71136</a></li><li class="toc-level-4"><a href="#digest-pr-doris-71141">PR #71141</a></li><li class="toc-level-4"><a href="#digest-pr-doris-71193">PR #71193</a></li><li class="toc-level-4"><a href="#digest-pr-doris-71203">PR #71203</a></li><li class="toc-level-4"><a href="#digest-pr-doris-71220">PR #71220</a></li><li class="toc-level-4"><a href="#digest-pr-doris-71243">PR #71243</a></li><li class="toc-level-4"><a href="#digest-pr-doris-71244">PR #71244</a></li><li class="toc-level-3"><a href="#digest-section-68">测试（3 条）</a></li><li class="toc-level-4"><a href="#digest-pr-doris-71021">PR #71021</a></li><li class="toc-level-4"><a href="#digest-pr-doris-71209">PR #71209</a></li><li class="toc-level-4"><a href="#digest-pr-doris-71265">PR #71265</a></li></ol></nav></aside><main><nav><a href="../index.html">← 日报归档</a> · <a href="2026-12-02.md">Markdown</a></nav><header><div class="tag">DAILY DIGEST</div><h1 id="digest-title">Apache Doris 合并日报｜2026-12-02（北京时间）</h1><div class="meta">北京时间 2026-12-02</div></header><details class="toc-mobile"><summary>本文目录</summary><nav class="toc-nav" aria-label="本文目录"><a href="#digest-title">↑ 返回开篇</a><ol><li class="toc-level-2"><a href="#digest-section-1">摘要</a></li><li class="toc-level-2"><a href="#digest-section-2">合并概览</a></li><li class="toc-level-2"><a href="#digest-section-3">master 主线（26 条）</a></li><li class="toc-level-3"><a href="#digest-section-4">功能（7 条）</a></li><li class="toc-level-4"><a href="#digest-pr-doris-70123">PR #70123</a></li><li class="toc-level-4"><a href="#digest-pr-doris-70636">PR #70636</a></li><li class="toc-level-4"><a href="#digest-pr-doris-70801">PR #70801</a></li><li class="toc-level-4"><a href="#digest-pr-doris-70803">PR #70803</a></li><li class="toc-level-4"><a href="#digest-pr-doris-71133">PR #71133</a></li><li class="toc-level-4"><a href="#digest-pr-doris-71294">PR #71294</a></li><li class="toc-level-4"><a href="#digest-pr-doris-71301">PR #71301</a></li><li class="toc-level-3"><a href="#digest-section-12">性能（5 条）</a></li><li class="toc-level-4"><a href="#digest-pr-doris-71098">PR #71098</a></li><li class="toc-level-4"><a href="#digest-pr-doris-71103">PR #71103</a></li><li class="toc-level-4"><a href="#digest-pr-doris-71179">PR #71179</a></li><li class="toc-level-4"><a href="#digest-pr-doris-71303">PR #71303</a></li><li class="toc-level-4"><a href="#digest-pr-doris-71308">PR #71308</a></li><li class="toc-level-3"><a href="#digest-section-18">修复（14 条）</a></li><li class="toc-level-4"><a href="#digest-pr-doris-69585">PR #69585</a></li><li class="toc-level-4"><a href="#digest-pr-doris-70480">PR #70480</a></li><li class="toc-level-4"><a href="#digest-pr-doris-70907">PR #70907</a></li><li class="toc-level-4"><a href="#digest-pr-doris-70909">PR #70909</a></li><li class="toc-level-4"><a href="#digest-pr-doris-71022">PR #71022</a></li><li class="toc-level-4"><a href="#digest-pr-doris-71031">PR #71031</a></li><li class="toc-level-4"><a href="#digest-pr-doris-71084">PR #71084</a></li><li class="toc-level-4"><a href="#digest-pr-doris-71093">PR #71093</a></li><li class="toc-level-4"><a href="#digest-pr-doris-71122">PR #71122</a></li><li class="toc-level-4"><a href="#digest-pr-doris-71128">PR #71128</a></li><li class="toc-level-4"><a href="#digest-pr-doris-71143">PR #71143</a></li><li class="toc-level-4"><a href="#digest-pr-doris-71206">PR #71206</a></li><li class="toc-level-4"><a href="#digest-pr-doris-71282">PR #71282</a></li><li class="toc-level-4"><a href="#digest-pr-doris-71300">PR #71300</a></li><li class="toc-level-2"><a href="#digest-section-33">release 回移 / branch-4.1（4 条）</a></li><li class="toc-level-3"><a href="#digest-section-34">功能（1 条）</a></li><li class="toc-level-4"><a href="#digest-pr-doris-71227">PR #71227</a></li><li class="toc-level-3"><a href="#digest-section-36">修复（2 条）</a></li><li class="toc-level-4"><a href="#digest-pr-doris-71074">PR #71074</a></li><li class="toc-level-4"><a href="#digest-pr-doris-71096">PR #71096</a></li><li class="toc-level-3"><a href="#digest-section-39">测试（1 条）</a></li><li class="toc-level-4"><a href="#digest-pr-doris-71207">PR #71207</a></li><li class="toc-level-2"><a href="#digest-section-41">release 回移 / branch-4.2（26 条）</a></li><li class="toc-level-3"><a href="#digest-section-42">功能（6 条）</a></li><li class="toc-level-4"><a href="#digest-pr-doris-70295">PR #70295</a></li><li class="toc-level-4"><a href="#digest-pr-doris-70985">PR #70985</a></li><li class="toc-level-4"><a href="#digest-pr-doris-71127">PR #71127</a></li><li class="toc-level-4"><a href="#digest-pr-doris-71180">PR #71180</a></li><li class="toc-level-4"><a href="#digest-pr-doris-71212">PR #71212</a></li><li class="toc-level-4"><a href="#digest-pr-doris-71228">PR #71228</a></li><li class="toc-level-3"><a href="#digest-section-49">性能（4 条）</a></li><li class="toc-level-4"><a href="#digest-pr-doris-70713">PR #70713</a></li><li class="toc-level-4"><a href="#digest-pr-doris-70870">PR #70870</a></li><li class="toc-level-4"><a href="#digest-pr-doris-71139">PR #71139</a></li><li class="toc-level-4"><a href="#digest-pr-doris-71165">PR #71165</a></li><li class="toc-level-3"><a href="#digest-section-54">修复（13 条）</a></li><li class="toc-level-4"><a href="#digest-pr-doris-70297">PR #70297</a></li><li class="toc-level-4"><a href="#digest-pr-doris-70887">PR #70887</a></li><li class="toc-level-4"><a href="#digest-pr-doris-70975">PR #70975</a></li><li class="toc-level-4"><a href="#digest-pr-doris-71015">PR #71015</a></li><li class="toc-level-4"><a href="#digest-pr-doris-71053">PR #71053</a></li><li class="toc-level-4"><a href="#digest-pr-doris-71097">PR #71097</a></li><li class="toc-level-4"><a href="#digest-pr-doris-71136">PR #71136</a></li><li class="toc-level-4"><a href="#digest-pr-doris-71141">PR #71141</a></li><li class="toc-level-4"><a href="#digest-pr-doris-71193">PR #71193</a></li><li class="toc-level-4"><a href="#digest-pr-doris-71203">PR #71203</a></li><li class="toc-level-4"><a href="#digest-pr-doris-71220">PR #71220</a></li><li class="toc-level-4"><a href="#digest-pr-doris-71243">PR #71243</a></li><li class="toc-level-4"><a href="#digest-pr-doris-71244">PR #71244</a></li><li class="toc-level-3"><a href="#digest-section-68">测试（3 条）</a></li><li class="toc-level-4"><a href="#digest-pr-doris-71021">PR #71021</a></li><li class="toc-level-4"><a href="#digest-pr-doris-71209">PR #71209</a></li><li class="toc-level-4"><a href="#digest-pr-doris-71265">PR #71265</a></li></ol></nav></details><h2 id="digest-section-1">摘要</h2>
+<p>本日 master 主线新增可锁定开启的查询审计、云回收观测指标及文件系统 Lance 索引查询能力，优化 RLE 解码与 VARIANT 宽表写入内存，并精简 CI 检查和冗余任务。IVF_ON_DISK 改用共享数据页缓存，性能收益待验证；Lance 外部插件需重新编译，审计开关不保证事件可靠送达。</p>
+<p>主线修复 Changelog 列映射、增量扫描过滤、连接估算及 VARIANT 检索、条件缓存误漏行等问题；强化 UDF 前置校验，避免无效外部请求，并将部分未执行却返回成功的索引操作改为明确报错，提升结果可信度。</p>
+<p>release 回移中，branch-4.1 承接谓词推导修复；branch-4.2 承接 Iceberg 整文件删除、CDC 快照流式读取、IN 剪枝，以及事务重试、缓存、序列化和 JDBC 崩溃修复，并升级相关依赖。两分支均回移 H3 地理函数能力和 MySQL 包大小限制改进，不作为主线新增功能。</p>
+<p>测试覆盖单元、SQL 回归、兼容性及 MySQL 9 冒烟测试，并调整跨云测试分组；部分新增测试、H3 构建及云端和升级验证尚未完成。资料未提供文档更新信息，合并不代表已上线。</p>
+<h2 id="digest-section-2">合并概览</h2>
+<p>2026-12-02（北京时间）｜合并 PR：56。按实际 merged_at 筛选，主线与 release 回移分别统计。</p>
+<h2 id="digest-section-3">master 主线（26 条）</h2>
+<h3 id="digest-section-4">功能（7 条）</h3>
+<p class="pr-title" id="digest-pr-doris-70123"><a href="https://github.com/apache/doris/pull/70123" rel="noreferrer">PR #70123</a></p>
+<p>新增默认关闭的 FE 配置 query_audit_always_on，需修改配置并重启生效；启用后禁止运行时关闭或弱化查询审计，并审计每次预编译执行。同时修复 SQL 长度上限为负数导致审计记录丢失的问题，拒绝设置负值；该开关不保证审计事件可靠送达。</p>
+<p class="pr-title" id="digest-pr-doris-70636"><a href="https://github.com/apache/doris/pull/70636" rel="noreferrer">PR #70636</a></p>
+<p>新增从脱离 Memo 的物理计划子树按需构建 HBO 结构信息的内部入口，复用现有指纹编码并归一化部分物理执行阶段，为后续执行后采集提供基础。保持现有指纹、序列化格式及采集发布行为不变，尚无生产调用方，并补充兼容性与不支持场景测试。</p>
+<p class="pr-title" id="digest-pr-doris-70801"><a href="https://github.com/apache/doris/pull/70801" rel="noreferrer">PR #70801</a></p>
+<p>云模式新增按 instance_id 标记的累计计数器，统计 Compaction 事务提交后的直接回收行集 KV 写入，以及批量和版本化扫描中成功删除的回收键，可通过现有指标端点采集。版本化写入模式下，两类计数覆盖范围不同；运行时计数值待验证。</p>
+<p class="pr-title" id="digest-pr-doris-70803"><a href="https://github.com/apache/doris/pull/70803" rel="noreferrer">PR #70803</a></p>
+<p>Recycler 新增按实例展示回收任务活跃状态的独立指标 recycler_instance_recycle_task_active，处理任务时为 1，退出后为 0。保留原有事件计数指标，确保滚动升级期间现有错误查询仍覆盖各节点。</p>
+<p class="pr-title" id="digest-pr-doris-71133"><a href="https://github.com/apache/doris/pull/71133" rel="noreferrer">PR #71133</a></p>
+<p>为文件系统 Lance Catalog 支持 SHOW INDEX 和 lance_index_entries()，可查看索引信息及物理分段 UUID、数据集版本，过滤系统索引并校验权限。REST Catalog 不支持；插件 API 升至 41.0，外部插件需重新编译。</p>
+<p class="pr-title" id="digest-pr-doris-71294"><a href="https://github.com/apache/doris/pull/71294" rel="noreferrer">PR #71294</a></p>
+<p>为 master 引入统一的 Code Style 必需检查，在检出源码前按 PR 文件变更选择 Java 或 C++ 校验；文件列表不完整或工作流变更时执行两者，C++ 失败不阻断 Java。迁移期保留旧工作流，托管执行及线上规则切换待验证。</p>
+<p class="pr-title" id="digest-pr-doris-71301"><a href="https://github.com/apache/doris/pull/71301" rel="noreferrer">PR #71301</a></p>
+<p>将 master PR 的大文件检查整合至 Code Style，在检出前执行；仅对超过 1 MiB 的新增文件在 Actions 摘要中报告文件名和字节数，覆盖纯文档变更。大小查询不完整不阻断样式检查或合并，发布分支检查及评审状态处理保持不变。</p>
+<h3 id="digest-section-12">性能（5 条）</h3>
+<p class="pr-title" id="digest-pr-doris-71098"><a href="https://github.com/apache/doris/pull/71098" rel="noreferrer">PR #71098</a></p>
+<p>优化原生 RLE 页批量解码：BOOLEAN 按位批量解包，小端主机上的全宽整数字面量直接批量复制，减少逐行读取与追加开销。截断页读取失败时保留原位置以便重试。保持编码注册和存储格式不变，当前原生列收益限于 BOOLEAN，整数路径由 BE 测试覆盖。</p>
+<p class="pr-title" id="digest-pr-doris-71103"><a href="https://github.com/apache/doris/pull/71103" rel="noreferrer">PR #71103</a></p>
+<p>优化 VARIANT V2 物化路径写入，逐列完成数据及索引写入并释放写入器，降低宽表导入时的 BE 内存占用。云端仅索引预热跳过交错存储的内联索引页，改由查询按需读取，减少同步预热，但可能增加首次查询延迟；默认发布预热策略不变。</p>
+<p class="pr-title" id="digest-pr-doris-71179"><a href="https://github.com/apache/doris/pull/71179" rel="noreferrer">PR #71179</a></p>
+<p>将 IVF_ON_DISK 倒排列表从独立缓存迁移至存储数据页缓存，与列数据共享容量、淘汰策略和动态调整机制，移除原有两项 IVF 缓存配置。升级后沿用存储页缓存设置，SQL、查询结果及索引文件格式不变；缓存竞争可能改变命中率和 I/O，性能影响尚未验证。</p>
+<p class="pr-title" id="digest-pr-doris-71303"><a href="https://github.com/apache/doris/pull/71303" rel="noreferrer">PR #71303</a></p>
+<p>将面向 master 的 PR 代码风格、密钥泄漏和许可证头检查合并到单个 Code Style 作业，共用 Ubuntu 运行器和一次代码检出，每个 PR 减少两次运行器分配。扫描失败统一反映在该作业状态中，且不阻断其余检查；其他目标分支保留独立作业。</p>
+<p class="pr-title" id="digest-pr-doris-71308"><a href="https://github.com/apache/doris/pull/71308" rel="noreferrer">PR #71308</a></p>
+<p>调整 CI 工作流条件，使面向 master 的 PR 在分配运行器前跳过独立的 CheckStyle 和 Clang Formatter 任务，避免两次运行器分配及源码检出；合并的 Code Style 检查继续按路径执行，发布分支检查保持不变，来自 fork 的 PR 同样按目标分支判断。</p>
+<h3 id="digest-section-18">修复（14 条）</h3>
+<p class="pr-title" id="digest-pr-doris-69585"><a href="https://github.com/apache/doris/pull/69585" rel="noreferrer">PR #69585</a></p>
+<p>重构 Changelog 读写列关联，以显式 UID 映射和 SlotId 配对替代列名、物理位置推断；事务保存写入时的模式快照与映射，供发布、重试和恢复使用，读取支持投影及列重排。同时禁止通过 Doris catalog 写入启用 Changelog 的目标表，本地写入及普通表远程写入仍受支持。</p>
+<p class="pr-title" id="digest-pr-doris-70480"><a href="https://github.com/apache/doris/pull/70480" rel="noreferrer">PR #70480</a></p>
+<p>修复表流增量扫描构建的运行时过滤器因静态统计信息未知或显示选择性不足而被误裁剪的问题。将变更日志扫描标记为有效来源，使过滤器在筛选、投影、聚合和连接中得到保留，普通 OLAP 扫描的裁剪行为不变，并补充相关单元测试。</p>
+<p class="pr-title" id="digest-pr-doris-70907"><a href="https://github.com/apache/doris/pull/70907" rel="noreferrer">PR #70907</a></p>
+<p>修复会话变量、FE/BE 配置及 Stream Load 的 group_commit 请求头对选项值大小写处理不一致的问题，通过入口规范化或忽略大小写比较，避免混合大小写输入报错或进入错误分支，使不同大小写写法行为一致。</p>
+<p class="pr-title" id="digest-pr-doris-70909"><a href="https://github.com/apache/doris/pull/70909" rel="noreferrer">PR #70909</a></p>
+<p>修复 Nereids 在连接键统计信息部分缺失时直接回退的问题：保留已知键的基数估算，将未知键视为中性选择率，并继续处理扩展及残余谓词；全部键未知时仍使用最大输入行数回退。影响普通内外连接估算，部分 TPC-DS 查询的连接顺序、构建侧及运行时过滤器位置随之调整。</p>
+<p class="pr-title" id="digest-pr-doris-71022"><a href="https://github.com/apache/doris/pull/71022" rel="noreferrer">PR #71022</a></p>
+<p>修复 VARIANT 路径在部分数据段缺失时，MATCH 与 AND、OR、NOT 组合使用 score() 报错的问题，通过倒排索引准确返回全 NULL 结果；同时兼容旧式带点路径键，并修复 AND 提前退出导致 NOT 条件漏行的问题，补充单元与回归测试。</p>
+<p class="pr-title" id="digest-pr-doris-71031"><a href="https://github.com/apache/doris/pull/71031" rel="noreferrer">PR #71031</a></p>
+<p>修复 Iceberg GCS FileIO 路由，避免项目 ID 覆盖 Hadoop 凭据身份，统一前缀作用域及刷新校验；拒绝畸形凭据并加强敏感字段脱敏，确保关闭异常和并发刷新时释放客户端及元数据任务资源。FE 与 BE Java 读取路径共享修复，相关测试通过，云端及滚动升级验证尚未完成。</p>
+<p class="pr-title" id="digest-pr-doris-71084"><a href="https://github.com/apache/doris/pull/71084" rel="noreferrer">PR #71084</a></p>
+<p>修复 JNI 读写器初始化及关闭失败时的资源清理：独立尝试各项关闭并保留异常，初始化失败时回滚且不提交，避免关闭共享 JDBC 连接池；写入器重复关闭保留原结果，本地文件即使刷新失败也会尝试关闭，并补充失败路径与资源归属测试。</p>
+<p class="pr-title" id="digest-pr-doris-71093"><a href="https://github.com/apache/doris/pull/71093" rel="noreferrer">PR #71093</a></p>
+<p>修复 JSON 路径数组索引校验，拒绝超出整数范围的索引和 last-N 中的负偏移，避免错误访问其他数组元素，改为报告路径错误。保留合法负索引及现有数字前缀语法，补充边界单元测试与 SQL 回归用例；SQL 用例尚未在候选集群运行。</p>
+<p class="pr-title" id="digest-pr-doris-71122"><a href="https://github.com/apache/doris/pull/71122" rel="noreferrer">PR #71122</a></p>
+<p>修复 VARIANT 列倒排索引按分区删除时任务显示成功但索引仍保留的问题。FE 现拒绝 DROP INDEX ON PARTITION 及对应 ALTER TABLE 形式，覆盖 field_pattern 索引，并补充回归测试；整表删除索引及普通字符串列索引的分区删除不受影响。</p>
+<p class="pr-title" id="digest-pr-doris-71128"><a href="https://github.com/apache/doris/pull/71128" rel="noreferrer">PR #71128</a></p>
+<p>修复 FE 在关闭轻量索引变更时，BUILD INDEX 和分区级 DROP INDEX 返回成功却未执行的问题。现改为报错并提示 enable_light_index_change 配置，拒绝操作时表保持不变；默认开启配置时行为不变，并新增单元测试覆盖。</p>
+<p class="pr-title" id="digest-pr-doris-71143"><a href="https://github.com/apache/doris/pull/71143" rel="noreferrer">PR #71143</a></p>
+<p>修复 BE 条件缓存中带类型的 NULL 字面量与整数 0 摘要相同、导致后续查询错误跳过匹配行的问题。顶层 NULL 改用空载荷并混入基础类型计算摘要，非 NULL 值保持原有哈希方式；新增单元测试和 SQL 回归，验证缓存命中与关闭缓存时结果一致。</p>
+<p class="pr-title" id="digest-pr-doris-71206"><a href="https://github.com/apache/doris/pull/71206" rel="noreferrer">PR #71206</a></p>
+<p>修复 CREATE FUNCTION 在校验 UDF 启用状态前下载文件计算 MD5 的问题，将启用状态、类型及属性校验前置，并仅允许 JAVA_UDF 和 PYTHON_UDF 获取校验和，避免禁用或不适用类型触发外部请求。相关 FE 单元测试已通过，未执行集群 SQL 验证。</p>
+<p class="pr-title" id="digest-pr-doris-71282"><a href="https://github.com/apache/doris/pull/71282" rel="noreferrer">PR #71282</a></p>
+<p>将18个 GitHub Actions 工作流中22处作业的运行器固定为 ubuntu-24.04，涵盖 TeamCity 提交任务，确保默认镜像变更后仍使用 Ubuntu 24.04。本地19项测试通过；托管执行及高峰排队时间改善尚需线上验证，具体影响待确认。</p>
+<p class="pr-title" id="digest-pr-doris-71300"><a href="https://github.com/apache/doris/pull/71300" rel="noreferrer">PR #71300</a></p>
+<p>移除 fe-iceberg-common 中重复的 iceberg-core 编译期依赖声明，保留原有 provided 依赖，修复 Maven 3.10.2 无法加载 FE reactor、阻塞 CheckStyle 的问题。运行时仍由两个使用方提供 Iceberg，版本不变；验证中全部 93 个模块通过检查。</p>
+<h2 id="digest-section-33">release 回移 / branch-4.1（4 条）</h2>
+<h3 id="digest-section-34">功能（1 条）</h3>
+<p class="pr-title" id="digest-pr-doris-71227"><a href="https://github.com/apache/doris/pull/71227" rel="noreferrer">PR #71227</a></p>
+<p>向 branch-4.1 回移基于 H3 4.5.0 的三个 SQL 函数，支持经纬度转网格及查询网格中心、边界。坐标按纬度、经度顺序使用角度值，非法输入返回 NULL，边界保留顶点顺序且不闭环。支持通过 BE 常量折叠；该分支尚未运行构建、单元及回归测试。</p>
+<h3 id="digest-section-36">修复（2 条）</h3>
+<p class="pr-title" id="digest-pr-doris-71074"><a href="https://github.com/apache/doris/pull/71074" rel="noreferrer">PR #71074</a></p>
+<p>修复 branch-4.1 分支中 RBO 谓词推导的语义保持问题。该改动移植自已有修复，正文未提供实现细节、触发条件或影响范围，具体影响待确认。</p>
+<p class="pr-title" id="digest-pr-doris-71096"><a href="https://github.com/apache/doris/pull/71096" rel="noreferrer">PR #71096</a></p>
+<p>在 branch-4.1 分支修复 FE 对传入 MySQL 数据包的限制逻辑，强制执行 max_allowed_packet 配置所规定的大小上限；具体影响待确认。</p>
+<h3 id="digest-section-39">测试（1 条）</h3>
+<p class="pr-title" id="digest-pr-doris-71207"><a href="https://github.com/apache/doris/pull/71207" rel="noreferrer">PR #71207</a></p>
+<p>向 branch-4.1 回移回归测试修复，在 test_match_keyword_score 中将 default_variant_max_subcolumns_count 固定为 0，表示不限制子列数量，避免 CI 随机限制使路径 p 落入无索引的稀疏列、评分异常并引发偶发失败，不改变产品行为。</p>
+<h2 id="digest-section-41">release 回移 / branch-4.2（26 条）</h2>
+<h3 id="digest-section-42">功能（6 条）</h3>
+<p class="pr-title" id="digest-pr-doris-70295"><a href="https://github.com/apache/doris/pull/70295" rel="noreferrer">PR #70295</a></p>
+<p>为 branch-4.2 旧版 Iceberg 规划器新增 DELETE 整文件元数据删除，支持 v2/v3 表及分区删除；部分文件、不支持的谓词及浮点值谓词等仍按行执行。增加快照与元数据提交校验、取消清理及并发异常处理，并补充相关单元测试。</p>
+<p class="pr-title" id="digest-pr-doris-70985"><a href="https://github.com/apache/doris/pull/70985" rel="noreferrer">PR #70985</a></p>
+<p>向 branch-4.2 移植 streaming-job 相关功能，增加对 MySQL VECTOR 列的支持，并补充 MySQL 9 冒烟测试；列类型映射及兼容性验证范围未说明，具体影响待确认。</p>
+<p class="pr-title" id="digest-pr-doris-71127"><a href="https://github.com/apache/doris/pull/71127" rel="noreferrer">PR #71127</a></p>
+<p>为 branch-4.2 补充 TDE 本地根密钥元数据，持久化文件路径与 SHA-256 摘要，Base64 密钥仅保留在内存中；新增 FE 配置项及两个轮换属性名。兼容已有密钥记录，旧版重写时会丢弃新增字段，文件加载、SQL 权限及轮换行为保持不变。</p>
+<p class="pr-title" id="digest-pr-doris-71180"><a href="https://github.com/apache/doris/pull/71180" rel="noreferrer">PR #71180</a></p>
+<p>为 4.2 分支的统计信息 SQL 增加扫描器并发度配置能力，支持调整相关扫描任务的并发设置。正文未提供实现细节及适用范围，具体影响待确认。</p>
+<p class="pr-title" id="digest-pr-doris-71212"><a href="https://github.com/apache/doris/pull/71212" rel="noreferrer">PR #71212</a></p>
+<p>将 branch-4.2 分支 FE 端的 Parquet 依赖升级至 1.18.2，Snappy 依赖升级至 1.1.10.12。正文仅说明为移植变更，具体影响待确认。</p>
+<p class="pr-title" id="digest-pr-doris-71228"><a href="https://github.com/apache/doris/pull/71228" rel="noreferrer">PR #71228</a></p>
+<p>向 branch-4.2 回移基于 H3 4.5.0 的三个 SQL 函数，支持经纬度转网格、获取网格中心及边界。坐标以角度表示，顺序为纬度、经度；无效输入返回 NULL，边界保留顶点顺序且不闭合。支持 BE 常量折叠，本分支尚未运行构建、单元及 SQL 回归测试。</p>
+<h3 id="digest-section-49">性能（4 条）</h3>
+<p class="pr-title" id="digest-pr-doris-70713"><a href="https://github.com/apache/doris/pull/70713" rel="noreferrer">PR #70713</a></p>
+<p>将后端函数和写入器中避免冗余列拷贝的优化回移至 branch-4.2，减少相关处理中的不必要复制。正文未提供实现细节、适用范围或收益数据，具体影响待确认。</p>
+<p class="pr-title" id="digest-pr-doris-70870"><a href="https://github.com/apache/doris/pull/70870" rel="noreferrer">PR #70870</a></p>
+<p>在 branch-4.2 分支引入 CDC MySQL 快照读取改进，采用流式方式读取快照，以减少快照读取过程中的内存占用。</p>
+<p class="pr-title" id="digest-pr-doris-71139"><a href="https://github.com/apache/doris/pull/71139" rel="noreferrer">PR #71139</a></p>
+<p>将 SNII 倒排索引的 norms 默认改为以更小的形式写入，并将该优化移植至 branch-4.2 分支。正文未提供实现细节或效果说明，具体影响待确认。</p>
+<p class="pr-title" id="digest-pr-doris-71165"><a href="https://github.com/apache/doris/pull/71165" rel="noreferrer">PR #71165</a></p>
+<p>将 IN 过滤剪枝优化回移至 4.2，复用 HybridSet 原生集合和字节进行 zonemap、字典及 Bloom 检查，减少物化开销；新增可动态调整的精确检查阈值，默认由 64 提升至 8192，超限采用保守范围剪枝，SQL 结果语义不变。</p>
+<h3 id="digest-section-54">修复（13 条）</h3>
+<p class="pr-title" id="digest-pr-doris-70297"><a href="https://github.com/apache/doris/pull/70297" rel="noreferrer">PR #70297</a></p>
+<p>将 AI 资源使用相关修复回移至 branch-4.2 分支；正文未说明具体修复逻辑、涉及场景及行为变化，具体影响待确认。</p>
+<p class="pr-title" id="digest-pr-doris-70887"><a href="https://github.com/apache/doris/pull/70887" rel="noreferrer">PR #70887</a></p>
+<p>修复 branch-4.2 分支后端 CLucene 压实过程中的 BM25 统计信息保留问题，使相关统计信息在压实后得以保留；具体影响待确认。</p>
+<p class="pr-title" id="digest-pr-doris-70975"><a href="https://github.com/apache/doris/pull/70975" rel="noreferrer">PR #70975</a></p>
+<p>修复 Group Commit 场景下从节点执行 INSERT 时未遵守主节点表结构变更阻塞控制的问题，使相关写入遵循主节点的阻塞要求。该修复已回合至 branch-4.2，具体影响待确认。</p>
+<p class="pr-title" id="digest-pr-doris-71015"><a href="https://github.com/apache/doris/pull/71015" rel="noreferrer">PR #71015</a></p>
+<p>修复 DataTypeHLLSerDe 序列化 HLL 时的字节长度处理，使用准确的 HLL 字节长度进行序列化。该改动回移至 branch-4.2 分支，具体影响待确认。</p>
+<p class="pr-title" id="digest-pr-doris-71053"><a href="https://github.com/apache/doris/pull/71053" rel="noreferrer">PR #71053</a></p>
+<p>修复 4.2 分支 BE 对复杂对象字面量的条件缓存处理，跳过此类字面量的条件缓存，并在通过 4.2 子列访问器向扫描器共享字面量列前进行检查。具体影响待确认。</p>
+<p class="pr-title" id="digest-pr-doris-71097"><a href="https://github.com/apache/doris/pull/71097" rel="noreferrer">PR #71097</a></p>
+<p>修复 FE 对传入 MySQL 数据包的大小限制，强制执行 max_allowed_packet 配置约束。该改动面向 branch-4.2，未说明超限数据包的处理方式，具体影响待确认。</p>
+<p class="pr-title" id="digest-pr-doris-71136"><a href="https://github.com/apache/doris/pull/71136" rel="noreferrer">PR #71136</a></p>
+<p>修复 branch-4.2 云模式下 OLAP 插入操作在事务开启重试时的处理逻辑，使重试复用原始事务。正文未提供更多实现细节，具体影响待确认。</p>
+<p class="pr-title" id="digest-pr-doris-71141"><a href="https://github.com/apache/doris/pull/71141" rel="noreferrer">PR #71141</a></p>
+<p>修复旧键编码表中带 SNII values 索引的 VARIANT 列在 Schema Change 和 MoW 部分更新时误用 V1 的问题，按需创建使用 V2 的执行 Schema 副本，保持 Tablet Schema 和存储编码不变，并调整相关回归测试及 DDL 回放配置。</p>
+<p class="pr-title" id="digest-pr-doris-71193"><a href="https://github.com/apache/doris/pull/71193" rel="noreferrer">PR #71193</a></p>
+<p>将云模式下 tablet 回收时重复解引用 rowset 的修复移植至 branch-4.2。正文仅注明为拣选提交，未提供实现细节或验证结果，具体影响待确认。</p>
+<p class="pr-title" id="digest-pr-doris-71203"><a href="https://github.com/apache/doris/pull/71203" rel="noreferrer">PR #71203</a></p>
+<p>将 Iceberg 清单缓存修复回移至 branch-4.2：在缓存键中加入可空的继承首行 ID，并计入缓存权重，避免启用缓存后跨版本升级、历史快照或分支复用清单时行血缘字段为空或错用。新增回归测试，完整分支 SQL 验证仍需匹配的 BE。</p>
+<p class="pr-title" id="digest-pr-doris-71220"><a href="https://github.com/apache/doris/pull/71220" rel="noreferrer">PR #71220</a></p>
+<p>修复 branch-4.2 中嵌套可空复杂类型的 Protobuf 序列化问题：为每个序列化区间补全空值映射，避免映射短于数据列导致反序列化后 NULL 位置错乱。新增嵌套数组往返测试，但未运行 BE 构建及单元测试。</p>
+<p class="pr-title" id="digest-pr-doris-71243"><a href="https://github.com/apache/doris/pull/71243" rel="noreferrer">PR #71243</a></p>
+<p>修复 branch-4.2 中 JDBC 扫描不支持类型可能导致 BE 崩溃的问题。COUNT(*) 等无列引用查询优先选择受支持的扫描列，无可用列则报分析错误；补充 FE 序列化与 BE 元数据校验，保留混合模式表中受支持列的查询能力，并新增单元及 PostgreSQL 回归测试。</p>
+<p class="pr-title" id="digest-pr-doris-71244"><a href="https://github.com/apache/doris/pull/71244" rel="noreferrer">PR #71244</a></p>
+<p>修复 branch-4.2 分支中位图反序列化时已消耗字节数的计算，改为依据输入数据头部计算消耗字节数，具体影响待确认。</p>
+<h3 id="digest-section-68">测试（3 条）</h3>
+<p class="pr-title" id="digest-pr-doris-71021"><a href="https://github.com/apache/doris/pull/71021" rel="noreferrer">PR #71021</a></p>
+<p>在4.2分支将六个不稳定的跨云COS/OBS回归测试及四个基准结果文件从P0迁至P2，仅替换分组标签，保留分支测试内容和其他标签，避免跨云超时干扰P0、Cloud P0及External任务。不改变数据库行为；静态校验通过，未运行实际跨云回归或CI。</p>
+<p class="pr-title" id="digest-pr-doris-71209"><a href="https://github.com/apache/doris/pull/71209" rel="noreferrer">PR #71209</a></p>
+<p>在 branch-4.2 分支回移测试修复，放宽 BE_TEST 中 PythonServerTest 的超时限制，以应对该测试偶发不稳定的问题。未提供具体超时配置及验证结果，具体影响待确认。</p>
+<p class="pr-title" id="digest-pr-doris-71265"><a href="https://github.com/apache/doris/pull/71265" rel="noreferrer">PR #71265</a></p>
+<p>稳定 4.2 分支的 test_match_keyword_score 回归测试：创建 VARIANT 测试数据前，将 debug_variant_max_subcolumns_count 设为 0，避免继承子列上限 1 时路径进入稀疏存储，导致 BM25 得分与预期不符。修复后在上限 1 和 0 下均通过全部 54 项检查。</p>
+<footer>基于开源项目官方公开来源生成的中文日报。合并不等同于已发布，release 回移不作为新增功能。</footer></main></div></body></html>
