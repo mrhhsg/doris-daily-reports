@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="digest-sha256" content="ea44f0760f180ffa6ec6038044d0351e167f8f176d9c61451ed837d84f4c5ba7"><title>Apache Doris 合并日报｜2026-12-13（北京时间）</title><style>*{box-sizing:border-box}body{margin:0;background:#f7f6f2;color:#202b36;font:17px/1.9 -apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif}main{max-width:940px;margin:52px auto;padding:0 28px 64px}a{color:#126a70;text-decoration:none;overflow-wrap:anywhere}a:hover{text-decoration:underline}nav,.meta,footer{font-size:14px;color:#64717b}header{border-bottom:1px solid #d7dedb;padding-bottom:24px;margin-bottom:32px}h1{font-size:clamp(27px,5vw,39px);line-height:1.4;letter-spacing:-.03em}h2{font-size:25px;margin-top:42px}h3{font-size:20px;margin-top:30px}p{overflow-wrap:anywhere}ul{padding-left:24px}li{margin:10px 0}.card{background:white;border:1px solid #dde3df;border-radius:14px;padding:24px 28px;margin:20px 0}.tag{font-size:12px;letter-spacing:.15em;color:#126a70}footer{border-top:1px solid #d7dedb;margin-top:48px;padding-top:20px}@media(max-width:600px){main{margin:24px auto;padding:0 18px 40px}.card{padding:18px}body{font-size:16px}}code{font:0.88em/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#e9efeb;border-radius:4px;padding:2px 5px;overflow-wrap:anywhere}pre{background:#edf1ee;border:1px solid #d7dedb;border-radius:8px;padding:16px;overflow-x:auto;line-height:1.6}pre code{background:transparent;padding:0;white-space:pre;overflow-wrap:normal}.table-scroll{max-width:100%;overflow-x:auto;margin:24px 0}table{border-collapse:collapse;width:100%;min-width:640px;font-size:15px;line-height:1.6;background:white}th,td{border:1px solid #d7dedb;padding:10px 14px;text-align:left;vertical-align:top}th{background:#e9efeb;font-weight:600}tbody tr:nth-child(even){background:#f6f8f6}blockquote{margin:20px 0;padding:0 20px;border-left:3px solid #b7cdc6;color:#53636d}li{margin:6px 0}hr{border:0;border-top:1px solid #d7dedb;margin:32px 0}
+html{scroll-behavior:smooth}
+.reading-layout{max-width:1240px;margin:52px auto;display:grid;grid-template-columns:250px minmax(0,1fr);gap:40px;padding:0 28px}
+.reading-layout main{min-width:0;width:100%;margin:0;padding:0 0 64px}
+.toc-sidebar{align-self:start;position:sticky;top:24px;max-height:calc(100dvh - 48px);overflow-y:auto;overscroll-behavior:contain;padding:4px 16px 16px 0;border-right:1px solid #d7dedb;scrollbar-width:thin}
+.toc-title{font-size:13px;font-weight:700;letter-spacing:.12em;color:#64717b;margin:0 0 12px}
+.toc-nav{font-size:13px;line-height:1.6}.toc-nav ol{list-style:none;margin:10px 0 0;padding:0}
+.toc-nav li{margin:2px 0}.toc-nav a{display:block;padding:5px 8px;border-radius:5px;color:#53636d}
+.toc-nav a:hover,.toc-nav a:focus-visible{background:#e5efea;color:#126a70;text-decoration:none}
+.toc-nav .toc-level-2>a{font-weight:650;color:#202b36;margin-top:10px}
+.toc-nav .toc-level-3>a{padding-left:18px}.toc-nav .toc-level-4>a{padding-left:28px;font-size:12px;color:#64717b}
+.toc-mobile{display:none}.pr-title{font-weight:600;margin-top:28px}
+main [id]{scroll-margin-top:24px}main [id]:target{background:#e5efea;border-radius:5px}
+@media(max-width:1050px){
+ .reading-layout{display:block;max-width:940px}.toc-sidebar{display:none}
+ .toc-mobile{display:block;border:1px solid #d7dedb;border-radius:10px;margin:24px 0 32px;padding:12px 16px;background:#fff}
+ .toc-mobile summary{cursor:pointer;font-size:15px;font-weight:600;color:#126a70}
+ .toc-mobile .toc-nav{max-height:55dvh;overflow-y:auto;overscroll-behavior:contain;margin-top:12px}
+}
+@media(max-width:600px){.reading-layout{margin:24px auto;padding:0 18px}.reading-layout main{padding-bottom:40px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body><div class="reading-layout"><aside class="toc-sidebar"><p class="toc-title">本文目录</p><nav class="toc-nav" aria-label="本文目录"><a href="#digest-title">↑ 返回开篇</a><ol><li class="toc-level-2"><a href="#digest-section-1">摘要</a></li><li class="toc-level-2"><a href="#digest-section-2">合并概览</a></li><li class="toc-level-2"><a href="#digest-section-3">master 主线（6 条）</a></li><li class="toc-level-3"><a href="#digest-section-4">性能（5 条）</a></li><li class="toc-level-4"><a href="#digest-pr-doris-71773">PR #71773</a></li><li class="toc-level-4"><a href="#digest-pr-doris-71799">PR #71799</a></li><li class="toc-level-4"><a href="#digest-pr-doris-71800">PR #71800</a></li><li class="toc-level-4"><a href="#digest-pr-doris-71802">PR #71802</a></li><li class="toc-level-4"><a href="#digest-pr-doris-71809">PR #71809</a></li><li class="toc-level-3"><a href="#digest-section-10">测试（1 条）</a></li><li class="toc-level-4"><a href="#digest-pr-doris-71816">PR #71816</a></li><li class="toc-level-2"><a href="#digest-section-12">release 回移 / branch-4.2（2 条）</a></li><li class="toc-level-3"><a href="#digest-section-13">性能（1 条）</a></li><li class="toc-level-4"><a href="#digest-pr-doris-71746">PR #71746</a></li><li class="toc-level-3"><a href="#digest-section-15">修复（1 条）</a></li><li class="toc-level-4"><a href="#digest-pr-doris-71806">PR #71806</a></li></ol></nav></aside><main><nav><a href="../index.html">← 日报归档</a> · <a href="2026-12-13.md">Markdown</a></nav><header><div class="tag">DAILY DIGEST</div><h1 id="digest-title">Apache Doris 合并日报｜2026-12-13（北京时间）</h1><div class="meta">北京时间 2026-12-13</div></header><details class="toc-mobile"><summary>本文目录</summary><nav class="toc-nav" aria-label="本文目录"><a href="#digest-title">↑ 返回开篇</a><ol><li class="toc-level-2"><a href="#digest-section-1">摘要</a></li><li class="toc-level-2"><a href="#digest-section-2">合并概览</a></li><li class="toc-level-2"><a href="#digest-section-3">master 主线（6 条）</a></li><li class="toc-level-3"><a href="#digest-section-4">性能（5 条）</a></li><li class="toc-level-4"><a href="#digest-pr-doris-71773">PR #71773</a></li><li class="toc-level-4"><a href="#digest-pr-doris-71799">PR #71799</a></li><li class="toc-level-4"><a href="#digest-pr-doris-71800">PR #71800</a></li><li class="toc-level-4"><a href="#digest-pr-doris-71802">PR #71802</a></li><li class="toc-level-4"><a href="#digest-pr-doris-71809">PR #71809</a></li><li class="toc-level-3"><a href="#digest-section-10">测试（1 条）</a></li><li class="toc-level-4"><a href="#digest-pr-doris-71816">PR #71816</a></li><li class="toc-level-2"><a href="#digest-section-12">release 回移 / branch-4.2（2 条）</a></li><li class="toc-level-3"><a href="#digest-section-13">性能（1 条）</a></li><li class="toc-level-4"><a href="#digest-pr-doris-71746">PR #71746</a></li><li class="toc-level-3"><a href="#digest-section-15">修复（1 条）</a></li><li class="toc-level-4"><a href="#digest-pr-doris-71806">PR #71806</a></li></ol></nav></details><h2 id="digest-section-1">摘要</h2>
+<p>本日 master 主线以 Parquet 读取性能优化为主，涵盖可空数值列批量解码、过滤动作单遍构建、定长谓词投影及特定 AVX-512 CPU 上的行索引压缩，减少 CPU 开销与重复物化，保留不适用场景的原有路径。Iceberg 小文件规划将符合条件的文件交由后端细分，减少扫描准备，但较粗范围可能降低文件内并发。</p>
+<p>branch-4.2 的两项改动均为回移：Variant 在过滤完全由倒排索引回答等条件下跳过不必要的子列数据页读取；ANN 大 TopN 修复避免 LIMIT 与 OFFSET 之和转换溢出，并在覆盖全部候选行时采用标量回退，空向量行可能返回 NULL 距离。</p>
+<p>测试覆盖读取逻辑、规划路径及微基准，另修正 BE RPC TLS 测试的 ASAN 泄漏误报。部分完整 BE 单测、CI、端到端计时及 macOS 原生验证尚未完成；ANN 回归仍有10个内存限制相关失败待复验。所提供摘要未提及文档更新，性能收益尚缺统一的端到端量化结果。</p>
+<h2 id="digest-section-2">合并概览</h2>
+<p>2026-12-13（北京时间）｜合并 PR：8。按实际 merged_at 筛选，主线与 release 回移分别统计。</p>
+<h2 id="digest-section-3">master 主线（6 条）</h2>
+<h3 id="digest-section-4">性能（5 条）</h3>
+<p class="pr-title" id="digest-pr-doris-71773"><a href="https://github.com/apache/doris/pull/71773" rel="noreferrer">PR #71773</a></p>
+<p>优化原生 Parquet 读取器，对至少128行、无过滤且无需类型转换的扁平可空数值列，批量解码定义级别并原地展开数值，减少重复扫描与物化调用；结合 SIMD 优化空值布局处理，并为 DELTA 批量解包增加完整性校验，补充测试和基准。</p>
+<p class="pr-title" id="digest-pr-doris-71799"><a href="https://github.com/apache/doris/pull/71799" rel="noreferrer">PR #71799</a></p>
+<p>优化 Iceberg 小文件扫描规划：对符合粗粒度目标、无删除文件的明文 Parquet 和 ORC 文件保留整文件范围，由后端细分，减少重复扫描准备；加密 Parquet 仍保留原有偏移拆分。同步与流式规划均有测试覆盖，较粗范围可能降低文件内并发。</p>
+<p class="pr-title" id="digest-pr-doris-71800"><a href="https://github.com/apache/doris/pull/71800" rel="noreferrer">PR #71800</a></p>
+<p>优化 Parquet 过滤列的解码动作构建：过滤位置与解码行位置一致且过滤切片连续时，将两遍处理合并为单遍，复用现有数组，降低 CPU 开销；跳页场景保留坐标重映射路径。相关读取测试及分支基准对比通过，尚未运行主分支完整 BE 单测和端到端查询计时。</p>
+<p class="pr-title" id="digest-pr-doris-71802"><a href="https://github.com/apache/doris/pull/71802" rel="noreferrer">PR #71802</a></p>
+<p>优化原生 Parquet 读取器的 PLAIN 定长谓词投影：类型匹配的布尔、整数和浮点值绕过转换暂存，按筛选后行数分配输出并批量追加非空标记，位置对齐时直接复制行掩码，减少 CPU 工作。保留其他转换的校验与错误处理，并补充测试和微基准。</p>
+<p class="pr-title" id="digest-pr-doris-71809"><a href="https://github.com/apache/doris/pull/71809" rel="noreferrer">PR #71809</a></p>
+<p>Parquet V2 在支持 AVX-512 VBMI2 和 BW 的 CPU 上，每批压缩32个逻辑行索引，减少位置掩码筛选时的逐行分支，保留行序、原地压缩及恒等检测。小掩码、不支持的 CPU 和按行索引的掩码仍走标量路径，SQL 结果与接口不变；本地测试已完成，完整 CI 待运行。</p>
+<h3 id="digest-section-10">测试（1 条）</h3>
+<p class="pr-title" id="digest-pr-doris-71816"><a href="https://github.com/apache/doris/pull/71816" rel="noreferrer">PR #71816</a></p>
+<p>将 BE RPC TLS 测试中的五处 brpc 服务启动统一到辅助函数，在 Linux 和 macOS ASAN 构建中逐个标记保留的清理池，避免其触发泄漏误报，保留现有 RPC 断言、关闭流程及其他泄漏检测。Linux ASAN 测试已通过，macOS 原生运行验证待完成。</p>
+<h2 id="digest-section-12">release 回移 / branch-4.2（2 条）</h2>
+<h3 id="digest-section-13">性能（1 条）</h3>
+<p class="pr-title" id="digest-pr-doris-71746"><a href="https://github.com/apache/doris/pull/71746" rel="noreferrer">PR #71746</a></p>
+<p>将 Variant 子列扫描优化回移至 branch-4.2：当过滤完全由倒排索引回答、所属 Variant 无输出列且扫描无虚拟列时，跳过仅读取用于过滤的子列数据页，减少扫描数据量。仍需参与未被索引回答的过滤或输出的子列保持读取，查询结果不变。</p>
+<h3 id="digest-section-15">修复（1 条）</h3>
+<p class="pr-title" id="digest-pr-doris-71806"><a href="https://github.com/apache/doris/pull/71806" rel="noreferrer">PR #71806</a></p>
+<p>向4.2分支回移ANN大TopN限制修复，防止LIMIT与OFFSET之和转换为索引搜索数量时溢出。覆盖全部剩余候选行时改用标量回退，读取器边界先限制数量再检查转换；空向量行可能返回NULL距离。构建与相关单测通过，SQL回归仍有10个内存限制相关失败待复验。</p>
+<footer>基于开源项目官方公开来源生成的中文日报。合并不等同于已发布，release 回移不作为新增功能。</footer></main></div></body></html>
