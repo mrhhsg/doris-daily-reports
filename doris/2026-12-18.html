@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="digest-sha256" content="53c15ed307f431d31855aad5911867a963e8ffd9c015bcc802940f0537a01795"><title>Apache Doris 合并日报｜2026-12-18（北京时间）</title><style>*{box-sizing:border-box}body{margin:0;background:#f7f6f2;color:#202b36;font:17px/1.9 -apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif}main{max-width:940px;margin:52px auto;padding:0 28px 64px}a{color:#126a70;text-decoration:none;overflow-wrap:anywhere}a:hover{text-decoration:underline}nav,.meta,footer{font-size:14px;color:#64717b}header{border-bottom:1px solid #d7dedb;padding-bottom:24px;margin-bottom:32px}h1{font-size:clamp(27px,5vw,39px);line-height:1.4;letter-spacing:-.03em}h2{font-size:25px;margin-top:42px}h3{font-size:20px;margin-top:30px}p{overflow-wrap:anywhere}ul{padding-left:24px}li{margin:10px 0}.card{background:white;border:1px solid #dde3df;border-radius:14px;padding:24px 28px;margin:20px 0}.tag{font-size:12px;letter-spacing:.15em;color:#126a70}footer{border-top:1px solid #d7dedb;margin-top:48px;padding-top:20px}@media(max-width:600px){main{margin:24px auto;padding:0 18px 40px}.card{padding:18px}body{font-size:16px}}code{font:0.88em/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#e9efeb;border-radius:4px;padding:2px 5px;overflow-wrap:anywhere}pre{background:#edf1ee;border:1px solid #d7dedb;border-radius:8px;padding:16px;overflow-x:auto;line-height:1.6}pre code{background:transparent;padding:0;white-space:pre;overflow-wrap:normal}.table-scroll{max-width:100%;overflow-x:auto;margin:24px 0}table{border-collapse:collapse;width:100%;min-width:640px;font-size:15px;line-height:1.6;background:white}th,td{border:1px solid #d7dedb;padding:10px 14px;text-align:left;vertical-align:top}th{background:#e9efeb;font-weight:600}tbody tr:nth-child(even){background:#f6f8f6}blockquote{margin:20px 0;padding:0 20px;border-left:3px solid #b7cdc6;color:#53636d}li{margin:6px 0}hr{border:0;border-top:1px solid #d7dedb;margin:32px 0}
+html{scroll-behavior:smooth}
+.reading-layout{max-width:1240px;margin:52px auto;display:grid;grid-template-columns:250px minmax(0,1fr);gap:40px;padding:0 28px}
+.reading-layout main{min-width:0;width:100%;margin:0;padding:0 0 64px}
+.toc-sidebar{align-self:start;position:sticky;top:24px;max-height:calc(100dvh - 48px);overflow-y:auto;overscroll-behavior:contain;padding:4px 16px 16px 0;border-right:1px solid #d7dedb;scrollbar-width:thin}
+.toc-title{font-size:13px;font-weight:700;letter-spacing:.12em;color:#64717b;margin:0 0 12px}
+.toc-nav{font-size:13px;line-height:1.6}.toc-nav ol{list-style:none;margin:10px 0 0;padding:0}
+.toc-nav li{margin:2px 0}.toc-nav a{display:block;padding:5px 8px;border-radius:5px;color:#53636d}
+.toc-nav a:hover,.toc-nav a:focus-visible{background:#e5efea;color:#126a70;text-decoration:none}
+.toc-nav .toc-level-2>a{font-weight:650;color:#202b36;margin-top:10px}
+.toc-nav .toc-level-3>a{padding-left:18px}.toc-nav .toc-level-4>a{padding-left:28px;font-size:12px;color:#64717b}
+.toc-mobile{display:none}.pr-title{font-weight:600;margin-top:28px}
+main [id]{scroll-margin-top:24px}main [id]:target{background:#e5efea;border-radius:5px}
+@media(max-width:1050px){
+ .reading-layout{display:block;max-width:940px}.toc-sidebar{display:none}
+ .toc-mobile{display:block;border:1px solid #d7dedb;border-radius:10px;margin:24px 0 32px;padding:12px 16px;background:#fff}
+ .toc-mobile summary{cursor:pointer;font-size:15px;font-weight:600;color:#126a70}
+ .toc-mobile .toc-nav{max-height:55dvh;overflow-y:auto;overscroll-behavior:contain;margin-top:12px}
+}
+@media(max-width:600px){.reading-layout{margin:24px auto;padding:0 18px}.reading-layout main{padding-bottom:40px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body><div class="reading-layout"><aside class="toc-sidebar"><p class="toc-title">本文目录</p><nav class="toc-nav" aria-label="本文目录"><a href="#digest-title">↑ 返回开篇</a><ol><li class="toc-level-2"><a href="#digest-section-1">摘要</a></li><li class="toc-level-2"><a href="#digest-section-2">合并概览</a></li><li class="toc-level-2"><a href="#digest-section-3">master 主线（12 条）</a></li><li class="toc-level-3"><a href="#digest-section-4">功能（1 条）</a></li><li class="toc-level-4"><a href="#digest-pr-doris-72048">PR #72048</a></li><li class="toc-level-3"><a href="#digest-section-6">性能（4 条）</a></li><li class="toc-level-4"><a href="#digest-pr-doris-71747">PR #71747</a></li><li class="toc-level-4"><a href="#digest-pr-doris-71849">PR #71849</a></li><li class="toc-level-4"><a href="#digest-pr-doris-71852">PR #71852</a></li><li class="toc-level-4"><a href="#digest-pr-doris-71946">PR #71946</a></li><li class="toc-level-3"><a href="#digest-section-11">修复（7 条）</a></li><li class="toc-level-4"><a href="#digest-pr-doris-71423">PR #71423</a></li><li class="toc-level-4"><a href="#digest-pr-doris-71785">PR #71785</a></li><li class="toc-level-4"><a href="#digest-pr-doris-71898">PR #71898</a></li><li class="toc-level-4"><a href="#digest-pr-doris-72040">PR #72040</a></li><li class="toc-level-4"><a href="#digest-pr-doris-72044">PR #72044</a></li><li class="toc-level-4"><a href="#digest-pr-doris-72055">PR #72055</a></li><li class="toc-level-4"><a href="#digest-pr-doris-72081">PR #72081</a></li><li class="toc-level-2"><a href="#digest-section-19">release 回移 / branch-2.0（1 条）</a></li><li class="toc-level-3"><a href="#digest-section-20">修复（1 条）</a></li><li class="toc-level-4"><a href="#digest-pr-doris-72056">PR #72056</a></li><li class="toc-level-2"><a href="#digest-section-22">release 回移 / branch-2.1（1 条）</a></li><li class="toc-level-3"><a href="#digest-section-23">修复（1 条）</a></li><li class="toc-level-4"><a href="#digest-pr-doris-72057">PR #72057</a></li><li class="toc-level-2"><a href="#digest-section-25">release 回移 / branch-3.0（1 条）</a></li><li class="toc-level-3"><a href="#digest-section-26">修复（1 条）</a></li><li class="toc-level-4"><a href="#digest-pr-doris-72058">PR #72058</a></li><li class="toc-level-2"><a href="#digest-section-28">release 回移 / branch-4.0（1 条）</a></li><li class="toc-level-3"><a href="#digest-section-29">修复（1 条）</a></li><li class="toc-level-4"><a href="#digest-pr-doris-72060">PR #72060</a></li><li class="toc-level-2"><a href="#digest-section-31">release 回移 / branch-4.1（1 条）</a></li><li class="toc-level-3"><a href="#digest-section-32">修复（1 条）</a></li><li class="toc-level-4"><a href="#digest-pr-doris-72069">PR #72069</a></li><li class="toc-level-2"><a href="#digest-section-34">release 回移 / branch-4.2（6 条）</a></li><li class="toc-level-3"><a href="#digest-section-35">性能（1 条）</a></li><li class="toc-level-4"><a href="#digest-pr-doris-72071">PR #72071</a></li><li class="toc-level-3"><a href="#digest-section-37">修复（5 条）</a></li><li class="toc-level-4"><a href="#digest-pr-doris-72027">PR #72027</a></li><li class="toc-level-4"><a href="#digest-pr-doris-72043">PR #72043</a></li><li class="toc-level-4"><a href="#digest-pr-doris-72061">PR #72061</a></li><li class="toc-level-4"><a href="#digest-pr-doris-72066">PR #72066</a></li><li class="toc-level-4"><a href="#digest-pr-doris-72070">PR #72070</a></li></ol></nav></aside><main><nav><a href="../index.html">← 日报归档</a> · <a href="2026-12-18.md">Markdown</a></nav><header><div class="tag">DAILY DIGEST</div><h1 id="digest-title">Apache Doris 合并日报｜2026-12-18（北京时间）</h1><div class="meta">北京时间 2026-12-18</div></header><details class="toc-mobile"><summary>本文目录</summary><nav class="toc-nav" aria-label="本文目录"><a href="#digest-title">↑ 返回开篇</a><ol><li class="toc-level-2"><a href="#digest-section-1">摘要</a></li><li class="toc-level-2"><a href="#digest-section-2">合并概览</a></li><li class="toc-level-2"><a href="#digest-section-3">master 主线（12 条）</a></li><li class="toc-level-3"><a href="#digest-section-4">功能（1 条）</a></li><li class="toc-level-4"><a href="#digest-pr-doris-72048">PR #72048</a></li><li class="toc-level-3"><a href="#digest-section-6">性能（4 条）</a></li><li class="toc-level-4"><a href="#digest-pr-doris-71747">PR #71747</a></li><li class="toc-level-4"><a href="#digest-pr-doris-71849">PR #71849</a></li><li class="toc-level-4"><a href="#digest-pr-doris-71852">PR #71852</a></li><li class="toc-level-4"><a href="#digest-pr-doris-71946">PR #71946</a></li><li class="toc-level-3"><a href="#digest-section-11">修复（7 条）</a></li><li class="toc-level-4"><a href="#digest-pr-doris-71423">PR #71423</a></li><li class="toc-level-4"><a href="#digest-pr-doris-71785">PR #71785</a></li><li class="toc-level-4"><a href="#digest-pr-doris-71898">PR #71898</a></li><li class="toc-level-4"><a href="#digest-pr-doris-72040">PR #72040</a></li><li class="toc-level-4"><a href="#digest-pr-doris-72044">PR #72044</a></li><li class="toc-level-4"><a href="#digest-pr-doris-72055">PR #72055</a></li><li class="toc-level-4"><a href="#digest-pr-doris-72081">PR #72081</a></li><li class="toc-level-2"><a href="#digest-section-19">release 回移 / branch-2.0（1 条）</a></li><li class="toc-level-3"><a href="#digest-section-20">修复（1 条）</a></li><li class="toc-level-4"><a href="#digest-pr-doris-72056">PR #72056</a></li><li class="toc-level-2"><a href="#digest-section-22">release 回移 / branch-2.1（1 条）</a></li><li class="toc-level-3"><a href="#digest-section-23">修复（1 条）</a></li><li class="toc-level-4"><a href="#digest-pr-doris-72057">PR #72057</a></li><li class="toc-level-2"><a href="#digest-section-25">release 回移 / branch-3.0（1 条）</a></li><li class="toc-level-3"><a href="#digest-section-26">修复（1 条）</a></li><li class="toc-level-4"><a href="#digest-pr-doris-72058">PR #72058</a></li><li class="toc-level-2"><a href="#digest-section-28">release 回移 / branch-4.0（1 条）</a></li><li class="toc-level-3"><a href="#digest-section-29">修复（1 条）</a></li><li class="toc-level-4"><a href="#digest-pr-doris-72060">PR #72060</a></li><li class="toc-level-2"><a href="#digest-section-31">release 回移 / branch-4.1（1 条）</a></li><li class="toc-level-3"><a href="#digest-section-32">修复（1 条）</a></li><li class="toc-level-4"><a href="#digest-pr-doris-72069">PR #72069</a></li><li class="toc-level-2"><a href="#digest-section-34">release 回移 / branch-4.2（6 条）</a></li><li class="toc-level-3"><a href="#digest-section-35">性能（1 条）</a></li><li class="toc-level-4"><a href="#digest-pr-doris-72071">PR #72071</a></li><li class="toc-level-3"><a href="#digest-section-37">修复（5 条）</a></li><li class="toc-level-4"><a href="#digest-pr-doris-72027">PR #72027</a></li><li class="toc-level-4"><a href="#digest-pr-doris-72043">PR #72043</a></li><li class="toc-level-4"><a href="#digest-pr-doris-72061">PR #72061</a></li><li class="toc-level-4"><a href="#digest-pr-doris-72066">PR #72066</a></li><li class="toc-level-4"><a href="#digest-pr-doris-72070">PR #72070</a></li></ol></nav></details><h2 id="digest-section-1">摘要</h2>
+<p>主线重点优化布尔列稀疏读取、数组聚合内存分配及数组排序，减少解码、内存与比较开销，端到端收益仍待确认。修复日期解析与微秒处理、压缩块边界校验、WAL 空间上报竞争及 CDC 打包兼容问题，并升级 PostgreSQL 驱动纳入安全修复；SCRAM 迭代次数超限的现有凭据需在升级前重设。CI 同时加强依赖固定与外表回归环境复现性，不代表生产查询性能提升。</p>
+<p>release 回移方面，branch-2.0、2.1、3.0、4.0、4.1、4.2 均固定工作流依赖引用，降低供应链风险，部分无法解析的引用保留原状。branch-4.2 另回移表达式括号恢复、时间偏移校验、Pod 重建后域名刷新、WAL 竞争修复及数组排序优化；括号修复不能纠正已写入的错误值。这些均为回移，不作为新增功能。</p>
+<p>测试覆盖包括 CDC 兼容打包、解压边界、数组回归及域名刷新等；完整 BE 单测未运行，WAL 并发竞争缺少针对性覆盖，工作流仅完成静态校验、尚未实际运行验证。所提供摘要未提及文档更新，合并也不等于已上线。</p>
+<h2 id="digest-section-2">合并概览</h2>
+<p>2026-12-18（北京时间）｜合并 PR：23。按实际 merged_at 筛选，主线与 release 回移分别统计。</p>
+<h2 id="digest-section-3">master 主线（12 条）</h2>
+<h3 id="digest-section-4">功能（1 条）</h3>
+<p class="pr-title" id="digest-pr-doris-72048"><a href="https://github.com/apache/doris/pull/72048" rel="noreferrer">PR #72048</a></p>
+<p>调整 CI 评论跳过自动代码审查的全局权限，将 zclllyybb 的权限转交给 HappenLee，对所有目标分支生效。仅影响 skip-on-comment 任务，其他账号、分支例外、TeamCity 调度和发布构建保持不变，不影响 Doris 用户。</p>
+<h3 id="digest-section-6">性能（4 条）</h3>
+<p class="pr-title" id="digest-pr-doris-71747"><a href="https://github.com/apache/doris/pull/71747" rel="noreferrer">PR #71747</a></p>
+<p>优化 BOOLEAN 列 RLE 页的稀疏 RowID 读取，按位跳过数据并复用输出列容量，减少逐位解码和扩容；完善重复、逆序行号处理及失败回滚，截断数据改为报错。有效结果和页格式不变，密集追加可能增加 CPU 开销，端到端延迟影响待确认。</p>
+<p class="pr-title" id="digest-pr-doris-71849"><a href="https://github.com/apache/doris/pull/71849" rel="noreferrer">PR #71849</a></p>
+<p>优化 array_agg 和 collect_list 的分组内存分配，缩小初始缓冲区，按合并行数预留容量并批量追加，减少热路径调用开销。降低大量小分组及两阶段聚合的内存占用，缓解内存不足风险；SQL 结果、NULL 处理和序列化格式保持不变，无需调整配置。</p>
+<p class="pr-title" id="digest-pr-doris-71852"><a href="https://github.com/apache/doris/pull/71852" rel="noreferrer">PR #71852</a></p>
+<p>为 Iceberg、Hive2、Hive3 和 Fluss 外表回归环境固定镜像与数据输入并增加校验，新增默认关闭的预制快照恢复，未命中或失败时回退冷构建；修复冷启动问题，缩短 CI 环境准备时间。默认保留 Iceberg 本地数据，不涉及 FE/BE 生产代码。</p>
+<p class="pr-title" id="digest-pr-doris-71946"><a href="https://github.com/apache/doris/pull/71946" rel="noreferrer">PR #71946</a></p>
+<p>优化 array_sort 和 array_reverse_sort：定宽标量在私有副本中直接排序，字符串采用专用字节比较，减少虚函数比较等开销。保持 NULL 和 NaN 排序语义及其他类型处理不变；数组回归测试通过，完整 BE 单元测试未运行。</p>
+<h3 id="digest-section-11">修复（7 条）</h3>
+<p class="pr-title" id="digest-pr-doris-71423"><a href="https://github.com/apache/doris/pull/71423" rel="noreferrer">PR #71423</a></p>
+<p>将 CDC Client 的 Spring、Jetty 依赖与 FE 对齐，适配上传 CA 路径解析，迁移至原生 Log4j2，并修正打包后的连接器类加载顺序。保持 HTTP/CDC 协议、偏移格式及滚动日志行为不变，兼容性与打包测试通过；CDC JAR 不再保证字节级可复现。</p>
+<p class="pr-title" id="digest-pr-doris-71785"><a href="https://github.com/apache/doris/pull/71785" rel="noreferrer">PR #71785</a></p>
+<p>将 CDC 的 PostgreSQL JDBC 驱动固定升级至 42.7.15，纳入上游安全修复；规范化元数据表标识，兼容路由别名，避免表结构查找失败。保留 SCRAM 默认迭代上限 10 万次，超限的现有凭据须在升级前重设，仅读取配置变更不足以迁移凭据。</p>
+<p class="pr-title" id="digest-pr-doris-71898"><a href="https://github.com/apache/doris/pull/71898" rel="noreferrer">PR #71898</a></p>
+<p>修复 Hadoop LZ4/Snappy 块解压的长度边界校验：限制子块输出不超过当前大块剩余长度，并拒绝超出整数范围的 LZ4 压缩长度，避免畸形数据导致越界或游标状态损坏。不一致块现返回损坏错误，合法文件及磁盘格式不变；新增多子块及扩容重试测试。</p>
+<p class="pr-title" id="digest-pr-doris-72040"><a href="https://github.com/apache/doris/pull/72040" rel="noreferrer">PR #72040</a></p>
+<p>修复 Group Commit WAL 空间报告的数据竞争：在同一共享锁下读取空间计数器，并基于同一快照计算剩余空间，避免并发更新时日志和 HTTP 导入错误中的空间数据不一致。消息格式和导入准入规则不变；现有单测通过，但未覆盖该并发竞争。</p>
+<p class="pr-title" id="digest-pr-doris-72044"><a href="https://github.com/apache/doris/pull/72044" rel="noreferrer">PR #72044</a></p>
+<p>修复 STR_TO_DATE 解析年内日序或周日期时意外返回 NULL、微秒错误复用或丢失的问题，在日期转换前校验当前行的时间和小数秒。共享解析器的格式化 UNIX_TIMESTAMP 同步保留微秒，原有时间戳范围检查不变，无需配置变更。</p>
+<p class="pr-title" id="digest-pr-doris-72055"><a href="https://github.com/apache/doris/pull/72055" rel="noreferrer">PR #72055</a></p>
+<p>将 master 分支 21 个工作流文件中的 50 处 GitHub Actions 引用由标签或分支固定为完整提交 SHA，并以注释保留版本，降低引用移动带来的安全风险。执行代码、触发条件及权限不变，后续更新需显式修改；已完成 YAML 和引用校验，尚未验证工作流实际运行。</p>
+<p class="pr-title" id="digest-pr-doris-72081"><a href="https://github.com/apache/doris/pull/72081" rel="noreferrer">PR #72081</a></p>
+<p>修复 CI 本地审查凭据校验器拒绝 gpt-6.3-astra 的问题，允许其使用 xhigh、max 和 ultra 三档推理强度，并补充校验测试。配套技能支持后，具备写入或管理员权限的审查者可用此类凭据满足代码审查检查；其他模型规则及数据库行为不变。</p>
+<h2 id="digest-section-19">release 回移 / branch-2.0（1 条）</h2>
+<h3 id="digest-section-20">修复（1 条）</h3>
+<p class="pr-title" id="digest-pr-doris-72056"><a href="https://github.com/apache/doris/pull/72056" rel="noreferrer">PR #72056</a></p>
+<p>将 branch-2.0 的14个工作流文件中31处 GitHub Actions 引用及一处运行时克隆固定到完整提交 SHA，避免标签或分支移动导致执行代码变化。现有版本、触发条件和权限保持不变；已完成 YAML 与引用检查，尚未验证工作流运行结果。</p>
+<h2 id="digest-section-22">release 回移 / branch-2.1（1 条）</h2>
+<h3 id="digest-section-23">修复（1 条）</h3>
+<p class="pr-title" id="digest-pr-doris-72057"><a href="https://github.com/apache/doris/pull/72057" rel="noreferrer">PR #72057</a></p>
+<p>将 branch-2.1 的13个工作流文件中33处 GitHub Actions 引用固定为完整提交 SHA，并固定运行时克隆的构建空间工具提交，降低标签或分支变动带来的安全风险。版本、触发条件及权限不变；一个上游仓库已不存在的 Action 保持原样，工作流运行验证尚未完成。</p>
+<h2 id="digest-section-25">release 回移 / branch-3.0（1 条）</h2>
+<h3 id="digest-section-26">修复（1 条）</h3>
+<p class="pr-title" id="digest-pr-doris-72058"><a href="https://github.com/apache/doris/pull/72058" rel="noreferrer">PR #72058</a></p>
+<p>将 branch-3.0 的15个工作流中38处 GitHub Actions 引用及运行时克隆的构建空间工具固定到完整提交 SHA，降低标签或分支被移动的风险。版本、触发器和权限不变；无法解析的 SonarCloud 引用保持原样，工作流尚未实际运行验证。</p>
+<h2 id="digest-section-28">release 回移 / branch-4.0（1 条）</h2>
+<h3 id="digest-section-29">修复（1 条）</h3>
+<p class="pr-title" id="digest-pr-doris-72060"><a href="https://github.com/apache/doris/pull/72060" rel="noreferrer">PR #72060</a></p>
+<p>将 branch-4.0 的17个工作流文件中41处 GitHub Actions 引用固定为完整提交 SHA，降低标签或分支移动导致的代码替换风险。保持现有版本、触发条件和权限不变；一处因上游仓库不存在而保留原引用，工作流尚未运行验证。</p>
+<h2 id="digest-section-31">release 回移 / branch-4.1（1 条）</h2>
+<h3 id="digest-section-32">修复（1 条）</h3>
+<p class="pr-title" id="digest-pr-doris-72069"><a href="https://github.com/apache/doris/pull/72069" rel="noreferrer">PR #72069</a></p>
+<p>将 branch-4.1 的14个工作流文件中39处 GitHub Actions 引用固定为完整提交 SHA，保留版本注释，降低标签或分支移动带来的安全风险。版本、触发条件和权限不变；另固定一处运行时克隆的提交，无法解析提交的 SonarCloud 引用保持原状。已验证 YAML 结构，工作流尚未实际运行验证。</p>
+<h2 id="digest-section-34">release 回移 / branch-4.2（6 条）</h2>
+<h3 id="digest-section-35">性能（1 条）</h3>
+<p class="pr-title" id="digest-pr-doris-72071"><a href="https://github.com/apache/doris/pull/72071" rel="noreferrer">PR #72071</a></p>
+<p>在 4.2 分支优化数组排序函数 array_sort 和 array_reverse_sort，对数值类型元素直接进行排序；具体性能收益及其他影响待确认。</p>
+<h3 id="digest-section-37">修复（5 条）</h3>
+<p class="pr-title" id="digest-pr-doris-72027"><a href="https://github.com/apache/doris/pull/72027" rel="noreferrer">PR #72027</a></p>
+<p>修复 branch-4.2 中 CompoundPredicate 反序列化后丢失括号的问题，避免 FE 重启后生成列、别名函数的表达式分组改变及 SHOW CREATE TABLE 输出错误。升级可恢复现有元数据的原始分组，但不会修复已写入的错误值或由错误 DDL 重建的表达式。</p>
+<p class="pr-title" id="digest-pr-doris-72043"><a href="https://github.com/apache/doris/pull/72043" rel="noreferrer">PR #72043</a></p>
+<p>修复 4.2 分支时间函数的毫秒偏移校验，拒绝回绕后落入有效时间戳范围的偏移值，避免此类输入被接受为有效时间戳；具体影响待确认。</p>
+<p class="pr-title" id="digest-pr-doris-72061"><a href="https://github.com/apache/doris/pull/72061" rel="noreferrer">PR #72061</a></p>
+<p>将 branch-4.2 的14个工作流文件中39处 GitHub Actions 引用固定为完整提交 SHA，保留版本注释，降低标签或分支移动导致执行代码变化的风险。版本、触发条件及权限不变；一处上游仓库已删除的引用未修改，工作流尚未实际运行验证。</p>
+<p class="pr-title" id="digest-pr-doris-72066"><a href="https://github.com/apache/doris/pull/72066" rel="noreferrer">PR #72066</a></p>
+<p>修复 branch-4.2 中 BE Pod 重建后旧 IP 缓存未及时更新的问题：FE、BE 连接失败时触发域名重新解析，FE 清理旧 gRPC 通道并设置连接超时；BE 刷新线程支持按需唤醒及退出唤醒，避免关闭时等待整轮刷新周期，并补充相关测试。</p>
+<p class="pr-title" id="digest-pr-doris-72070"><a href="https://github.com/apache/doris/pull/72070" rel="noreferrer">PR #72070</a></p>
+<p>修复 Group Commit 的 WAL 空间上报过程中存在的数据竞争问题，并将相关修复回移至 4.2 分支。正文仅说明该变更为拣选提交，具体影响待确认。</p>
+<footer>基于开源项目官方公开来源生成的中文日报。合并不等同于已发布，release 回移不作为新增功能。</footer></main></div></body></html>
