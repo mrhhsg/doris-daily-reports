@@ -1,0 +1,568 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="digest-sha256" content="feb8725a7c41f9d0574eb9b104c3290089473d15598908d3e71162785bd44bcd"><title>DuckDB / ClickHouse / StarRocks 聚焦日报｜2026-12-20（北京时间）</title><style>*{box-sizing:border-box}body{margin:0;background:#f7f6f2;color:#202b36;font:17px/1.9 -apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif}main{max-width:940px;margin:52px auto;padding:0 28px 64px}a{color:#126a70;text-decoration:none;overflow-wrap:anywhere}a:hover{text-decoration:underline}nav,.meta,footer{font-size:14px;color:#64717b}header{border-bottom:1px solid #d7dedb;padding-bottom:24px;margin-bottom:32px}h1{font-size:clamp(27px,5vw,39px);line-height:1.4;letter-spacing:-.03em}h2{font-size:25px;margin-top:42px}h3{font-size:20px;margin-top:30px}p{overflow-wrap:anywhere}ul{padding-left:24px}li{margin:10px 0}.card{background:white;border:1px solid #dde3df;border-radius:14px;padding:24px 28px;margin:20px 0}.tag{font-size:12px;letter-spacing:.15em;color:#126a70}footer{border-top:1px solid #d7dedb;margin-top:48px;padding-top:20px}@media(max-width:600px){main{margin:24px auto;padding:0 18px 40px}.card{padding:18px}body{font-size:16px}}code{font:0.88em/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#e9efeb;border-radius:4px;padding:2px 5px;overflow-wrap:anywhere}pre{background:#edf1ee;border:1px solid #d7dedb;border-radius:8px;padding:16px;overflow-x:auto;line-height:1.6}pre code{background:transparent;padding:0;white-space:pre;overflow-wrap:normal}.table-scroll{max-width:100%;overflow-x:auto;margin:24px 0}table{border-collapse:collapse;width:100%;min-width:640px;font-size:15px;line-height:1.6;background:white}th,td{border:1px solid #d7dedb;padding:10px 14px;text-align:left;vertical-align:top}th{background:#e9efeb;font-weight:600}tbody tr:nth-child(even){background:#f6f8f6}blockquote{margin:20px 0;padding:0 20px;border-left:3px solid #b7cdc6;color:#53636d}li{margin:6px 0}hr{border:0;border-top:1px solid #d7dedb;margin:32px 0}
+html{scroll-behavior:smooth}
+.reading-layout{max-width:1240px;margin:52px auto;display:grid;grid-template-columns:250px minmax(0,1fr);gap:40px;padding:0 28px}
+.reading-layout main{min-width:0;width:100%;margin:0;padding:0 0 64px}
+.toc-sidebar{align-self:start;position:sticky;top:24px;max-height:calc(100dvh - 48px);overflow-y:auto;overscroll-behavior:contain;padding:4px 16px 16px 0;border-right:1px solid #d7dedb;scrollbar-width:thin}
+.toc-title{font-size:13px;font-weight:700;letter-spacing:.12em;color:#64717b;margin:0 0 12px}
+.toc-nav{font-size:13px;line-height:1.6}.toc-nav ol{list-style:none;margin:10px 0 0;padding:0}
+.toc-nav li{margin:2px 0}.toc-nav a{display:block;padding:5px 8px;border-radius:5px;color:#53636d}
+.toc-nav a:hover,.toc-nav a:focus-visible{background:#e5efea;color:#126a70;text-decoration:none}
+.toc-nav .toc-level-2>a{font-weight:650;color:#202b36;margin-top:10px}
+.toc-nav .toc-level-3>a{padding-left:18px}.toc-nav .toc-level-4>a{padding-left:28px;font-size:12px;color:#64717b}
+.toc-mobile{display:none}.pr-title{font-weight:600;margin-top:28px}
+main [id]{scroll-margin-top:24px}main [id]:target{background:#e5efea;border-radius:5px}
+@media(max-width:1050px){
+ .reading-layout{display:block;max-width:940px}.toc-sidebar{display:none}
+ .toc-mobile{display:block;border:1px solid #d7dedb;border-radius:10px;margin:24px 0 32px;padding:12px 16px;background:#fff}
+ .toc-mobile summary{cursor:pointer;font-size:15px;font-weight:600;color:#126a70}
+ .toc-mobile .toc-nav{max-height:55dvh;overflow-y:auto;overscroll-behavior:contain;margin-top:12px}
+}
+@media(max-width:600px){.reading-layout{margin:24px auto;padding:0 18px}.reading-layout main{padding-bottom:40px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body><div class="reading-layout"><aside class="toc-sidebar"><p class="toc-title">本文目录</p><nav class="toc-nav" aria-label="本文目录"><a href="#digest-title">↑ 返回开篇</a><ol><li class="toc-level-2"><a href="#digest-section-1">摘要</a></li><li class="toc-level-2"><a href="#digest-section-2">范围与证据</a></li><li class="toc-level-2"><a href="#digest-section-3">DuckDB</a></li><li class="toc-level-2"><a href="#digest-section-4">ClickHouse</a></li><li class="toc-level-3"><a href="#digest-section-5">性能优化</a></li><li class="toc-level-4"><a href="#digest-pr-clickhouse-139102">PR #139102｜主线 / master</a></li><li class="toc-level-4"><a href="#digest-pr-clickhouse-129851">PR #129851｜主线 / master</a></li><li class="toc-level-4"><a href="#digest-pr-clickhouse-140759">PR #140759｜主线 / master</a></li><li class="toc-level-4"><a href="#digest-pr-clickhouse-142562">PR #142562｜主线 / master</a></li><li class="toc-level-4"><a href="#digest-pr-clickhouse-133129">PR #133129｜主线 / master</a></li><li class="toc-level-4"><a href="#digest-pr-clickhouse-141799">PR #141799｜主线 / master</a></li><li class="toc-level-4"><a href="#digest-pr-clickhouse-143236">PR #143236｜主线 / master</a></li><li class="toc-level-4"><a href="#digest-pr-clickhouse-143797">PR #143797｜主线 / master</a></li><li class="toc-level-4"><a href="#digest-pr-clickhouse-144100">PR #144100｜主线 / master</a></li><li class="toc-level-4"><a href="#digest-pr-clickhouse-143809">PR #143809｜主线 / master</a></li><li class="toc-level-4"><a href="#digest-pr-clickhouse-143810">PR #143810｜主线 / master</a></li><li class="toc-level-4"><a href="#digest-pr-clickhouse-143873">PR #143873｜主线 / master</a></li><li class="toc-level-4"><a href="#digest-pr-clickhouse-134399">PR #134399｜主线 / master</a></li><li class="toc-level-4"><a href="#digest-pr-clickhouse-137469">PR #137469｜主线 / master</a></li><li class="toc-level-4"><a href="#digest-pr-clickhouse-121372">PR #121372｜主线 / master</a></li><li class="toc-level-4"><a href="#digest-pr-clickhouse-139153">PR #139153｜主线 / master</a></li><li class="toc-level-4"><a href="#digest-pr-clickhouse-139278">PR #139278｜主线 / master</a></li><li class="toc-level-4"><a href="#digest-pr-clickhouse-139417">PR #139417｜主线 / master</a></li><li class="toc-level-4"><a href="#digest-pr-clickhouse-143756">PR #143756｜主线 / master</a></li><li class="toc-level-4"><a href="#digest-pr-clickhouse-140695">PR #140695｜主线 / master</a></li><li class="toc-level-4"><a href="#digest-pr-clickhouse-142188">PR #142188｜主线 / master</a></li><li class="toc-level-4"><a href="#digest-pr-clickhouse-136930">PR #136930｜主线 / master</a></li><li class="toc-level-4"><a href="#digest-pr-clickhouse-110118">PR #110118｜主线 / master</a></li><li class="toc-level-4"><a href="#digest-pr-clickhouse-110920">PR #110920｜主线 / master</a></li><li class="toc-level-4"><a href="#digest-pr-clickhouse-130713">PR #130713｜主线 / master</a></li><li class="toc-level-4"><a href="#digest-pr-clickhouse-119661">PR #119661｜主线 / master</a></li><li class="toc-level-4"><a href="#digest-pr-clickhouse-126328">PR #126328｜主线 / master</a></li><li class="toc-level-4"><a href="#digest-pr-clickhouse-134159">PR #134159｜主线 / master</a></li><li class="toc-level-4"><a href="#digest-pr-clickhouse-127182">PR #127182｜主线 / master</a></li><li class="toc-level-4"><a href="#digest-pr-clickhouse-144047">PR #144047｜主线 / master</a></li><li class="toc-level-4"><a href="#digest-pr-clickhouse-119805">PR #119805｜主线 / master</a></li><li class="toc-level-4"><a href="#digest-pr-clickhouse-125967">PR #125967｜主线 / master</a></li><li class="toc-level-4"><a href="#digest-pr-clickhouse-126241">PR #126241｜主线 / master</a></li><li class="toc-level-4"><a href="#digest-pr-clickhouse-126664">PR #126664｜主线 / master</a></li><li class="toc-level-4"><a href="#digest-pr-clickhouse-128026">PR #128026｜主线 / master</a></li><li class="toc-level-4"><a href="#digest-pr-clickhouse-129558">PR #129558｜主线 / master</a></li><li class="toc-level-2"><a href="#digest-section-42">StarRocks</a></li><li class="toc-level-3"><a href="#digest-section-43">性能优化</a></li><li class="toc-level-4"><a href="#digest-pr-starrocks-87537">PR #87537｜回移／维护分支 / branch-4.2</a></li></ol></nav></aside><main><nav><a href="../index.html">← 日报归档</a> · <a href="2026-12-20.md">Markdown</a></nav><header><div class="tag">DAILY DIGEST</div><h1 id="digest-title">DuckDB / ClickHouse / StarRocks 聚焦日报｜2026-12-20（北京时间）</h1><div class="meta">北京时间 2026-12-20</div></header><details class="toc-mobile"><summary>本文目录</summary><nav class="toc-nav" aria-label="本文目录"><a href="#digest-title">↑ 返回开篇</a><ol><li class="toc-level-2"><a href="#digest-section-1">摘要</a></li><li class="toc-level-2"><a href="#digest-section-2">范围与证据</a></li><li class="toc-level-2"><a href="#digest-section-3">DuckDB</a></li><li class="toc-level-2"><a href="#digest-section-4">ClickHouse</a></li><li class="toc-level-3"><a href="#digest-section-5">性能优化</a></li><li class="toc-level-4"><a href="#digest-pr-clickhouse-139102">PR #139102｜主线 / master</a></li><li class="toc-level-4"><a href="#digest-pr-clickhouse-129851">PR #129851｜主线 / master</a></li><li class="toc-level-4"><a href="#digest-pr-clickhouse-140759">PR #140759｜主线 / master</a></li><li class="toc-level-4"><a href="#digest-pr-clickhouse-142562">PR #142562｜主线 / master</a></li><li class="toc-level-4"><a href="#digest-pr-clickhouse-133129">PR #133129｜主线 / master</a></li><li class="toc-level-4"><a href="#digest-pr-clickhouse-141799">PR #141799｜主线 / master</a></li><li class="toc-level-4"><a href="#digest-pr-clickhouse-143236">PR #143236｜主线 / master</a></li><li class="toc-level-4"><a href="#digest-pr-clickhouse-143797">PR #143797｜主线 / master</a></li><li class="toc-level-4"><a href="#digest-pr-clickhouse-144100">PR #144100｜主线 / master</a></li><li class="toc-level-4"><a href="#digest-pr-clickhouse-143809">PR #143809｜主线 / master</a></li><li class="toc-level-4"><a href="#digest-pr-clickhouse-143810">PR #143810｜主线 / master</a></li><li class="toc-level-4"><a href="#digest-pr-clickhouse-143873">PR #143873｜主线 / master</a></li><li class="toc-level-4"><a href="#digest-pr-clickhouse-134399">PR #134399｜主线 / master</a></li><li class="toc-level-4"><a href="#digest-pr-clickhouse-137469">PR #137469｜主线 / master</a></li><li class="toc-level-4"><a href="#digest-pr-clickhouse-121372">PR #121372｜主线 / master</a></li><li class="toc-level-4"><a href="#digest-pr-clickhouse-139153">PR #139153｜主线 / master</a></li><li class="toc-level-4"><a href="#digest-pr-clickhouse-139278">PR #139278｜主线 / master</a></li><li class="toc-level-4"><a href="#digest-pr-clickhouse-139417">PR #139417｜主线 / master</a></li><li class="toc-level-4"><a href="#digest-pr-clickhouse-143756">PR #143756｜主线 / master</a></li><li class="toc-level-4"><a href="#digest-pr-clickhouse-140695">PR #140695｜主线 / master</a></li><li class="toc-level-4"><a href="#digest-pr-clickhouse-142188">PR #142188｜主线 / master</a></li><li class="toc-level-4"><a href="#digest-pr-clickhouse-136930">PR #136930｜主线 / master</a></li><li class="toc-level-4"><a href="#digest-pr-clickhouse-110118">PR #110118｜主线 / master</a></li><li class="toc-level-4"><a href="#digest-pr-clickhouse-110920">PR #110920｜主线 / master</a></li><li class="toc-level-4"><a href="#digest-pr-clickhouse-130713">PR #130713｜主线 / master</a></li><li class="toc-level-4"><a href="#digest-pr-clickhouse-119661">PR #119661｜主线 / master</a></li><li class="toc-level-4"><a href="#digest-pr-clickhouse-126328">PR #126328｜主线 / master</a></li><li class="toc-level-4"><a href="#digest-pr-clickhouse-134159">PR #134159｜主线 / master</a></li><li class="toc-level-4"><a href="#digest-pr-clickhouse-127182">PR #127182｜主线 / master</a></li><li class="toc-level-4"><a href="#digest-pr-clickhouse-144047">PR #144047｜主线 / master</a></li><li class="toc-level-4"><a href="#digest-pr-clickhouse-119805">PR #119805｜主线 / master</a></li><li class="toc-level-4"><a href="#digest-pr-clickhouse-125967">PR #125967｜主线 / master</a></li><li class="toc-level-4"><a href="#digest-pr-clickhouse-126241">PR #126241｜主线 / master</a></li><li class="toc-level-4"><a href="#digest-pr-clickhouse-126664">PR #126664｜主线 / master</a></li><li class="toc-level-4"><a href="#digest-pr-clickhouse-128026">PR #128026｜主线 / master</a></li><li class="toc-level-4"><a href="#digest-pr-clickhouse-129558">PR #129558｜主线 / master</a></li><li class="toc-level-2"><a href="#digest-section-42">StarRocks</a></li><li class="toc-level-3"><a href="#digest-section-43">性能优化</a></li><li class="toc-level-4"><a href="#digest-pr-starrocks-87537">PR #87537｜回移／维护分支 / branch-4.2</a></li></ol></nav></details><h2 id="digest-section-1">摘要</h2>
+<p>2026-12-20（北京时间）三库聚焦更新：筛选后 37 项，只关注性能优化、重大新功能及有官方明确修复证据的安全修复。合并记录不等于已发布；回移与原始改动关联展示，正式发布和预发布以官方公告为准。分类统计：安全修复 0 项、性能优化 37 项、重大新功能 0 项。</p>
+<p>DuckDB：当日所检查官方来源未发现符合筛选边界的更新。</p>
+<p>ClickHouse：完善PREWHERE对部分字符串拆分、数组取值及类型匹配的IN条件的无异常识别，使符合条件的过滤表达式可共享前一条件的读取步骤，不再被此前条件阻挡。</p>
+<p>StarRocks：整数除法与取模改用 libdivide 优化常量除数路径：每次调用预建除法器，以逐行高位乘法和移位替代除法，并通过商计算余数。</p>
+<h2 id="digest-section-2">范围与证据</h2>
+<p>统计前一完整自然日：PR 按实际 merged_at；Release 与公开安全公告按 published_at。公开安全公告不覆盖未披露漏洞；GitHub Releases 不包含仅有 tag 或独立官网文章。模型仅依据标题与正文，未读取完整 diff；性能适用条件以所链官方证据为准。</p>
+<h2 id="digest-section-3">DuckDB</h2>
+<p>来源读取成功：0 条已合并 PR、0 条发布公告、0 条公开安全公告；开发默认分支 main。</p>
+<p>当日未发现符合性能优化、重大新功能或官方已确认安全修复边界的更新；不列普通功能、小修复、CI 或文档变化。</p>
+<h2 id="digest-section-4">ClickHouse</h2>
+<p>来源读取成功：252 条已合并 PR、5 条发布公告、0 条公开安全公告；开发默认分支 master。</p>
+<p>原始关联核验未完成：1 条本日合入 PR 的历史引用在当前授权 API 中返回 404。本日 PR 本身已读取；不猜测历史关联、不作关联去重，也不把未确认关联说成无关改动。</p>
+<p><a href="https://github.com/ClickHouse/ClickHouse/pull/137693" rel="noreferrer">待确认原始关联：本日 PR #137693 引用 #3520（404）</a></p>
+<h3 id="digest-section-5">性能优化</h3>
+<p class="pr-title" id="digest-pr-clickhouse-139102"><a href="https://github.com/ClickHouse/ClickHouse/pull/139102" rel="noreferrer">PR #139102｜主线 / master</a></p>
+<p>完善PREWHERE对部分字符串拆分、数组取值及类型匹配的IN条件的无异常识别，使符合条件的过滤表达式可共享前一条件的读取步骤，不再被此前条件阻挡。</p>
+<p>重要性与适用范围：适用于包含上述可确认不抛异常表达式的PREWHERE查询，改善过滤条件的读取步骤安排，为更早过滤数据提供空间；并非放宽所有函数的异常执行顺序约束。</p>
+<p>官方原文证据（保留基准及适用条件）：<br />
+A PREWHERE condition with <code>splitByChar</code>, <code>splitByString</code>, <code>splitByWhitespace</code>, <code>splitByNonAlpha</code>, <code>alphaTokens</code>, <code>arr[N]</code> or <code>x IN (...)</code> (when <code>x</code> has the type of the set) is now known not to throw, so it can share the PREWHERE read step of the condition before it and is not kept behind the conditions written before it.</p>
+<h3>Description</h3>
+<p>状态：本日已合并；除下列明确发布证据外，未确认已进入发布版。</p>
+<p><a href="https://github.com/ClickHouse/ClickHouse/pull/139102" rel="noreferrer">本日合并 PR #139102｜主线 / master｜2026-12-19T16:08:52Z</a></p>
+<p class="pr-title" id="digest-pr-clickhouse-129851"><a href="https://github.com/ClickHouse/ClickHouse/pull/129851" rel="noreferrer">PR #129851｜主线 / master</a></p>
+<p>优化 Int128、Int256、Decimal128 和 Decimal256 的 DefaultHash 哈希处理，改善特定宽整数及定点数作为键时内存哈希表退化为二次复杂度的问题。</p>
+<p>重要性与适用范围：适用于处理各个64位字相等、或仅最高位字不同的数据，减少集中哈希碰撞造成的性能退化；影响包括 arrayDistinct、arrayUniq 在内的相关哈希表操作，DefaultHash64 保持不变。</p>
+<p>官方原文证据（保留基准及适用条件）：<br />
+Discovered in: https://github.com/ClickHouse/ClickHouse/pull/107554#discussion_r4494435008</p>
+<p><code>DefaultHash</code> for <code>Int128</code>, <code>Int256</code>, <code>Decimal128</code> and <code>Decimal256</code> XOR-folds the 64-bit words, and the 256-bit case shifts by 256 instead of 192, dropping the highest word. Values whose words are equal or differ only in the highest word all collide, so hash tables keyed by them become quadratic (e.g. <code>arrayUniq</code>).</p>
+<p><code>DefaultHash64</code> is left unchanged - not sure if it's safe to change it.</p>
+<h3>Changelog category (leave one):</h3>
+<ul>
+<li>Performance Improvement</li>
+</ul>
+<h3>Changelog entry (a <a href="https://github.com/ClickHouse/ClickHouse/blob/master/docs/changelog_entry_guidelines.md" rel="noreferrer">user-readable short description</a> of the changes that goes into CHANGELOG.md):</h3>
+<p>Improved performance of in-memory hash tables keyed by <code>Int128</code>, <code>Int256</code>, <code>Decimal128</code> and <code>Decimal256</code> values, which could become quadratic for values whose 64-bit words are equal or differ only in the highest word, for example in <code>arrayDistinct</code> and <code>arrayUniq</code></p>
+<hr />
+<p>Workflow [PR (https://s3.amazonaws.com/clickhouse-test-reports/praktika.html?PR=129851&amp;sha=latest&amp;name_0=PR)]</p>
+<p>状态：本日已合并；除下列明确发布证据外，未确认已进入发布版。</p>
+<p><a href="https://github.com/ClickHouse/ClickHouse/pull/129851" rel="noreferrer">本日合并 PR #129851｜主线 / master｜2026-12-19T16:32:24Z</a></p>
+<p class="pr-title" id="digest-pr-clickhouse-140759"><a href="https://github.com/ClickHouse/ClickHouse/pull/140759" rel="noreferrer">PR #140759｜主线 / master</a></p>
+<p>KeyCondition 识别由 left、substring 或 position 表达的等价字符串前缀谓词，复用 startsWith 的范围提取逻辑，利用主键跳过无关数据粒度，原有逐行过滤保持不变。</p>
+<p>重要性与适用范围：适用于字符串列可利用主键裁剪的 MergeTree 查询，可避免等价前缀条件因函数写法不同而触发全量扫描。仅对满足等价条件的谓词生效，例如截取长度必须与前缀字节长度一致。</p>
+<p>官方原文证据（保留基准及适用条件）：<br />
+ClickHouse already uses the primary key to skip granules for predicates such as <code>startsWith(s, 'ab')</code>. However, equivalent predicates expressed using <code>left</code>, <code>substring</code>, or <code>position</code> can result in a full scan.</p>
+<p>For example, given a <code>MergeTree</code> table with <code>ORDER BY s</code>, all four queries select the same rows.</p>
+<pre><code class="language-sql">SELECT count() FROM t WHERE startsWith(s, 'ab');
+SELECT count() FROM t WHERE left(s, 2) = 'ab';
+SELECT count() FROM t WHERE substring(s, 1, 2) = 'ab';
+SELECT count() FROM t WHERE position(s, 'ab') = 1;
+</code></pre>
+<p><code>KeyCondition</code> now recognizes these equivalent predicates and reuses the existing <code>startsWith</code> range extraction logic. For the examples above, this produces the range <code>s &gt;= 'ab' AND s &lt; 'ac'</code>.</p>
+<p>The optimization applies only when the predicates are equivalent. For example, <code>left(s, 3) = 'ab'</code> is excluded because the requested length differs from the prefix's byte length. The original row-level filter remains unchanged.</p>
+<p>状态：本日已合并；除下列明确发布证据外，未确认已进入发布版。</p>
+<p><a href="https://github.com/ClickHouse/ClickHouse/pull/140759" rel="noreferrer">本日合并 PR #140759｜主线 / master｜2026-12-19T16:43:26Z</a></p>
+<p class="pr-title" id="digest-pr-clickhouse-142562"><a href="https://github.com/ClickHouse/ClickHouse/pull/142562" rel="noreferrer">PR #142562｜主线 / master</a></p>
+<p>Arrow 和 ArrowStream 输出格式将 LZ4 帧块大小从 4 MiB 改为 256 KiB，减少按帧声明上限分配缓冲区的读取器在解码时的内存分配与清零开销。</p>
+<p>重要性与适用范围：主要改善使用 lz4_flex 的 arrow-rs 读取压缩 Arrow 数据时的解码性能；ClickHouse、Arrow C++ 和 pyarrow 从 Arrow 元数据获取大小，不受此问题影响。</p>
+<p>官方原文证据（保留基准及适用条件）：<br />
+The native Arrow writer declares a 4 MiB maximum block size in every LZ4 frame. Readers that size their buffers from the declared maximum, like arrow-rs with <code>lz4_flex</code>, allocate and zero 4 MiB or more per compressed buffer, which made decoding 5-11 times slower than for the 64 KiB blocks written before 26.7. The measurements in the issue show 256 KiB blocks compress as well as 4 MiB (the LZ4 match window is 64 KiB) and decode fast, so the frames now declare 256 KiB. ClickHouse, Arrow C++ and pyarrow take the size from the Arrow metadata and are not affected. This is the smaller alternative to a new setting.</p>
+<p>Closes: https://github.com/ClickHouse/ClickHouse/issues/142344</p>
+<h3>Changelog category (leave one):</h3>
+<ul>
+<li>Performance Improvement</li>
+</ul>
+<h3>Changelog entry (a <a href="https://github.com/ClickHouse/ClickHouse/blob/master/docs/changelog_entry_guidelines.md" rel="noreferrer">user-readable short description</a> of the changes that goes into CHANGELOG.md):</h3>
+<p>The <code>Arrow</code> and <code>ArrowStream</code> output formats write LZ4 frames with 256 KiB blocks instead of 4 MiB, which makes reading them with arrow-rs several times faster.</p>
+<hr />
+<p>Workflow [PR (https://s3.amazonaws.com/clickhouse-test-reports/praktika.html?PR=142562&amp;sha=latest&amp;name_0=PR)]<br />
+Sync PR [sync-upstream/pr/142562 (https://github.com/search?q=head%3Async-upstream%2Fpr%2F142562+org%3AClickHouse+type%3Apr&amp;type=pullrequests)]</p>
+<p>状态：本日已合并；除下列明确发布证据外，未确认已进入发布版。</p>
+<p><a href="https://github.com/ClickHouse/ClickHouse/pull/142562" rel="noreferrer">本日合并 PR #142562｜主线 / master｜2026-12-19T17:14:03Z</a></p>
+<p class="pr-title" id="digest-pr-clickhouse-133129"><a href="https://github.com/ClickHouse/ClickHouse/pull/133129" rel="noreferrer">PR #133129｜主线 / master</a></p>
+<p>优化 LZ4 压缩的 MergeTree 列读取：当压缩块恰好在读取终点结束时，利用目标列的尾部填充直接解压到列中，省去先解压到内部缓冲区再复制的步骤。</p>
+<p>重要性与适用范围：减少列读取路径上的内存复制，主要适用于宽行 PREWHERE 等单粒度读取场景；收益取决于块边界及列尾部可用空间，不应泛化为所有压缩编码或查询均有加速。</p>
+<p>官方原文证据（保留基准及适用条件）：<br />
+Reading <code>LZ4</code>-compressed <code>MergeTree</code> columns no longer copies a compressed block that ends exactly where a read ends: it is decompressed straight into the column, using the column's padding for the decoder's over-write. One-granule reads of <code>LZ4</code> data (e.g. <code>PREWHERE</code> on wide rows) are up to 35% faster. Closes #132900.</p>
+<h3>Description</h3>
+<p><code>CompressedReadBufferFromFile::readBig</code> decompresses a block straight into the destination only if the block plus the codec's extra bytes fit before <code>to + n</code>. <code>LZ4</code> declares 64 extra bytes (its decoder may write that far past its output), so a block ending exactly at <code>to + n</code> was decompressed into the buffer's own memory and copied. MergeTree starts a new compressed block at a mark once the buffered data reaches <code>min_compress_block_size</code>, so with wide rows a one-granule read copies every block; since #122919, <code>PREWHERE</code> reads of wide rows are one granule each.</p>
+<p>The bulk deserializers read into a <code>PaddedPODArray</code>, whose memory continues past <code>to + n</code> (unused capacity plus <code>pad_right</code>). The new <code>ReadBuffer::readBigWithPadding(to, n, padding)</code> (default: <code>readBig</code>) passes that tail, and <code>CompressedReadBufferFromFile</code> also decompresses directly when the extra bytes fit into it. Callers: numbers (least gain, the copied block is small), <code>Decimal</code>, <code>UUID</code>, <code>IPv4</code>/<code>IPv6</code>, <code>FixedString</code> and `Str</p>
+<p>状态：本日已合并；除下列明确发布证据外，未确认已进入发布版。</p>
+<p><a href="https://github.com/ClickHouse/ClickHouse/pull/133129" rel="noreferrer">本日合并 PR #133129｜主线 / master｜2026-12-19T17:26:41Z</a></p>
+<p class="pr-title" id="digest-pr-clickhouse-141799"><a href="https://github.com/ClickHouse/ClickHouse/pull/141799" rel="noreferrer">PR #141799｜主线 / master</a></p>
+<p>将 Iceberg INSERT 的 Puffin 统计文件上传移至 IO 线程池，与清单及清单列表写入并行执行；写入 metadata.json 前仍等待上传完成，避免已提交快照引用缺失文件。</p>
+<p>重要性与适用范围：优化开启 NDV 统计写入时对象存储上的 INSERT 提交路径，通过重叠上传与清单写入减少串行等待。本地 MinIO 测试显示提交耗时下降，本地磁盘无变化；其他数据修改操作仍保持串行写入。</p>
+<p>官方原文证据（保留基准及适用条件）：</p>
+<ul>
+<li><strong>Parallel PUT:</strong> The INSERT builds the Puffin file first, starts its PUT on the IO thread pool, and writes the manifests and the manifest list meanwhile. It waits for the PUT before writing <code>metadata.json</code>, so a committed snapshot never points at a missing file.</li>
+<li><strong>Failed PUT:</strong> The INSERT drops the new statistics entry (the metadata's <code>statistics</code> go back to what they were, the parent's entry included), removes the file, and commits without new statistics, as it does today when writing statistics fails. A new failpoint case in <code>05620</code> covers it.</li>
+<li><strong>Scope:</strong> INSERT only. UPDATE, DELETE, DROP PARTITION and OPTIMIZE keep the inline write.</li>
+<li><strong>Result:</strong> 100 INSERTs of 100 rows into a 16-column table on S3 (local MinIO), Release: 61 ms → 53 ms per commit. No change on local disk.</li>
+<li><strong>Related:</strong> other fixes for the same slowdown:
+<ul>
+<li>#141734 replaces the parent snapshot's statistics entry instead of appending one.</li>
+<li>#141816 skips sketching when the parent snapshot has rows but no sketch.</li>
+<li>#141874 makes the sketch union and the field-id lookup cheaper.</li>
+<li>#143151 builds the column sketches in a sorted hash buffer.</li>
+</ul>
+</li>
+</ul>
+<p>状态：本日已合并；除下列明确发布证据外，未确认已进入发布版。</p>
+<p><a href="https://github.com/ClickHouse/ClickHouse/pull/141799" rel="noreferrer">本日合并 PR #141799｜主线 / master｜2026-12-19T17:29:52Z</a></p>
+<p class="pr-title" id="digest-pr-clickhouse-143236"><a href="https://github.com/ClickHouse/ClickHouse/pull/143236" rel="noreferrer">PR #143236｜主线 / master</a></p>
+<p>基于计划的并行副本将发起端已完整构建的 IN 子查询集合按值发送给副本，使此前因子查询计划被消耗而留在本地的读取能够分布式执行，副本无需重复运行子查询。</p>
+<p>重要性与适用范围：适用于 PREWHERE、行策略、虚拟列过滤及含嵌套 IN 或字典的键条件，扩大并行读取的适用范围；集合超过传输行数或字节限制时，改为发送仍可用的计划，否则保持本地读取。</p>
+<p>官方原文证据（保留基准及适用条件）：<br />
+Related: https://github.com/ClickHouse/ClickHouse/pull/133623</p>
+<p>Plan-based parallel replicas ship an <code>IN (subquery)</code> set to the replicas as its subquery plan. Some sets are built on the initiator before the plan fragment is made, and the build consumes that plan: the analysis of the primary key, the partition key and the skip indexes when the plan cannot be copied (a nested <code>IN</code>, a dictionary), and always the sets of <code>PREWHERE</code>, row policies and filters by virtual columns. Such a set had nothing to ship, and the whole read stayed local. Query-based parallel replicas distribute these reads.</p>
+<p>Now a set that is built with all its values is shipped as the values (<code>TupleValues</code>, as <code>make_distributed_plan</code> does), within <code>max_rows_to_transfer</code> and <code>max_bytes_to_transfer</code> (no limit by default). A bigger set is shipped as its plan if it still has one, otherwise the read stays local; unlike <code>make_distributed_plan</code>, the query does not fail. The replicas do not run the subquery again, and all of them use the set of the initiator. The in-place build for <code>PREWHERE</code>, row policies and virtual columns keeps the values of the set under plan-based parallel replicas, as it does for <code>make_distributed_plan</code>. These builds stop keeping the values once they exceed <code>max_rows_to_transfer</code> or <code>max_bytes_to_transfer</code>. The new profile event <code>SetsElementsDropped</code> counts such sets. A set that is not built yet is still shipped as its plan.</p>
+<p>状态：本日已合并；除下列明确发布证据外，未确认已进入发布版。</p>
+<p><a href="https://github.com/ClickHouse/ClickHouse/pull/143236" rel="noreferrer">本日合并 PR #143236｜主线 / master｜2026-12-19T18:11:30Z</a></p>
+<p class="pr-title" id="digest-pr-clickhouse-143797"><a href="https://github.com/ClickHouse/ClickHouse/pull/143797" rel="noreferrer">PR #143797｜主线 / master</a></p>
+<p>优化 initializeAggregation 对不在 arena 中分配内存的 -State 聚合函数的处理：直接在结果列的 arena 中创建状态并批量移入结果，替代逐行创建新状态、合并和销毁原状态的复制路径。</p>
+<p>重要性与适用范围：适用于 -State 组合器本身且不在 arena 中分配内存的聚合函数，可减少状态复制及逐行虚函数调用开销；其他函数仍保留复制路径，不应将收益泛化到所有聚合初始化操作。</p>
+<p>官方原文证据（保留基准及适用条件）：<br />
+Related: https://github.com/ClickHouse/ClickHouse/pull/133736</p>
+<p>For a <code>-State</code> function, <code>initializeAggregation</code> inserted each state with <code>insertMergeResultInto</code>: it allocated and created a new state in the arena of the result column (<code>sizeOfData</code>, <code>alignOfData</code>, <code>create</code>), merged the state into it and destroyed the original, all per row through virtual calls. Now, when the function is the <code>-State</code> combinator itself and does not allocate in the arena, the states are created in the arena of the result column and moved into it with <code>insertResultIntoBatch</code>, which destroys the states it did not move, also on exception. The arena is the one the states were copied into before, so the size of the result is counted as before. Other functions keep the copy: the arena of a function that allocates in it can also hold allocations that the final state does not use any more (for example the replaced nodes of <code>groupArrayLast</code>), the <code>Nullable</code> adapter inserts a default for skipped rows and keeps their</p>
+<p>状态：本日已合并；除下列明确发布证据外，未确认已进入发布版。</p>
+<p><a href="https://github.com/ClickHouse/ClickHouse/pull/143797" rel="noreferrer">本日合并 PR #143797｜主线 / master｜2026-12-19T18:11:30Z</a></p>
+<p class="pr-title" id="digest-pr-clickhouse-144100"><a href="https://github.com/ClickHouse/ClickHouse/pull/144100" rel="noreferrer">PR #144100｜主线 / master</a></p>
+<p>Cascades 优化器在分布式两阶段 top-N 的各节点排序上方增加显式本地 Limit 步骤，使读取表的节点可应用 top-K 动态过滤和延迟物化优化，不改变查询结果。</p>
+<p>重要性与适用范围：适用于同时启用 make_distributed_plan 和 enable_cascades_optimizer 的 ORDER BY ... LIMIT 查询，使分布式节点内计划获得与单节点相同的相关优化；未提供量化性能收益。</p>
+<p>官方原文证据（保留基准及适用条件）：<br />
+Related: https://github.com/ClickHouse/ClickHouse/pull/113111<br />
+Related: https://github.com/ClickHouse/ClickHouse/pull/135945</p>
+<p>The Cascades optimizer splits <code>ORDER BY ... LIMIT</code> into a sort with a limit on each node and a merge on the initiator. This change adds a <code>Limit (local top-N)</code> step above the sort of each node, as the rule-based distributed planner does. The step makes the limit of each node explicit in the plan, so the part of the plan for a node has the same form as <code>ORDER BY ... LIMIT</code> on one node and gets the same optimizations. It does not change the rows.</p>
+<h3>Changelog category (leave one):</h3>
+<ul>
+<li>Performance Improvement</li>
+</ul>
+<h3>Changelog entry (a <a href="https://github.com/ClickHouse/ClickHouse/blob/master/docs/changelog_entry_guidelines.md" rel="noreferrer">user-readable short description</a> of the changes that goes into CHANGELOG.md):</h3>
+<p><code>ORDER BY ... LIMIT</code> queries in a distributed query plan from the Cascades optimizer (<code>make_distributed_plan = 1</code>, <code>enable_cascades_optimizer = 1</code>) now use the top-K filter (<code>use_top_k_dynamic_filtering</code>) and lazy materialization (<code>query_plan_optimize_lazy_materialization</code>) on each node that reads the table.</p>
+<p>🤖 Generated with Claude Code (https://claude.com/claude-code)</p>
+<hr />
+<p>状态：本日已合并；除下列明确发布证据外，未确认已进入发布版。</p>
+<p><a href="https://github.com/ClickHouse/ClickHouse/pull/144100" rel="noreferrer">本日合并 PR #144100｜主线 / master｜2026-12-19T18:11:30Z</a></p>
+<p class="pr-title" id="digest-pr-clickhouse-143809"><a href="https://github.com/ClickHouse/ClickHouse/pull/143809" rel="noreferrer">PR #143809｜主线 / master</a></p>
+<p>优化 RapidJSON 对象键查找，改用引用原始键的 Value 调用按长度比较的 FindMember 重载，避免每次查找创建临时字符串、复制键及调用 strlen。</p>
+<p>重要性与适用范围：适用于设置 allow_simdjson = 0 或未使用 simdjson 的 JSON 函数，可减少键查找运行时开销，并完整比较含零字节的键；不代表所有 JSON 解析路径均有收益。</p>
+<p>官方原文证据（保留基准及适用条件）：<br />
+Related: https://github.com/ClickHouse/ClickHouse/pull/133736</p>
+<p><code>RapidJSONParser::Object::find</code>, used by the JSON functions with <code>allow_simdjson = 0</code> (or without simdjson), copied every key into a temporary <code>std::string</code>. <code>rapidjson::StringRef</code> then converted to <code>const char *</code>, so the call took the <code>FindMember(const Ch *)</code> overload, which runs <code>strlen</code> on the key. That is an allocation, a copy and a <code>strlen</code> per lookup, and a key with a zero byte was cut at it: <code>JSONExtractInt('{&quot;a&quot;:1,&quot;a\^@b&quot;:2}', 'a\0b')</code> returned 1 and <code>JSONHas('{&quot;a&quot;:1}', 'a\0b')</code> returned 1, while simdjson returns 2 and 0.</p>
+<p>Pass a <code>Value</code> that refers to the key to the <code>FindMember(const GenericValue &amp;)</code> overload, which compares by length. A key longer than the 32-bit length of a <code>Value</code> matches nothing.</p>
+<p><code>json_extract_rapidjson</code> queries, 1M rows, <code>max_threads = 1</code>, Sapphire Rapids, before -&gt; after:</p>
+<ul>
+<li><code>JSONExtractString</code> (<code>rapidjson-1</code>): CFI 149 -&gt; 143 ms, without CFI 151 -&gt; 144 ms</li>
+</ul>
+<p>状态：本日已合并；除下列明确发布证据外，未确认已进入发布版。</p>
+<p><a href="https://github.com/ClickHouse/ClickHouse/pull/143809" rel="noreferrer">本日合并 PR #143809｜主线 / master｜2026-12-19T18:14:17Z</a></p>
+<p class="pr-title" id="digest-pr-clickhouse-143810"><a href="https://github.com/ClickHouse/ClickHouse/pull/143810" rel="noreferrer">PR #143810｜主线 / master</a></p>
+<p>调整 chameleon_ptr 的可变访问器，直接通过 const_cast 返回底层 immutable_ptr 的指针，避免子列访问时向下转换引发的列继承层级检查，同时保留引用计数断言。</p>
+<p>重要性与适用范围：优化针对数组、可空列等结构的子列可变访问路径，主要适用于启用 CFI 的场景；输入提供了 aarch64 环境下的性能测试结果，但不能据此推断所有架构或查询均有收益。</p>
+<p>官方原文证据（保留基准及适用条件）：<br />
+Related: https://github.com/ClickHouse/ClickHouse/pull/133736</p>
+<p>The non-const <code>get</code> and <code>operator*</code> of <code>chameleon_ptr</code> (the <code>WrappedPtr</code> members of columns, such as the offsets and the nested column of <code>ColumnArray</code> or the nested column and the null map of <code>ColumnNullable</code>) called <code>assumeMutableRef</code> through the pointed object, which casts <code>this</code> from <code>COW&lt;Derived&gt;</code> back to <code>Derived</code>. The object already has the type <code>T</code>, but with CFI the downcast is checked against the whole hierarchy of <code>IColumn</code> on every mutable access of a subcolumn. Now they return the pointer of the <code>immutable_ptr</code> with <code>const_cast</code>, with the same assertion on the use count.</p>
+<p>aarch64 with CFI, 60 queries of the performance tests that are slower with CFI on both architectures: geometric mean 0.998, <code>sparse_prewhere_array_runs</code> -6%, <code>low_cardinality_from_json</code> -3..5%, <code>formats_nested_read</code> -3..4%, <code>arg_min_max_tuple</code> -4%.</p>
+<h3>Changelog category (leave one):</h3>
+<ul>
+<li>Not for changelog (changelog entry is not required)</li>
+</ul>
+<p>状态：本日已合并；除下列明确发布证据外，未确认已进入发布版。</p>
+<p><a href="https://github.com/ClickHouse/ClickHouse/pull/143810" rel="noreferrer">本日合并 PR #143810｜主线 / master｜2026-12-19T18:14:17Z</a></p>
+<p class="pr-title" id="digest-pr-clickhouse-143873"><a href="https://github.com/ClickHouse/ClickHouse/pull/143873" rel="noreferrer">PR #143873｜主线 / master</a></p>
+<p>将聚合数据初始化函数的大小提示参数从按值传递改为常量引用传递，避免默认空参数在栈上构造、复制时产生存储转发停顿，优化有序聚合逐组初始化的运行时路径。</p>
+<p>重要性与适用范围：适用于有序聚合中每组均调用初始化函数的场景，尤其是每行形成一组的查询；输入中的单线程测试显示收益集中在启用CFI的构建，未启用CFI及其他测试查询未见变化。</p>
+<p>官方原文证据（保留基准及适用条件）：<br />
+Related: https://github.com/ClickHouse/ClickHouse/pull/133736</p>
+<p><code>AggregatedDataVariants::init</code> took <code>std::optional&lt;SizeHint&gt;</code> by value. A caller with the default <code>std::nullopt</code> built the optional on the stack with two byte stores and then copied the 32 bytes into the argument with one vector load. That load cannot be forwarded from the smaller stores, so it waits until they are written to the cache. Aggregation in order calls <code>init</code> from <code>Aggregator::executeOnIntervalWithoutKey</code> for every group, so the stall is paid once per group; it was most of the time of that function. Pass the hint by const reference.</p>
+<p><code>aggregation_in_order_partial_key</code>, <code>max_threads = 1</code>, Sapphire Rapids, before -&gt; after:</p>
+<ul>
+<li>query 5 (<code>GROUP BY a</code>, one group per row): CFI 26 -&gt; 23 ms (without CFI: 21 ms)</li>
+<li>query 3 (<code>GROUP BY a, nc</code>): CFI 204 -&gt; 193 ms (without CFI: 189 ms)</li>
+<li>without CFI, and the other queries of the test: no change</li>
+</ul>
+<p>状态：本日已合并；除下列明确发布证据外，未确认已进入发布版。</p>
+<p><a href="https://github.com/ClickHouse/ClickHouse/pull/143873" rel="noreferrer">本日合并 PR #143873｜主线 / master｜2026-12-19T18:17:38Z</a></p>
+<p class="pr-title" id="digest-pr-clickhouse-134399"><a href="https://github.com/ClickHouse/ClickHouse/pull/134399" rel="noreferrer">PR #134399｜主线 / master</a></p>
+<p>优化比较与类型转换的查询规划：复用已保存的会话格式设置哈希，避免重复计算，并将已更改设置的哈希处理移至非内联辅助函数，缩减热点代码。</p>
+<p>重要性与适用范围：适用于包含比较或类型转换的查询，尤其是规划开销占比较高的 MergeTree 短查询；通过减少格式设置哈希的重复计算及内联代码开销加快规划，同时保持哈希结果不变。</p>
+<p>官方原文证据（保留基准及适用条件）：</p>
+<h3>Changelog entry (a <a href="https://github.com/ClickHouse/ClickHouse/blob/master/docs/changelog_entry_guidelines.md" rel="noreferrer">user-readable short description</a> of the changes that goes into CHANGELOG.md):</h3>
+<p>Planning of queries with comparisons and type conversions is faster: the hash of the session's format settings is computed once instead of twice for each comparison or conversion, and the code that computes it is 16 times smaller. This makes short queries over MergeTree tables a few percent faster.</p>
+<h3>Description</h3>
+<p><code>getFormatSettings</code> hashes the session's format settings (<code>getFormatSettingsHash</code>, #119168) and stores the result in <code>FormatSettings::source_settings_hash</code>. Two things made this costly during query planning:</p>
+<ul>
+<li><code>getFormatSettingsHash</code> expanded a comparison inline for each of the 331 <code>FORMAT_FACTORY_SETTINGS</code>, so the function was 536 KB of code (release, <code>nm -S</code>), although a session usually changes none of them.</li>
+<li><code>ComparisonParams</code>, <code>FunctionConvertSettings</code>, <code>FunctionToJSONString</code> and <code>JSONOverloadResolver</code> computed the same hash again right after <code>getFormatSettings</code>.</li>
+</ul>
+<p>The changed-setting branch now calls a non-inlined helper and is marked unlikely. It hashes the same bytes in the same order, so the hash value does not change. The four constructors, the only places that recomputed it, reuse the stored hash. <code>getFormatSettingsHash</code> is now 32,791 bytes (was 536,127); the helper's 26 instantiations add 4</p>
+<p>状态：本日已合并；除下列明确发布证据外，未确认已进入发布版。</p>
+<p><a href="https://github.com/ClickHouse/ClickHouse/pull/134399" rel="noreferrer">本日合并 PR #134399｜主线 / master｜2026-12-19T19:20:13Z</a></p>
+<p class="pr-title" id="digest-pr-clickhouse-137469"><a href="https://github.com/ClickHouse/ClickHouse/pull/137469" rel="noreferrer">PR #137469｜主线 / master</a></p>
+<p>针对同时配置行删除 TTL 与迁移或重压缩 TTL 的表，TTL 删除合并跳过完全过期分片的读取，并复用 TTLTransform::finalize 生成所需元数据。</p>
+<p>重要性与适用范围：避免为丢弃完全过期分片而打开源分片并读取首批数据块，减少不必要的读取开销。列级、GROUP BY、WHERE TTL，以及带投影且配置迁移或重压缩 TTL 的表仍保留原读取管线。</p>
+<p>官方原文证据（保留基准及适用条件）：<br />
+any size.</p>
+<h3>Description</h3>
+<p>Reported in #116707 on 26.8.54.12. Since #105859 a TTL drop merge of fully expired parts skips the read pipeline only when the table's TTL is just a rows TTL. With a move or recompression TTL too, the merge opens every source part and reads its first blocks.</p>
+<p>The gate was narrow because the short-circuit wrote the empty part's TTL infos by hand, which matches the pipeline only for a rows TTL. For a move or recompression TTL, the pipeline also writes a <code>{0, 0}</code> entry per rule into <code>ttl.txt</code>, so widening the gate alone would change the part's checksums.</p>
+<p>The short-circuit now takes these infos from <code>TTLTransform::finalize</code>, the pipeline's code, and the gate admits a rows TTL with any move and recompression TTLs. Column, <code>GROUP BY</code> and <code>WHERE</code> TTLs do more than record bounds, so those tables keep the pipeline (04267 cases 4, 6, 7). So do tables with projections and a move or recompression TTL: the pipeline writes empty projection parts, which the short-circuit does not (case 10).</p>
+<p>状态：本日已合并；除下列明确发布证据外，未确认已进入发布版。</p>
+<p><a href="https://github.com/ClickHouse/ClickHouse/pull/137469" rel="noreferrer">本日合并 PR #137469｜主线 / master｜2026-12-19T19:41:15Z</a></p>
+<p class="pr-title" id="digest-pr-clickhouse-121372"><a href="https://github.com/ClickHouse/ClickHouse/pull/121372" rel="noreferrer">PR #121372｜主线 / master</a></p>
+<p>优化查询分析器：当查询返回完整 Map 并使用 mapContainsValue 过滤时，对非索引 Map 列将过滤表达式改写为仅访问 values 子列。</p>
+<p>重要性与适用范围：适用于 WHERE 或 PREWHERE 过滤且需返回完整 Map 的查询，宽字符串键场景可避免过滤前读取和解压键流；通过过滤的行仍读取完整 Map，索引 Map 保持原路径。</p>
+<p>官方原文证据（保留基准及适用条件）：</p>
+<h3>Changelog category (leave one):</h3>
+<ul>
+<li>Performance Improvement</li>
+</ul>
+<h3>Changelog entry (a user-readable short description of the changes):</h3>
+<p>Read only the Map values subcolumn when <code>mapContainsValue</code> is used in a filter and the full Map is also selected, for non-indexed Map columns.</p>
+<h2>What</h2>
+<p><code>mapContainsValue(m, value)</code> already rewrites to <code>has(m.values, value)</code>.</p>
+<p>This allows the same rewrite when the full <code>m</code> column is also returned by the query.</p>
+<p>Indexed Map columns keep the existing index-aware path.</p>
+<h2>Why</h2>
+<p>A value filter does not need Map keys.</p>
+<p>For wide String keys, this avoids reading and decompressing the key stream before the PREWHERE filter.</p>
+<p>The full Map is still read for rows that pass the filter.</p>
+<h2>Implementation</h2>
+<ul>
+<li>Add <code>mapContainsValue</code> to the filter-only Map transformer allowlist.</li>
+<li>Keep the rewrite limited to <code>WHERE</code> and <code>PREWHERE</code> when the full Map is used elsewhere.</li>
+</ul>
+<p>状态：本日已合并；除下列明确发布证据外，未确认已进入发布版。</p>
+<p><a href="https://github.com/ClickHouse/ClickHouse/pull/121372" rel="noreferrer">本日合并 PR #121372｜主线 / master｜2026-12-19T22:28:52Z</a></p>
+<p class="pr-title" id="digest-pr-clickhouse-139153"><a href="https://github.com/ClickHouse/ClickHouse/pull/139153" rel="noreferrer">PR #139153｜主线 / master</a></p>
+<p>优化缺失表名提示的跨库搜索，跳过远程数据库及 Overlay 数据库的表枚举，避免为生成相似表名建议而连接无关远端；查询指定数据库的提示行为保持不变。</p>
+<p>重要性与适用范围：适用于存在远程数据库、查询表名拼写错误或字典源表缺失的场景，尤其可避免无响应远端造成的连接超时等待；代价是不再提供这些被跳过数据库中的相似表名建议。</p>
+<p>官方原文证据（保留基准及适用条件）：<br />
+The &quot;Maybe you meant&quot; suggestion for a missing table no longer lists the tables of remote databases (<code>Remote</code>, <code>RemoteSecure</code>, <code>Cluster</code>, <code>MySQL</code>, <code>PostgreSQL</code>) or <code>Overlay</code> databases other than the one the query names. A typo, or the load of a dictionary whose source table is missing, now reports <code>UNKNOWN_TABLE</code> at once instead of waiting for a connection to every remote server, which could take seconds per database when a server does not answer.</p>
+<h3>Description</h3>
+<p>The hint for a missing table searches every other database for a similar name. Listing the tables of a remote database is a query to another server, and an <code>Overlay</code> database forwards the listing to its sources. The only gate is <code>show_remote_databases_in_system_tables</code> (default <code>true</code>), so an unreachable server cost <code>connect_timeout_with_failover_ms</code> x <code>connections_with_failover_max_tries</code> per replica on every typo.</p>
+<p>状态：本日已合并；除下列明确发布证据外，未确认已进入发布版。</p>
+<p><a href="https://github.com/ClickHouse/ClickHouse/pull/139153" rel="noreferrer">本日合并 PR #139153｜主线 / master｜2026-12-19T22:38:02Z</a></p>
+<p class="pr-title" id="digest-pr-clickhouse-139278"><a href="https://github.com/ClickHouse/ClickHouse/pull/139278" rel="noreferrer">PR #139278｜主线 / master</a></p>
+<p>为实验性 ReaderExecutor 的文件系统缓存读取引入按对齐单元切分新缓存段的机制，仅由其缓存提供器启用，限制预读生成的缓存段范围，减少对象存储读取量和峰值内存占用，传统读取器保持不变。</p>
+<p>重要性与适用范围：适用于启用该实验性执行器、通过文件系统缓存读取对象存储的场景，执行器默认关闭。冷读可减少资源消耗，但部分测试中的耗时改善不显著；首次暖读会打开更多缓存文件，且可能变慢，后续暖读无变化。</p>
+<p>官方原文证据（保留基准及适用条件）：<br />
+<code>FileCache::getOrSet</code> gets an opt-in <code>split_into_cells</code>: new segments also end at multiples of a cell, the smallest multiple of the alignment that is at least 4 MiB. Only the executor's <code>DiskCacheProvider</code> opts in, still with one <code>getOrSet</code> per ask. The legacy reader asks only within its own marks and is unchanged.</p>
+<p>Release builds, 16 threads, 6 paired cold rounds, fix/master [95% CI]; MinIO with netem 5 ms each way, and S3: the web disk in us-east-1 read from us-east-2:</p>
+<div class="table-scroll" role="region" aria-label="数据表格" tabindex="0"><table>
+<thead>
+<tr>
+<th>query</th>
+<th>MinIO + netem</th>
+<th>S3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Q19</td>
+<td>-20% [-31, -7]</td>
+<td>-7% [-18, +7]</td>
+</tr>
+<tr>
+<td>Q20</td>
+<td>-8% [-11, -5]</td>
+<td>-2% [-8, +4]</td>
+</tr>
+<tr>
+<td>Q21</td>
+<td>-10% [-12, -8]</td>
+<td>-4% [-14, +8]</td>
+</tr>
+</tbody>
+</table></div>
+<p>On S3 it is within noise, as in #138718. Everywhere it reads less from object storage (Q19 16-27%, Q20/Q21 4-9%) and peak memory falls 24-35%.</p>
+<p>The first warm run after a cold one opens ~1.7x more cache files: with MinIO, Q21 41 -&gt; 220 ms median (CI [1.13, 9.72]); on S3, no significant change (faster in #138718). Later warm runs: same. After cold Q20 all 794 segments are &lt;= 4 MiB (master: 233 above). Results identical. No performance test: the executor is off by default.</p>
+<p>Found and measured by @ snelheidai.</p>
+<p>状态：本日已合并；除下列明确发布证据外，未确认已进入发布版。</p>
+<p><a href="https://github.com/ClickHouse/ClickHouse/pull/139278" rel="noreferrer">本日合并 PR #139278｜主线 / master｜2026-12-19T22:42:09Z</a></p>
+<p class="pr-title" id="digest-pr-clickhouse-139417"><a href="https://github.com/ClickHouse/ClickHouse/pull/139417" rel="noreferrer">PR #139417｜主线 / master</a></p>
+<p>优化长 SELECT 列表查询的规划开销：合并表达式步骤及构建执行流水线时复用已知输出头，避免对空列重复执行整个表达式 DAG 来计算头信息。</p>
+<p>重要性与适用范围：适用于长投影列表等头信息计算开销较高的查询。复用依据输入头对象一致性或无常量结构匹配等条件；计划重写导致合并步骤的头对象不一致时，仍重新计算。</p>
+<p>官方原文证据（保留基准及适用条件）：</p>
+<h3>Changelog entry (a <a href="https://github.com/ClickHouse/ClickHouse/blob/master/docs/changelog_entry_guidelines.md" rel="noreferrer">user-readable short description</a> of the changes that goes into CHANGELOG.md):</h3>
+<p>Faster planning of queries with long <code>SELECT</code> lists, such as ClickBench Q29: an expression step no longer recomputes a header it already has when two expression steps are merged and when its pipeline is built. Q29 runs 4.8% fewer instructions.</p>
+<h3>Description</h3>
+<p><code>ActionsDAG::updateHeader</code> evaluates the whole DAG over empty columns. For Q29 it runs again for headers that are already known: <code>tryMergeExpressions</code> builds the merged step from the child's input header, and <code>ExpressionStep::transformPipeline</code> computes the header of its transforms from the pipeline header (4.9% of Q29 in the profile of #139268).</p>
+<ul>
+<li>When the parent step was built on the child's output header (the same object), the merged step gets the parent's output header through a new constructor. After an optimization rebuilt the plan below the parent (join reordering, <code>05813</code>), the objects differ and the header is computed.</li>
+<li><code>transformPipeline</code> reuses the output header when the pipeline brings the step's input header: the same object, or the same structure without constants (<code>blocksHaveEqualStructure</code> ignores constant values).</li>
+</ul>
+<p>状态：本日已合并；除下列明确发布证据外，未确认已进入发布版。</p>
+<p><a href="https://github.com/ClickHouse/ClickHouse/pull/139417" rel="noreferrer">本日合并 PR #139417｜主线 / master｜2026-12-19T22:46:50Z</a></p>
+<p class="pr-title" id="digest-pr-clickhouse-143756"><a href="https://github.com/ClickHouse/ClickHouse/pull/143756" rel="noreferrer">PR #143756｜主线 / master</a></p>
+<p>将查询隐私值收集的锚点搜索限制在当前表达式内；隐藏值总量超过256字节时，为每条查询构建Aho-Corasick自动机，单次扫描完成消息脱敏，并复用AST格式化结果、减少标识符解析器分配。</p>
+<p>重要性与适用范围：适用于包含大量需隐藏参数的函数调用、尤其混合字面量与表达式的长查询，可避免隐私值收集中的二次复杂度，并降低日志及异常消息反复匹配隐藏值的运行时开销。</p>
+<p>官方原文证据（保留基准及适用条件）：<br />
+Masking query secrets became quadratic in the query length when a hidden argument list mixes a literal and an expression, like <code>encrypt('a', 'b', c)</code>: for every such marker, <code>collectHiddenValues</code> searched the rest of the query for an anchor that is not there. A statement with 40000 such calls took 11.5 s instead of 0.35 s. The search is now bounded by the end of the expression, which gives the same decisions.</p>
+<p>The messages of such a query, like its log lines and exceptions, were masked by searching each message once for every value the query hides, and a query can hide one for every function call. When the values are larger than 256 bytes in total, an Aho-Corasick automaton of them is built once per query and finds all of them in one pass over a message; smaller values are still looked for one by one. A statement with 12000 calls hiding different values takes 130 ms instead of 2 s, and one with 4000 values sharing their beginning, which the message repeats, 128 ms instead of 6 s.</p>
+<p>The rest of the PR makes the same statement cheaper to process, based on profiles of the server (<code>trace_log</code>):</p>
+<ul>
+<li>The AST is formatted once for both the collected secrets and the query log, instead of twice.</li>
+<li><code>ParserCompoundIdentifier</code> no longer allocates its parsers on every call.</li>
+</ul>
+<p>状态：本日已合并；除下列明确发布证据外，未确认已进入发布版。</p>
+<p><a href="https://github.com/ClickHouse/ClickHouse/pull/143756" rel="noreferrer">本日合并 PR #143756｜主线 / master｜2026-12-19T23:18:36Z</a></p>
+<p class="pr-title" id="digest-pr-clickhouse-140695"><a href="https://github.com/ClickHouse/ClickHouse/pull/140695" rel="noreferrer">PR #140695｜主线 / master</a></p>
+<p>针对两表 Nullable 列上的 (a = b) = 1 条件，恢复安全情况下的布尔包装折叠，让规划器重新识别等值连接键，避免退化为交叉连接。</p>
+<p>重要性与适用范围：这项改动改善特定 Nullable 连接条件的执行计划，查询结果保持不变。优化限于满足安全检查的跨表列连接键，不适用于表达式键、类型不同或含 Dynamic 等情况。</p>
+<p>官方原文证据（保留基准及适用条件）：<br />
+Since #136533 (master only), the analyzer keeps <code>= 0</code> and <code>= 1</code> around every Nullable boolean-valued <code>f</code>, for text index direct read (#106922). Over Nullable keys this hides the join key from the planner and <code>CrossToInnerJoinPass</code>: <code>t1 JOIN t2 ON (t1.a = t2.b) = 1</code> and <code>FROM t1, t2 WHERE (t1.a = t2.b) = 1</code> (with <code>cross_to_inner_join_rewrite = 1</code>) became cross joins. Results are the same; 26.11 plans <code>inner</code>.</p>
+<p>Now <code>f = 0/1</code> around a Nullable <code>f</code> folds again when <code>f</code> is JOIN keys: <code>x = y</code>, or an <code>and</code>/<code>or</code> of such, with <code>x</code> and <code>y</code> columns of two different tables. The wrapper stays when a key would change the result or fail: keys of different types (the JOIN casts them, which can throw where <code>equals</code> does not), <code>Dynamic</code> anywhere in a key type, a type whose key matches pairs <code>equals</code> rejects (floats, <code>Variant</code>, tuples with Nullable elements). An expression key keeps it too: a JOIN key is computed for every row, without short-circuit. So no one-table predicate in <code>f</code> reaches direct read (#106922). Values are kept: <code>NULL = 1</code> and <code>NULL = 0</code> are NULL. One-table <code>f</code>, <code>!=</code>, <code>IN</code>, <code>&lt;=&gt;</code> and <code>IS TRUE</code> keep the wrapper. As on 26.11, <code>ON ((a = b) = 1) OR (c = intDiv(d, z))</code> then computes <code>intDiv</code> for every row.</p>
+<p>状态：本日已合并；除下列明确发布证据外，未确认已进入发布版。</p>
+<p><a href="https://github.com/ClickHouse/ClickHouse/pull/140695" rel="noreferrer">本日合并 PR #140695｜主线 / master｜2026-12-19T23:27:09Z</a></p>
+<p class="pr-title" id="digest-pr-clickhouse-142188"><a href="https://github.com/ClickHouse/ClickHouse/pull/142188" rel="noreferrer">PR #142188｜主线 / master</a></p>
+<p>文件系统缓存的定位读取改为传递 filesystem_cache_boundary_alignment，默认不再强制扩展为对齐缓存段，减少 Parquet 等对象存储扫描因缓存占用膨胀而反复淘汰自身数据的问题；本地磁盘读取不变。</p>
+<p>重要性与适用范围：主要改善缓存容量不足以容纳对齐后扫描数据的重复查询，减少重新读取对象存储。大缓存场景可能因失去预读而变慢，可通过显式设置对齐参数恢复原有预读行为，并非所有负载都受益。</p>
+<p>官方原文证据（保留基准及适用条件）：<br />
+<code>CachedOnDiskReadBufferFromFile::readBigAt</code> called <code>FileCache::getOrSet</code> without the read's alignment, so each positional read (one per Parquet column chunk) became a 4 MiB-aligned segment. For table engines and table functions <code>filesystem_cache_boundary_alignment</code> is 0 (no alignment) by default (#71827, #118791), and the sequential path and <code>DiskCacheProvider</code> pass it; <code>readBigAt</code> (#71781) was opened before the parameter and merged without it. ClickBench Q2 reads ~0.4 GB but creates ~1.6 GB of segments, so a 1 GB cache evicts them and every repetition re-reads S3 (analysis by @ snelheidai in #140030). This PR passes it too. Disk reads are unchanged. The issue's adaptive patch is not taken: its per-cache state makes a query's reads depend on earlier ones.</p>
+<p>ClickBench <code>hits_{0..99}.parquet</code> on SeaweedFS, 20 ms to first byte, release builds, LRU cache, <code>max_threads = 2</code>:</p>
+<ul>
+<li>1 GB cache: hot 0.12x geomean on Q1 Q2 Q3 Q9 Q10 Q11; all 43 queries: hot total 0.68x, cold 1.00x.</li>
+<li>16 GB cache, all 43 queries: hot total 1.00x, cold 1.04x.</li>
+</ul>
+<p>Where it loses: in a large cache, master's 4 MiB windows served later reads as read-ahead. A warm sequence (Q1 Q2 Q3 Q9 Q19 Q32, empty 16 GB cache) takes 1.39x on its first pass (2196 vs 1193 GETs); cold, ClickBench queries take up to 1.17x, ORC with 2 MiB stripes 1.30x and 1-4 MB Parquet objects 1.10x (about twice the GETs, #140489). <code>filesystem_cache_boundary_alignment = 4194304</code> restores master. For the cache owners: should large ca</p>
+<p>状态：本日已合并；除下列明确发布证据外，未确认已进入发布版。</p>
+<p><a href="https://github.com/ClickHouse/ClickHouse/pull/142188" rel="noreferrer">本日合并 PR #142188｜主线 / master｜2026-12-20T00:37:04Z</a></p>
+<p class="pr-title" id="digest-pr-clickhouse-136930"><a href="https://github.com/ClickHouse/ClickHouse/pull/136930" rel="noreferrer">PR #136930｜主线 / master</a></p>
+<p>针对两个主键以连接等值键开头的 MergeTree 表，ASOF JOIN 的全排序归并执行按等值键的主键范围分片并行处理，不将不等值键纳入分片依据，替代单线程归并连接。</p>
+<p>重要性与适用范围：适用于 full_sorting_merge 和 parallel_full_sorting_merge 的相应查询，可通过并行执行降低连接耗时；无等值键的 ASOF JOIN、哈希连接及按分区分片不在优化范围内。</p>
+<p>官方原文证据（保留基准及适用条件）：</p>
+<h3>Changelog entry (a <a href="https://github.com/ClickHouse/ClickHouse/blob/master/docs/changelog_entry_guidelines.md" rel="noreferrer">user-readable short description</a> of the changes that goes into CHANGELOG.md):</h3>
+<p><code>ASOF JOIN</code> with <code>join_algorithm = 'full_sorting_merge'</code> or <code>'parallel_full_sorting_merge'</code> of two <code>MergeTree</code> tables whose primary keys start with its equality keys now runs in parallel: it is split by primary-key ranges of those keys (<code>query_plan_join_shard_by_pk_ranges</code>) instead of running as one merge join in one thread. A 10M x 1M <code>ASOF JOIN</code> of tables ordered by its keys is about 4 times faster.</p>
+<h3>Description</h3>
+<p>Both join-sharding passes skipped <code>ASOF</code>: they split by every join key, and the last key of an <code>ASOF</code> join is its inequality key, so candidate rows of one equality key could land in different shards. The closest match of a row is always among the rows with the same equality keys, so the primary-key-range pass now splits an <code>ASOF</code> merge join by those keys only: it matches the primary key without the <code>ASOF</code> key. Not changed: the hash pass of <code>parallel_full_sorting_merge</code> (hashing by the equality keys sorts all rows of one key value in one shard: up to 2.3 times slower with one or two values on unsorted 5M x 500k inputs), an <code>ASOF</code> join without an equality key, a <code>hash</code> <code>ASOF</code> join, <code>query_plan_join_shard_by_partitions</code>. An <code>ASOF</code> join above a join split by more keys stays unsharded, so that split is not cut.</p>
+<p>状态：本日已合并；除下列明确发布证据外，未确认已进入发布版。</p>
+<p><a href="https://github.com/ClickHouse/ClickHouse/pull/136930" rel="noreferrer">本日合并 PR #136930｜主线 / master｜2026-12-20T03:23:04Z</a></p>
+<p class="pr-title" id="digest-pr-clickhouse-110118"><a href="https://github.com/ClickHouse/ClickHouse/pull/110118" rel="noreferrer">PR #110118｜主线 / master</a></p>
+<p>优化分区键、主键和 minmax 索引分析：当键表达式内部的 ifNull 或 coalesce 首参数不可为 NULL 时，识别其恒等语义，恢复过滤条件与原始键表达式的匹配及裁剪。</p>
+<p>重要性与适用范围：适用于过滤条件在键表达式内部包装非空参数、导致原本可用的索引裁剪失效的查询，可减少无关数据扫描；改动受 allow_key_condition_coalesce_rewrite 控制，不改变查询结果。</p>
+<p>官方原文证据（保留基准及适用条件）：<br />
+Partition key, primary key and <code>minmax</code> index analysis now sees through <code>ifNull(x, ...)</code> and <code>coalesce(x, ...)</code> over a non-Nullable <code>x</code> nested inside a key expression: for example, <code>WHERE sipHash64(ifNull(p, 0)) = ...</code> on a table with <code>PARTITION BY sipHash64(p)</code> reads one part instead of all of them.</p>
+<h3>Description</h3>
+<p><code>ifNull(x, c)</code> and <code>coalesce(x, c)</code> return <code>x</code> unchanged when <code>x</code> cannot be NULL, but <code>KeyCondition</code> matches key expressions by name, so <code>sipHash64(ifNull(p, 0))</code> never matched the key <code>sipHash64(p)</code> and every part was read. Results were always correct; only pruning was lost.</p>
+<p>When a predicate leaf yields no atom, <code>KeyCondition::extractAtomFromTree</code> now analyzes it once more on a copy where every such call below the leaf is replaced with its first argument (it cannot be NULL and has the result type, the check <code>ifNull</code> itself uses). The copy computes the same value for every row, so any atom found on it is sound. It is gated on <code>allow_key_condition_coalesce_rewrite</code>, like the top-level rewrite.</p>
+<p>状态：本日已合并；除下列明确发布证据外，未确认已进入发布版。</p>
+<p><a href="https://github.com/ClickHouse/ClickHouse/pull/110118" rel="noreferrer">本日合并 PR #110118｜主线 / master｜2026-12-20T03:38:48Z</a></p>
+<p class="pr-title" id="digest-pr-clickhouse-110920"><a href="https://github.com/ClickHouse/ClickHouse/pull/110920" rel="noreferrer">PR #110920｜主线 / master</a></p>
+<p>恢复 Iceberg 模式演进后旧 Parquet 数据文件的列裁剪：按查询所需列裁剪模式转换 DAG，并复用裁剪后的转换，使读取列与转换保持一致，避免解码无关物理列。</p>
+<p>重要性与适用范围：适用于模式演进后读取旧文件且不存在等值删除文件的查询，可减少无关列解码带来的开销；存在等值删除、所需列不是转换输出或查询不需要文件列时，仍保留完整模式。</p>
+<p>官方原文证据（保留基准及适用条件）：<br />
+Fixes #110897. When an Iceberg table's schema evolves, <code>IcebergMetadata::getInitialSchemaByPath</code> returns the full underlying (old) file schema for data files whose schema id differs from the current one. In <code>StorageObjectStorageSource::createReader</code> this full schema became the Parquet reader's <code>initial_header</code>, so the reader decoded every physical column of the old file; the schema-transform DAG only ran afterwards. Adding one unrelated nullable column turned <code>SELECT sum(id)</code> from decoding just <code>id</code> into also decoding the table's wide string columns (the issue measured ~79x latency and ~550x peak memory).</p>
+<p>The Iceberg schema-transform DAG maps old-schema input names to new-schema output names (by field name), so pruning its unused actions against the query's required columns yields exactly the old-schema physical columns to read. This is the same pruning the Delta path already does; here it is applied to the Iceberg <code>getSchemaTransformer()</code> path and the pruned transform is reused so the read header and the transform stay consistent.</p>
+<p>Pruning is applied only when there are no equality-delete files: equality deletes are applied by name on the old-schema block before the schema transform runs, so their key columns must remain in the read header even if the query does not select them. When any needed column is not a transform output, or the query needs no column of the file, the full schema is kept, so those shapes fall back to current behavior rather than failing.</p>
+<p>状态：本日已合并；除下列明确发布证据外，未确认已进入发布版。</p>
+<p><a href="https://github.com/ClickHouse/ClickHouse/pull/110920" rel="noreferrer">本日合并 PR #110920｜主线 / master｜2026-12-20T04:05:20Z</a></p>
+<p class="pr-title" id="digest-pr-clickhouse-130713"><a href="https://github.com/ClickHouse/ClickHouse/pull/130713" rel="noreferrer">PR #130713｜主线 / master</a></p>
+<p>优化查询规划中的表达式图处理：复用访问集合，未发生常量折叠时避免重复遍历，并通过扁平哈希集合、字节向量及容器预留减少逐节点内存分配。</p>
+<p>重要性与适用范围：主要适用于宽表查询规划，尤其是读取大量列的 SELECT * 点查场景；减少随列数增长的内存分配和图遍历开销，同时保持节点保留、常量折叠及结果头列顺序不变。</p>
+<p>官方原文证据（保留基准及适用条件）：</p>
+<h3>Description</h3>
+<p>Issue #130385 found that planning <code>SELECT *</code> over a wide table costs tens of microseconds per column. On master, in a 1600-column <code>SELECT *</code> point lookup, <code>ActionsDAG::removeUnusedActions</code> takes 7% of the CPU samples and <code>ActionsDAG::updateHeader</code> 6%. Both run many times per query over DAGs with at least one node per column, and both allocated once per node. <code>removeUnusedActions(false)</code> copied all inputs into a temporary <code>std::unordered_set</code>, walked the DAG with a node-based visited set, and then walked it again (<code>findReachableNodes</code>), although without folding the first walk's visited set already is the reachable set.</p>
+<p><code>visitNodesPostOrder</code> gets an overload whose visited set belongs to the caller. <code>removeUnusedActions</code> uses a reserved <code>absl::flat_hash_set</code>, reuses it as the reachable set, walks again only after folding, and roots the inputs directly. <code>updateHeader</code> uses a <code>std::vector&lt;UInt8&gt;</code> and reserves its containers, and <code>evaluatePartialResult</code> uses a flat visited set. Kept nodes, folding and header column order are unchanged.</p>
+<p>Validation on local release builds: in the 1600-column profile the two functions drop from 11.7% to 4.5% of samples. Latency A/B (20 alternating pairs, binaries swapped): 1600-column <code>SELECT *</code> -8% to -12%, but narrow control queries also moved -1% to -11% on this rig, so the perf CI of this PR gives the real number. <code>perf.py</code>: <code>wide_table_nested_select</code> -26% to -46% in 14 of 15 query runs, the new <code>select_star_wide_table</code> -6% to -</p>
+<p>状态：本日已合并；除下列明确发布证据外，未确认已进入发布版。</p>
+<p><a href="https://github.com/ClickHouse/ClickHouse/pull/130713" rel="noreferrer">本日合并 PR #130713｜主线 / master｜2026-12-20T05:38:00Z</a></p>
+<p class="pr-title" id="digest-pr-clickhouse-119661"><a href="https://github.com/ClickHouse/ClickHouse/pull/119661" rel="noreferrer">PR #119661｜主线 / master</a></p>
+<p>优化 arrayIntersect 的逐行求交路径：当选中的最小种子数组为空时，直接写入当前输出偏移并跳过该行其余处理，同时更新所有输入偏移。</p>
+<p>重要性与适用范围：适用于数组求交时最小种子数组为空的行，可避免继续扫描其他数组，以及不必要的哈希计算和通用值序列化；不改变 arrayUnion 和 arraySymmetricDifference。</p>
+<p>官方原文证据（保留基准及适用条件）：<br />
+<strong>What changed</strong></p>
+<ul>
+<li>Check whether the selected smallest array is empty for the current row.</li>
+<li>If it is empty, write the current output offset and skip the rest of the row.</li>
+<li>Update all input offsets before moving to the next row.</li>
+<li>Keep <code>arrayUnion</code> and <code>arraySymmetricDifference</code> unchanged.</li>
+</ul>
+<p><strong>Why</strong></p>
+<ul>
+<li>An empty seed means the intersection is empty.</li>
+<li>The old code still scans the other arrays.</li>
+<li>It also hashes values and serializes generic values.</li>
+<li>The new check skips that work.</li>
+</ul>
+<p>状态：本日已合并；除下列明确发布证据外，未确认已进入发布版。</p>
+<p><a href="https://github.com/ClickHouse/ClickHouse/pull/119661" rel="noreferrer">本日合并 PR #119661｜主线 / master｜2026-12-20T06:34:50Z</a></p>
+<p class="pr-title" id="digest-pr-clickhouse-126328"><a href="https://github.com/ClickHouse/ClickHouse/pull/126328" rel="noreferrer">PR #126328｜主线 / master</a></p>
+<p>调整 WriteBuffer 写入路径，让慢路径返回新位置并由内联写入接收，使位置指针可保留在寄存器中；空写入直接跳过，并从局部指针计算复制后的新位置。</p>
+<p>重要性与适用范围：优化字符串批量二进制序列化的逐行写入循环，减少位置指针的反复访存和空字符串的无效存储，针对 aarch64 ThinLTO 构建中的性能回退，也减少复制后的指针重载。</p>
+<p>官方原文证据（保留基准及适用条件）：<br />
+In a per-row loop of writes (<code>SerializationString::serializeBinaryBulk</code>: <code>writeVarUInt</code> + <code>write</code>), the inlined fast path now merges with the out-of-line <code>writeSlow</code> call, after which the compiler does not know <code>pos</code>, so the ThinLTO build reloads <code>pos</code> from memory at the top of every iteration. It also stores <code>pos += 0</code> for every empty string, so the loop-carried position goes through memory on every row.</p>
+<p><code>writeSlow</code> now returns the new <code>pos</code> and the inlined <code>write</code> assigns it, so the position is a register value on every path. The fast path does nothing for <code>n == 0</code>, and the new position is computed from the local pointer instead of re-reading <code>pos</code> after the copy.</p>
+<p>Validation:</p>
+<ul>
+<li>aarch64 ThinLTO build with the <code>arm_release</code> flags: in <code>serializeBinaryBulk</code>, <code>pos</code> is loaded once before the loop and not stored for empty strings, as before #124508, and is no longer reloaded after <code>memcpy</code>. The same build of master, and the CI binary of #124508, show the reload and the store.</li>
+</ul>
+<p>状态：本日已合并；除下列明确发布证据外，未确认已进入发布版。</p>
+<p><a href="https://github.com/ClickHouse/ClickHouse/pull/126328" rel="noreferrer">本日合并 PR #126328｜主线 / master｜2026-12-20T06:34:50Z</a></p>
+<p class="pr-title" id="digest-pr-clickhouse-134159"><a href="https://github.com/ClickHouse/ClickHouse/pull/134159" rel="noreferrer">PR #134159｜主线 / master</a></p>
+<p>实验性 Cascades 优化器为无 GROUP BY 的 count(DISTINCT x) 增加按哈希重分布、各节点去重计数的候选计划，由成本模型选择，也可与 sum、avg 等聚合组合。</p>
+<p>重要性与适用范围：适用于分布式精确去重计数，避免所有去重值集中到单节点合并；但去重值数量适中时，成本模型可能选中更慢的计划，不能视为普遍加速。</p>
+<p>官方原文证据（保留基准及适用条件）：<br />
+For a column with a moderate number of distinct values, the costs can select the new plan where the plan with the states is faster. The likely cause is the price of the start of a stage in the cost model, which is far below the measured start time. The pull request below makes the start of the tasks faster, and the price needs a new measurement after it. The measurements of the new plan on a cluster are in a comment of this pull request.</p>
+<p>Related: https://github.com/ClickHouse/ClickHouse/pull/129280</p>
+<h3>Changelog category (leave one):</h3>
+<ul>
+<li>Experimental Feature</li>
+</ul>
+<h3>Changelog entry (a <a href="https://github.com/ClickHouse/ClickHouse/blob/master/docs/changelog_entry_guidelines.md" rel="noreferrer">user-readable short description</a> of the changes that goes into CHANGELOG.md):</h3>
+<p>The experimental Cascades optimizer has a new plan for <code>count(DISTINCT x)</code> without <code>GROUP BY</code>, also together with <code>count</code>, <code>sum</code>, <code>min</code>, <code>max</code> and <code>avg</code>: the nodes shuffle the values of <code>x</code> by their hash and each node counts its own distinct values, so no single node merges all of them. The optimizer selects the plan by cost. The new setting <code>cascades_distinct_aggregation_split</code> controls it (on by default).</p>
+<p>🤖 Generated with Claude Code (https://claude.com/claude-code)</p>
+<p>状态：本日已合并；除下列明确发布证据外，未确认已进入发布版。</p>
+<p><a href="https://github.com/ClickHouse/ClickHouse/pull/134159" rel="noreferrer">本日合并 PR #134159｜主线 / master｜2026-12-20T06:34:50Z</a></p>
+<p class="pr-title" id="digest-pr-clickhouse-127182"><a href="https://github.com/ClickHouse/ClickHouse/pull/127182" rel="noreferrer">PR #127182｜主线 / master</a></p>
+<p>恢复行策略为唯一过滤条件时，嵌套子查询按序取前若干行的延迟物化；收窄同名计算节点触发跳过的条件，避免对每个参与排序的行读取全部列。</p>
+<p>重要性与适用范围：适用于带行策略、外层执行排序与行数限制的子查询，修复延迟物化被跳过造成的额外列读取；优化针对特定查询路径，不代表所有行策略查询均有收益。</p>
+<p>官方原文证据（保留基准及适用条件）：</p>
+<h3>Changelog category (leave one):</h3>
+<ul>
+<li>Performance Improvement</li>
+</ul>
+<h3>Changelog entry:</h3>
+<p>Lazy materialization is applied again to <code>SELECT * FROM (SELECT * FROM t) ORDER BY ... LIMIT ...</code> when a row policy is the only filter on <code>t</code>. Since 26.8 it was skipped, so such queries read all columns of every sorted row.</p>
+<p>Closes #127157. Regression from #112326.</p>
+<p>#112326 skips lazy materialization when any computed node in an expression shares a name with an input, because <code>ActionsDAG::split</code> renames such a node when it crosses into the lazy half. With a row policy, the subquery projections merge into one expression that renames <code>id -&gt; __table2.id -&gt; id -&gt; __table1.id</code>. The middle <code>id</code> reuses the input's name but is only read through an alias, so it stays in the main half and nothing is renamed. The check now bails only when the node can cross: it is an output, or it feeds a non-alias node (or it is a constant). The shared <code>ActionsDAG::hasInputNameShadowedByComputedNode</code> used by PREWHERE step splitting is unchanged. <code>04654_lazy_materialization_shadowed_input_name</code> and <code>04894_lazy_materialization_shadowed_constant</code> still take the bail-out path, because their shadowing node is an output.</p>
+<h4>Check before</h4>
+<pre><code class="language-mermaid">flowchart TD
+    A{&quot;Computed node has&lt;br/&gt;an input's name?&quot;} -- no --&gt; L1[&quot;Split step, use lazy&quot;]
+
+
+状态：本日已合并；除下列明确发布证据外，未确认已进入发布版。
+
+</code></pre>
+<p><a href="https://github.com/ClickHouse/ClickHouse/pull/127182" rel="noreferrer">本日合并 PR #127182｜主线 / master｜2026-12-20T06:39:47Z</a></p>
+<p class="pr-title" id="digest-pr-clickhouse-144047"><a href="https://github.com/ClickHouse/ClickHouse/pull/144047" rel="noreferrer">PR #144047｜主线 / master</a></p>
+<p>优化 bzip2 编解码运行时路径：采用线性时间后缀数组构造计算变换，以多路独立遍历加速逆变换，并优化霍夫曼解码及向量化数据处理。</p>
+<p>重要性与适用范围：适用于使用 bzip2 压缩与解压的工作负载，针对重复数据排序退化、块内随机访存延迟及逐字节处理开销进行优化，而非仅调整基准测试。</p>
+<p>官方原文证据（保留基准及适用条件）：</p>
+<ul>
+<li>The Burrows-Wheeler transform is computed by suffix array construction with induced sorting (SA-IS, as in sais-lite and libsais) in linear time, instead of the radix sort and quicksort of libbzip2 with its fallback to a slow algorithm on repetitive data. The rotations of a block are sorted as the suffixes of its smallest rotation (a Lyndon word), for which the two orders are the same. The types of the suffixes are found for 64 bytes at once with bit masks, the passes have no unpredictable branches on them, and the last column is written by the last passes of the sorting.</li>
+<li>The inverse transform is a walk along a linked list of the size of the block in random order, so its speed is bound by the latency of the memory. It is done as 32 independent walks at once from arbitrary places of the list (the row of the beginning and every 512th row); the parts are put together afterwards.</li>
+<li>Huffman codes are decoded with lookup tables in a loop without checks for the end of the input; the move-to-front transform is done in the decoder with a vector shuffle of the first 16 bytes of the list and with shifts of its other 16-byte pieces under a mask (no <code>memmove</code> and no branches that depend on the position), and in the encoder with a comparison of the times of the last use of all bytes (no list); the runs and the bytes between them are found and copied with vector instructions; the c</li>
+</ul>
+<p>状态：本日已合并；除下列明确发布证据外，未确认已进入发布版。</p>
+<p><a href="https://github.com/ClickHouse/ClickHouse/pull/144047" rel="noreferrer">本日合并 PR #144047｜主线 / master｜2026-12-20T08:16:07Z</a></p>
+<p class="pr-title" id="digest-pr-clickhouse-119805"><a href="https://github.com/ClickHouse/ClickHouse/pull/119805" rel="noreferrer">PR #119805｜主线 / master</a></p>
+<p>优化 UTF8StringSource 的运行时遍历：通过有界整数加载批量识别并跳过 ASCII 字节，结合较小粒度检查处理短字符串和混合内容，同时保留原有标量 UTF-8 遍历及异常字节处理语义。</p>
+<p>重要性与适用范围：适用于 UTF-8 字符串函数中的 ASCII 遍历，减少连续 ASCII 内容逐字符解码的开销，并兼顾行边界和混合字节场景；实现采用可移植整数操作，不依赖架构专用指令。</p>
+<p>官方原文证据（保留基准及适用条件）：</p>
+<h2><strong>What</strong></h2>
+<p><code>UTF8StringSource</code> skips ASCII chunks during UTF-8 traversal using portable integer operations, without adding architecture-specific intrinsics.</p>
+<h2><strong>Why</strong></h2>
+<p>ASCII uses one byte per character, so per-character UTF-8 decoding is unnecessary for long ASCII runs. Word-sized fallbacks also avoid scalar traversal when a full chunk does not fit near a row boundary or contains a later non-ASCII byte.</p>
+<h2><strong>Implementation</strong></h2>
+<ul>
+<li>Check 32 bytes by combining four bounded <code>unalignedLoad&lt;UInt64&gt;</code> loads in a fixed-size loop and testing the high bit of each byte.</li>
+<li>Follow with bounded 8-byte ASCII checks for mixed chunks and short sources.</li>
+<li>Keep the existing scalar UTF-8 traversal and actual backward <code>skipped</code> count, including malformed-byte behavior and clipped negative offsets.</li>
+<li>Remove the AVX2/SSE2/NEON intrinsics introduced by this PR. Pre-existing <code>countCodePoints</code> code is unchanged.</li>
+</ul>
+<p>状态：本日已合并；除下列明确发布证据外，未确认已进入发布版。</p>
+<p><a href="https://github.com/ClickHouse/ClickHouse/pull/119805" rel="noreferrer">本日合并 PR #119805｜主线 / master｜2026-12-20T12:13:18Z</a></p>
+<p class="pr-title" id="digest-pr-clickhouse-125967"><a href="https://github.com/ClickHouse/ClickHouse/pull/125967" rel="noreferrer">PR #125967｜主线 / master</a></p>
+<p>调整短路 and/or 的参数重排分析：当被后移的高开销参数含有被外部复用的惰性节点时，恢复原参数顺序，避免多个消费者分别求值造成重复计算。</p>
+<p>重要性与适用范围：适用于多个条件或查询分支共享高开销表达式的场景，可减少参数重排引入的重复执行；但廉价条件筛选性强时可能变慢，且共享表达式可能在原本被跳过的行上求值并抛出异常。</p>
+<p>官方原文证据（保留基准及适用条件）：<br />
+With the argument reorder of #122508 (default since 26.10), the heavy first argument of <code>and</code>/<code>or</code> is executed lazily, after the cheap one. If it, or a part of it, has another consumer (several <code>and</code>, an <code>if</code> branch), each consumer reduces its own <code>ColumnFunction</code>, executing it again. On the issue's query <code>FunctionExecute</code> is 10 without the reorder and 16 with it (26.10.2.103, master); with 3 consumers the query is about 2x slower (debug build, 0.11 s vs 0.22 s).</p>
+<p>After the lazy execution analysis, a reordered function whose moved argument has a lazily executed node that is also used outside the argument gets its original order back. Sharing inside the argument keeps the reorder, as on master: since #131227, <code>ColumnFunction::reduce</code> runs it once when one reduction computes it before the other use (an <code>if</code> condition and its branch, the arguments of a nested <code>or</code>), and once per reduction otherwise (both branches of an <code>if</code>). A shared output and a lazily executed <code>and</code> (in an <code>if</code> branch) keep it too.</p>
+<p>The price: a restored argument runs as with the setting off. With selective cheap arguments (10% each) that is 0.195 s, not 0.104 s, and a shared argument that can throw is executed on the rows its guards skip: <code>SELECT sum(intDiv(10, number) &gt; 1 AND number &gt; 0), sum(intDiv(10, number) &gt; 1 AND number &gt; 5) FROM numbers(10)</code> returns <code>5 0</code> on 26.10 and throws <code>ILLEGAL_DIVISION</code> with this PR, as on 26.9 and with the setting off.</p>
+<p>状态：本日已合并；除下列明确发布证据外，未确认已进入发布版。</p>
+<p><a href="https://github.com/ClickHouse/ClickHouse/pull/125967" rel="noreferrer">本日合并 PR #125967｜主线 / master｜2026-12-20T12:37:50Z</a></p>
+<p class="pr-title" id="digest-pr-clickhouse-126241"><a href="https://github.com/ClickHouse/ClickHouse/pull/126241" rel="noreferrer">PR #126241｜主线 / master</a></p>
+<p>针对整数参数的 -Distinct 聚合组合器，将已见值集合的哈希算法从 DefaultHash（intHash64）替换为 HashCRC32，加速去重聚合，并保持序列化状态双向兼容。</p>
+<p>重要性与适用范围：适用于 sumDistinct 等处理整数参数的去重聚合，优化直接作用于运行时哈希路径；浮点类型不受影响，多元素状态内部的值顺序可能改变，但不影响状态序列化兼容性。</p>
+<p>官方原文证据（保留基准及适用条件）：<br />
+Use <code>HashCRC32</code> instead of <code>DefaultHash</code> (<code>intHash64</code>) for the set of seen values of the <code>-Distinct</code> combinator when the argument is an integer, as <code>uniqExact</code> and <code>groupUniqArray</code> already do. Single-threaded <code>sumDistinct</code> gets 1.14x to 2.26x faster across integer types; floats are unchanged. The serialized state stays compatible in both directions, and only the order of values inside multi-element states changes.</p>
+<p>Related: https://github.com/ClickHouse/ClickHouse/pull/110917</p>
+<p>状态：本日已合并；除下列明确发布证据外，未确认已进入发布版。</p>
+<p><a href="https://github.com/ClickHouse/ClickHouse/pull/126241" rel="noreferrer">本日合并 PR #126241｜主线 / master｜2026-12-20T12:37:50Z</a></p>
+<p class="pr-title" id="digest-pr-clickhouse-126664"><a href="https://github.com/ClickHouse/ClickHouse/pull/126664" rel="noreferrer">PR #126664｜主线 / master</a></p>
+<p>将涉及主键、分区键或二级索引的 JSON 列下标访问纳入安全的子列转换，并支持选取完整 JSON 列时改写过滤表达式，避免下标访问强制读取整列。</p>
+<p>重要性与适用范围：适用于通过下标访问带键或索引的 JSON 列的查询，使原先无法触发的子列读取优化生效，减少不必要的整列读取；同时覆盖选取完整 JSON 列、仅优化过滤条件的场景。</p>
+<p>官方原文证据（保留基准及适用条件）：<br />
+In <code>FunctionToSubcolumnsPass</code>, all columns referenced by primary/partition keys or secondary indices (e.g. <code>INDEX idx JSONAllPaths(j)</code>) are added to <code>all_key_columns</code>. The pass only allows subcolumn optimization for columns in <code>all_key_columns</code> if the transformer is in <code>transformers_safe_with_indexes</code>.</p>
+<p>Because <code>{TypeIndex::Object, &quot;arrayElement&quot;}</code> was missing from that list, queries with <code>j['k']</code> on indexed JSON columns remained as <code>arrayElement(j, 'k')</code>, forcing full column reads instead of subcolumn reads (unlike dot notation <code>j.k</code>).</p>
+<p>This change:</p>
+<ol>
+<li>Adds <code>{TypeIndex::Object, &quot;arrayElement&quot;}</code> to <code>transformers_safe_with_indexes</code>.</li>
+<li>Adds <code>{TypeIndex::Object, &quot;arrayElement&quot;}</code> to <code>transformers_optimize_in_filter_with_full_column</code> so filter-only rewrite works when the full JSON column is selected.</li>
+<li>Updates chained transformer tracking for index-safe counts.</li>
+<li>Adds stateless regression test <code>05372_json_subcolumn_function_with_index</code>.</li>
+</ol>
+<hr />
+<p>Workflow [PR (https://s3.amazonaws.com/clickhouse-test-reports/praktika.html?PR=126664&amp;sha=latest&amp;name_0=PR)]</p>
+<p>状态：本日已合并；除下列明确发布证据外，未确认已进入发布版。</p>
+<p><a href="https://github.com/ClickHouse/ClickHouse/pull/126664" rel="noreferrer">本日合并 PR #126664｜主线 / master｜2026-12-20T12:37:50Z</a></p>
+<p class="pr-title" id="digest-pr-clickhouse-128026"><a href="https://github.com/ClickHouse/ClickHouse/pull/128026" rel="noreferrer">PR #128026｜主线 / master</a></p>
+<p>调整 MergeTree 读取范围首块的行数估算，改用待读范围的起始标记，避免沿用其他位置的小行粒度而一次读取大量大行；范围内后续读取逻辑不变。</p>
+<p>重要性与适用范围：适用于同一数据部件中大行跟随小行的读取场景，可减少首块过大导致的峰值内存占用；优化集中于新范围的首次读取，不改变范围内的常规读取行为。</p>
+<p>官方原文证据（保留基准及适用条件）：<br />
+Closes: https://github.com/ClickHouse/ClickHouse/issues/128025</p>
+<p><code>estimateNumRows</code> sizes the next read by rounding to granules from <code>readers_chain.currentMark()</code>. Before the first read of a range the reader isn't positioned on it yet, so that's mark 0 for a new task, or the mark after the previous range. If that granule has many small rows and the range has big rows, the first read takes thousands of big rows at once.</p>
+<p>Now, when a new range is about to start, the read is sized from <code>mark_ranges.front().begin</code>. Reads inside a range work as before.</p>
+<p>Repro from the issue: 4500 rows of 94 KB, peak memory 916 MiB before, 48.5 MiB after (37 MiB for the same rows in a table without small rows).</p>
+<p>The test checks the largest block read with <code>blockSize</code> instead of memory usage. Before the fix both cases read all 1500 rows in one block, after it 118 and 187.</p>
+<h3>Changelog category (leave one):</h3>
+<ul>
+<li>Bug Fix (user-visible misbehavior in an official stable release)</li>
+</ul>
+<h3>Changelog entry (a <a href="https://github.com/ClickHouse/ClickHouse/blob/master/docs/changelog_entry_guidelines.md" rel="noreferrer">user-readable short description</a> of the changes that goes into CHANGELOG.md):</h3>
+<p>Fix high memory usage when reading a <code>MergeTree</code> part where big rows follow small rows. The first read of a range could take thousands of big rows at once instead of about one granule.</p>
+<hr />
+<p>状态：本日已合并；除下列明确发布证据外，未确认已进入发布版。</p>
+<p><a href="https://github.com/ClickHouse/ClickHouse/pull/128026" rel="noreferrer">本日合并 PR #128026｜主线 / master｜2026-12-20T14:32:33Z</a></p>
+<p class="pr-title" id="digest-pr-clickhouse-129558"><a href="https://github.com/ClickHouse/ClickHouse/pull/129558" rel="noreferrer">PR #129558｜主线 / master</a></p>
+<p>优化 Iceberg 扫描的数据文件分配：为 next 调用和产出文件分别编号，按编号匹配交付，并持续读取清单直至产出当前调用所需文件，避免预读调用抢占更早调用应得的文件。</p>
+<p>重要性与适用范围：主要适用于数据文件集中于少量清单的短时多线程扫描，可减少部分读取流等待首个文件、其他流串行读取多个文件造成的并行度损失；无需新增线程或线程池，单线程顺序保持不变。</p>
+<p>官方原文证据（保留基准及适用条件）：<br />
+(<code>max_threads = 16</code>) is +33%, reported in https://github.com/ClickHouse/ClickHouse/pull/127100#issuecomment-6659140708.</p>
+<p>Cause: in <code>IcebergIterator::nextDataFileEntry</code> a thread holding a manifest iterator produced one entry and put it back, so<br />
+the entries of one manifest came out one turn at a time and each turn went to whichever thread got the mutex first. A<br />
+stream's read-ahead <code>next</code> (issued once its first reader exists) then often took a second file while other streams<br />
+were still waiting for their first: with the CI <code>lineitem</code> (one manifest, 12 files after pruning, 16 streams) only 8-11<br />
+streams got a file and the query read ~2 files sequentially.</p>
+<p>Change: each <code>next</code> call takes a number, produced files are numbered, and the n-th call gets the n-th produced file, so a<br />
+read-ahead call can no longer take a file produced for an earlier call. A call keeps reading the manifest until its own file<br />
+is produced, so one turn serves every call that came before it. With one thread the order is unchanged. No new thread or<br />
+pool.</p>
+<p>Validation (release builds, x86, 16 CPUs, base vs fix): Q6 0.062 -&gt; 0.042 s (pre-#127100: 0.040 s; on MinIO 0.071 -&gt;<br />
+0.041 s), query 20 0.032 -&gt; 0.025 s, <code>max_threads = 1</code> unchanged; 20 of 20 traced Q6 runs read one file per stream (base:<br />
+1 of 20). 200 manifests, a 20000-entry manifest (all pruned, all read, early matches) and 1/4/16/64 threads are within</p>
+<p>状态：本日已合并；除下列明确发布证据外，未确认已进入发布版。</p>
+<p><a href="https://github.com/ClickHouse/ClickHouse/pull/129558" rel="noreferrer">本日合并 PR #129558｜主线 / master｜2026-12-20T14:32:33Z</a></p>
+<p><a href="https://github.com/ClickHouse/ClickHouse/releases/tag/v26.12.2.9-stable" rel="noreferrer">本日官方发布来源：v26.12.2.9-stable（正式发布）</a></p>
+<p><a href="https://github.com/ClickHouse/ClickHouse/releases/tag/v26.11.26.6-stable" rel="noreferrer">本日官方发布来源：v26.11.26.6-stable（正式发布）</a></p>
+<p><a href="https://github.com/ClickHouse/ClickHouse/releases/tag/v26.8.71.3-lts" rel="noreferrer">本日官方发布来源：v26.8.71.3-lts（正式发布）</a></p>
+<p><a href="https://github.com/ClickHouse/ClickHouse/releases/tag/v26.3.81.11-lts" rel="noreferrer">本日官方发布来源：v26.3.81.11-lts（正式发布）</a></p>
+<p><a href="https://github.com/ClickHouse/ClickHouse/releases/tag/v26.12.1.2964-stable" rel="noreferrer">本日官方发布来源：v26.12.1.2964-stable（正式发布）</a></p>
+<h2 id="digest-section-42">StarRocks</h2>
+<p>来源读取成功：9 条已合并 PR、0 条发布公告、0 条公开安全公告；开发默认分支 main。</p>
+<h3 id="digest-section-43">性能优化</h3>
+<p class="pr-title" id="digest-pr-starrocks-87537"><a href="https://github.com/StarRocks/starrocks/pull/87537" rel="noreferrer">PR #87537｜回移／维护分支 / branch-4.2</a></p>
+<p>整数除法与取模改用 libdivide 优化常量除数路径：每次调用预建除法器，以逐行高位乘法和移位替代除法，并通过商计算余数。</p>
+<p>重要性与适用范围：适用于除数为非空且非零、非负一常量，被除数为非常量的整数列运算，可减少逐行除法开销；LARGEINT、浮点、小数及 JIT 编译表达式不受影响。</p>
+<p>官方原文证据（保留基准及适用条件）：<br />
+When the divisor is a non-NULL constant other than 0 and -1 and the dividend is not constant, build a <code>libdivide::divider</code> once per call and use multiply-high + shift per row (<code>be/src/exprs/int_div_by_const.h</code>). The remainder is <code>l - q * d</code> in unsigned arithmetic. TINYINT/SMALLINT use the int32 divider. Wired into <code>INT_DIVIDE</code> / <code>DIVIDE</code> (integer types), <code>MOD</code> and the <code>mod()</code> function.</p>
+<p>Unchanged paths: divisor 0 (all rows NULL, <code>error_for_division_by_zero</code> check runs before), divisor -1 (<code>MIN / -1</code> rule), LARGEINT, a constant dividend, a non-constant divisor, decimals, floats. The result keeps the existing shape: a <code>NullableColumn</code> carrying the dividend's nulls.</p>
+<p>JIT-compiled expressions do not go through this path; they are unchanged.</p>
+<p>状态：本日已合并；除下列明确发布证据外，未确认已进入发布版。</p>
+<p><a href="https://github.com/StarRocks/starrocks/pull/87537" rel="noreferrer">本日合并 PR #87537｜回移／维护分支 / branch-4.2｜2026-12-20T03:18:24Z</a></p>
+<p><a href="https://github.com/StarRocks/starrocks/pull/87492" rel="noreferrer">关联原始 PR #87492（历史合并 2026-12-19T11:55:35Z，不是本日新功能）</a></p>
+<footer>基于开源项目官方公开来源生成的中文日报。合并不等同于已发布，release 回移不作为新增功能。</footer></main></div></body></html>
