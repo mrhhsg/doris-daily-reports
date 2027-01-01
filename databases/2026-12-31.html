@@ -1,0 +1,1202 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="digest-sha256" content="93ed829528de8981cdd30f3d255282d91ee6f478d463195241c63d0b8a837b8d"><title>DuckDB / ClickHouse / StarRocks 聚焦日报｜2026-12-31（北京时间）</title><style>*{box-sizing:border-box}body{margin:0;background:#f7f6f2;color:#202b36;font:17px/1.9 -apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif}main{max-width:940px;margin:52px auto;padding:0 28px 64px}a{color:#126a70;text-decoration:none;overflow-wrap:anywhere}a:hover{text-decoration:underline}nav,.meta,footer{font-size:14px;color:#64717b}header{border-bottom:1px solid #d7dedb;padding-bottom:24px;margin-bottom:32px}h1{font-size:clamp(27px,5vw,39px);line-height:1.4;letter-spacing:-.03em}h2{font-size:25px;margin-top:42px}h3{font-size:20px;margin-top:30px}p{overflow-wrap:anywhere}ul{padding-left:24px}li{margin:10px 0}.card{background:white;border:1px solid #dde3df;border-radius:14px;padding:24px 28px;margin:20px 0}.tag{font-size:12px;letter-spacing:.15em;color:#126a70}footer{border-top:1px solid #d7dedb;margin-top:48px;padding-top:20px}@media(max-width:600px){main{margin:24px auto;padding:0 18px 40px}.card{padding:18px}body{font-size:16px}}code{font:0.88em/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#e9efeb;border-radius:4px;padding:2px 5px;overflow-wrap:anywhere}pre{background:#edf1ee;border:1px solid #d7dedb;border-radius:8px;padding:16px;overflow-x:auto;line-height:1.6}pre code{background:transparent;padding:0;white-space:pre;overflow-wrap:normal}.table-scroll{max-width:100%;overflow-x:auto;margin:24px 0}table{border-collapse:collapse;width:100%;min-width:640px;font-size:15px;line-height:1.6;background:white}th,td{border:1px solid #d7dedb;padding:10px 14px;text-align:left;vertical-align:top}th{background:#e9efeb;font-weight:600}tbody tr:nth-child(even){background:#f6f8f6}blockquote{margin:20px 0;padding:0 20px;border-left:3px solid #b7cdc6;color:#53636d}li{margin:6px 0}hr{border:0;border-top:1px solid #d7dedb;margin:32px 0}
+html{scroll-behavior:smooth}
+.reading-layout{max-width:1240px;margin:52px auto;display:grid;grid-template-columns:250px minmax(0,1fr);gap:40px;padding:0 28px}
+.reading-layout main{min-width:0;width:100%;margin:0;padding:0 0 64px}
+.toc-sidebar{align-self:start;position:sticky;top:24px;max-height:calc(100dvh - 48px);overflow-y:auto;overscroll-behavior:contain;padding:4px 16px 16px 0;border-right:1px solid #d7dedb;scrollbar-width:thin}
+.toc-title{font-size:13px;font-weight:700;letter-spacing:.12em;color:#64717b;margin:0 0 12px}
+.toc-nav{font-size:13px;line-height:1.6}.toc-nav ol{list-style:none;margin:10px 0 0;padding:0}
+.toc-nav li{margin:2px 0}.toc-nav a{display:block;padding:5px 8px;border-radius:5px;color:#53636d}
+.toc-nav a:hover,.toc-nav a:focus-visible{background:#e5efea;color:#126a70;text-decoration:none}
+.toc-nav .toc-level-2>a{font-weight:650;color:#202b36;margin-top:10px}
+.toc-nav .toc-level-3>a{padding-left:18px}.toc-nav .toc-level-4>a{padding-left:28px;font-size:12px;color:#64717b}
+.toc-mobile{display:none}.pr-title{font-weight:600;margin-top:28px}
+main [id]{scroll-margin-top:24px}main [id]:target{background:#e5efea;border-radius:5px}
+@media(max-width:1050px){
+ .reading-layout{display:block;max-width:940px}.toc-sidebar{display:none}
+ .toc-mobile{display:block;border:1px solid #d7dedb;border-radius:10px;margin:24px 0 32px;padding:12px 16px;background:#fff}
+ .toc-mobile summary{cursor:pointer;font-size:15px;font-weight:600;color:#126a70}
+ .toc-mobile .toc-nav{max-height:55dvh;overflow-y:auto;overscroll-behavior:contain;margin-top:12px}
+}
+@media(max-width:600px){.reading-layout{margin:24px auto;padding:0 18px}.reading-layout main{padding-bottom:40px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body><div class="reading-layout"><aside class="toc-sidebar"><p class="toc-title">本文目录</p><nav class="toc-nav" aria-label="本文目录"><a href="#digest-title">↑ 返回开篇</a><ol><li class="toc-level-2"><a href="#digest-section-1">摘要</a></li><li class="toc-level-2"><a href="#digest-section-2">范围与证据</a></li><li class="toc-level-2"><a href="#digest-section-3">DuckDB</a></li><li class="toc-level-3"><a href="#digest-section-4">性能优化</a></li><li class="toc-level-4"><a href="#digest-pr-duckdb-31047">PR #31047｜主线 / main</a></li><li class="toc-level-4"><a href="#digest-pr-duckdb-31012">PR #31012｜主线 / main</a></li><li class="toc-level-4"><a href="#digest-pr-duckdb-30654">PR #30654｜主线 / main</a></li><li class="toc-level-4"><a href="#digest-pr-duckdb-30717">PR #30717｜主线 / main</a></li><li class="toc-level-4"><a href="#digest-pr-duckdb-29622">PR #29622｜主线 / main</a></li><li class="toc-level-4"><a href="#digest-pr-duckdb-30608">PR #30608｜主线 / main</a></li><li class="toc-level-4"><a href="#digest-pr-duckdb-31029">PR #31029｜主线 / main</a></li><li class="toc-level-4"><a href="#digest-pr-duckdb-31055">PR #31055｜主线 / main</a></li><li class="toc-level-4"><a href="#digest-pr-duckdb-30793">PR #30793｜主线 / main</a></li><li class="toc-level-4"><a href="#digest-pr-duckdb-30806">PR #30806｜主线 / main</a></li><li class="toc-level-4"><a href="#digest-pr-duckdb-30651">PR #30651｜主线 / main</a></li><li class="toc-level-4"><a href="#digest-pr-duckdb-30600">PR #30600｜主线 / main</a></li><li class="toc-level-4"><a href="#digest-pr-duckdb-30718">PR #30718｜主线 / main</a></li><li class="toc-level-4"><a href="#digest-pr-duckdb-30790">PR #30790｜主线 / main</a></li><li class="toc-level-4"><a href="#digest-pr-duckdb-30835">PR #30835｜主线 / main</a></li><li class="toc-level-4"><a href="#digest-pr-duckdb-30800">PR #30800｜主线 / main</a></li><li class="toc-level-4"><a href="#digest-pr-duckdb-30747">PR #30747｜主线 / main</a></li><li class="toc-level-4"><a href="#digest-pr-duckdb-30852">PR #30852｜主线 / main</a></li><li class="toc-level-4"><a href="#digest-pr-duckdb-30124">PR #30124｜主线 / main</a></li><li class="toc-level-4"><a href="#digest-pr-duckdb-30792">PR #30792｜主线 / main</a></li><li class="toc-level-2"><a href="#digest-section-25">ClickHouse</a></li><li class="toc-level-3"><a href="#digest-section-26">性能优化</a></li><li class="toc-level-4"><a href="#digest-pr-clickhouse-148398">PR #148398｜主线 / master</a></li><li class="toc-level-4"><a href="#digest-pr-clickhouse-144421">PR #144421｜主线 / master</a></li><li class="toc-level-4"><a href="#digest-pr-clickhouse-147566">PR #147566｜主线 / master</a></li><li class="toc-level-4"><a href="#digest-pr-clickhouse-148362">PR #148362｜主线 / master</a></li><li class="toc-level-4"><a href="#digest-pr-clickhouse-138951">PR #138951｜主线 / master</a></li><li class="toc-level-4"><a href="#digest-pr-clickhouse-139292">PR #139292｜主线 / master</a></li><li class="toc-level-4"><a href="#digest-pr-clickhouse-148468">PR #148468｜主线 / master</a></li><li class="toc-level-4"><a href="#digest-pr-clickhouse-147561">PR #147561｜主线 / master</a></li><li class="toc-level-4"><a href="#digest-pr-clickhouse-146501">PR #146501｜主线 / master</a></li><li class="toc-level-4"><a href="#digest-pr-clickhouse-144108">PR #144108｜主线 / master</a></li><li class="toc-level-4"><a href="#digest-pr-clickhouse-144170">PR #144170｜主线 / master</a></li><li class="toc-level-4"><a href="#digest-pr-clickhouse-148090">PR #148090｜主线 / master</a></li><li class="toc-level-4"><a href="#digest-pr-clickhouse-148407">PR #148407｜主线 / master</a></li><li class="toc-level-4"><a href="#digest-pr-clickhouse-148461">PR #148461｜主线 / master</a></li><li class="toc-level-4"><a href="#digest-pr-clickhouse-148654">PR #148654｜主线 / master</a></li><li class="toc-level-4"><a href="#digest-pr-clickhouse-147144">PR #147144｜主线 / master</a></li><li class="toc-level-4"><a href="#digest-pr-clickhouse-146561">PR #146561｜主线 / master</a></li><li class="toc-level-4"><a href="#digest-pr-clickhouse-144317">PR #144317｜主线 / master</a></li><li class="toc-level-4"><a href="#digest-pr-clickhouse-134830">PR #134830｜主线 / master</a></li><li class="toc-level-2"><a href="#digest-section-46">StarRocks</a></li><li class="toc-level-3"><a href="#digest-section-47">性能优化</a></li><li class="toc-level-4"><a href="#digest-pr-starrocks-89036">PR #89036｜主线 / main</a></li><li class="toc-level-4"><a href="#digest-pr-starrocks-89043">PR #89043｜回移／维护分支 / branch-4.2</a></li><li class="toc-level-4"><a href="#digest-pr-starrocks-89049">PR #89049｜回移／维护分支 / branch-4.2</a></li><li class="toc-level-4"><a href="#digest-pr-starrocks-89022">PR #89022｜回移／维护分支 / branch-4.2</a></li><li class="toc-level-4"><a href="#digest-pr-starrocks-88894">PR #88894｜回移／维护分支 / branch-4.2</a></li><li class="toc-level-4"><a href="#digest-pr-starrocks-88918">PR #88918｜回移／维护分支 / branch-4.0</a></li><li class="toc-level-4"><a href="#digest-pr-starrocks-89046">PR #89046｜主线 / main</a></li><li class="toc-level-4"><a href="#digest-pr-starrocks-87964">PR #87964｜主线 / main</a></li><li class="toc-level-4"><a href="#digest-pr-starrocks-89014">PR #89014｜主线 / main</a></li><li class="toc-level-4"><a href="#digest-pr-starrocks-89090">PR #89090｜回移／维护分支 / branch-4.1-cc</a></li><li class="toc-level-4"><a href="#digest-pr-starrocks-89038">PR #89038｜主线 / main</a></li><li class="toc-level-4"><a href="#digest-pr-starrocks-88900">PR #88900｜主线 / main</a></li><li class="toc-level-4"><a href="#digest-pr-starrocks-89140">PR #89140｜回移／维护分支 / branch-4.1-cc</a></li><li class="toc-level-4"><a href="#digest-pr-starrocks-89126">PR #89126｜主线 / main</a></li><li class="toc-level-4"><a href="#digest-pr-starrocks-89148">PR #89148｜主线 / main</a></li><li class="toc-level-4"><a href="#digest-pr-starrocks-88127">PR #88127｜主线 / main</a></li><li class="toc-level-4"><a href="#digest-pr-starrocks-89121">PR #89121｜主线 / main</a></li></ol></nav></aside><main><nav><a href="../index.html">← 日报归档</a> · <a href="2026-12-31.md">Markdown</a></nav><header><div class="tag">DAILY DIGEST</div><h1 id="digest-title">DuckDB / ClickHouse / StarRocks 聚焦日报｜2026-12-31（北京时间）</h1><div class="meta">北京时间 2026-12-31</div></header><details class="toc-mobile"><summary>本文目录</summary><nav class="toc-nav" aria-label="本文目录"><a href="#digest-title">↑ 返回开篇</a><ol><li class="toc-level-2"><a href="#digest-section-1">摘要</a></li><li class="toc-level-2"><a href="#digest-section-2">范围与证据</a></li><li class="toc-level-2"><a href="#digest-section-3">DuckDB</a></li><li class="toc-level-3"><a href="#digest-section-4">性能优化</a></li><li class="toc-level-4"><a href="#digest-pr-duckdb-31047">PR #31047｜主线 / main</a></li><li class="toc-level-4"><a href="#digest-pr-duckdb-31012">PR #31012｜主线 / main</a></li><li class="toc-level-4"><a href="#digest-pr-duckdb-30654">PR #30654｜主线 / main</a></li><li class="toc-level-4"><a href="#digest-pr-duckdb-30717">PR #30717｜主线 / main</a></li><li class="toc-level-4"><a href="#digest-pr-duckdb-29622">PR #29622｜主线 / main</a></li><li class="toc-level-4"><a href="#digest-pr-duckdb-30608">PR #30608｜主线 / main</a></li><li class="toc-level-4"><a href="#digest-pr-duckdb-31029">PR #31029｜主线 / main</a></li><li class="toc-level-4"><a href="#digest-pr-duckdb-31055">PR #31055｜主线 / main</a></li><li class="toc-level-4"><a href="#digest-pr-duckdb-30793">PR #30793｜主线 / main</a></li><li class="toc-level-4"><a href="#digest-pr-duckdb-30806">PR #30806｜主线 / main</a></li><li class="toc-level-4"><a href="#digest-pr-duckdb-30651">PR #30651｜主线 / main</a></li><li class="toc-level-4"><a href="#digest-pr-duckdb-30600">PR #30600｜主线 / main</a></li><li class="toc-level-4"><a href="#digest-pr-duckdb-30718">PR #30718｜主线 / main</a></li><li class="toc-level-4"><a href="#digest-pr-duckdb-30790">PR #30790｜主线 / main</a></li><li class="toc-level-4"><a href="#digest-pr-duckdb-30835">PR #30835｜主线 / main</a></li><li class="toc-level-4"><a href="#digest-pr-duckdb-30800">PR #30800｜主线 / main</a></li><li class="toc-level-4"><a href="#digest-pr-duckdb-30747">PR #30747｜主线 / main</a></li><li class="toc-level-4"><a href="#digest-pr-duckdb-30852">PR #30852｜主线 / main</a></li><li class="toc-level-4"><a href="#digest-pr-duckdb-30124">PR #30124｜主线 / main</a></li><li class="toc-level-4"><a href="#digest-pr-duckdb-30792">PR #30792｜主线 / main</a></li><li class="toc-level-2"><a href="#digest-section-25">ClickHouse</a></li><li class="toc-level-3"><a href="#digest-section-26">性能优化</a></li><li class="toc-level-4"><a href="#digest-pr-clickhouse-148398">PR #148398｜主线 / master</a></li><li class="toc-level-4"><a href="#digest-pr-clickhouse-144421">PR #144421｜主线 / master</a></li><li class="toc-level-4"><a href="#digest-pr-clickhouse-147566">PR #147566｜主线 / master</a></li><li class="toc-level-4"><a href="#digest-pr-clickhouse-148362">PR #148362｜主线 / master</a></li><li class="toc-level-4"><a href="#digest-pr-clickhouse-138951">PR #138951｜主线 / master</a></li><li class="toc-level-4"><a href="#digest-pr-clickhouse-139292">PR #139292｜主线 / master</a></li><li class="toc-level-4"><a href="#digest-pr-clickhouse-148468">PR #148468｜主线 / master</a></li><li class="toc-level-4"><a href="#digest-pr-clickhouse-147561">PR #147561｜主线 / master</a></li><li class="toc-level-4"><a href="#digest-pr-clickhouse-146501">PR #146501｜主线 / master</a></li><li class="toc-level-4"><a href="#digest-pr-clickhouse-144108">PR #144108｜主线 / master</a></li><li class="toc-level-4"><a href="#digest-pr-clickhouse-144170">PR #144170｜主线 / master</a></li><li class="toc-level-4"><a href="#digest-pr-clickhouse-148090">PR #148090｜主线 / master</a></li><li class="toc-level-4"><a href="#digest-pr-clickhouse-148407">PR #148407｜主线 / master</a></li><li class="toc-level-4"><a href="#digest-pr-clickhouse-148461">PR #148461｜主线 / master</a></li><li class="toc-level-4"><a href="#digest-pr-clickhouse-148654">PR #148654｜主线 / master</a></li><li class="toc-level-4"><a href="#digest-pr-clickhouse-147144">PR #147144｜主线 / master</a></li><li class="toc-level-4"><a href="#digest-pr-clickhouse-146561">PR #146561｜主线 / master</a></li><li class="toc-level-4"><a href="#digest-pr-clickhouse-144317">PR #144317｜主线 / master</a></li><li class="toc-level-4"><a href="#digest-pr-clickhouse-134830">PR #134830｜主线 / master</a></li><li class="toc-level-2"><a href="#digest-section-46">StarRocks</a></li><li class="toc-level-3"><a href="#digest-section-47">性能优化</a></li><li class="toc-level-4"><a href="#digest-pr-starrocks-89036">PR #89036｜主线 / main</a></li><li class="toc-level-4"><a href="#digest-pr-starrocks-89043">PR #89043｜回移／维护分支 / branch-4.2</a></li><li class="toc-level-4"><a href="#digest-pr-starrocks-89049">PR #89049｜回移／维护分支 / branch-4.2</a></li><li class="toc-level-4"><a href="#digest-pr-starrocks-89022">PR #89022｜回移／维护分支 / branch-4.2</a></li><li class="toc-level-4"><a href="#digest-pr-starrocks-88894">PR #88894｜回移／维护分支 / branch-4.2</a></li><li class="toc-level-4"><a href="#digest-pr-starrocks-88918">PR #88918｜回移／维护分支 / branch-4.0</a></li><li class="toc-level-4"><a href="#digest-pr-starrocks-89046">PR #89046｜主线 / main</a></li><li class="toc-level-4"><a href="#digest-pr-starrocks-87964">PR #87964｜主线 / main</a></li><li class="toc-level-4"><a href="#digest-pr-starrocks-89014">PR #89014｜主线 / main</a></li><li class="toc-level-4"><a href="#digest-pr-starrocks-89090">PR #89090｜回移／维护分支 / branch-4.1-cc</a></li><li class="toc-level-4"><a href="#digest-pr-starrocks-89038">PR #89038｜主线 / main</a></li><li class="toc-level-4"><a href="#digest-pr-starrocks-88900">PR #88900｜主线 / main</a></li><li class="toc-level-4"><a href="#digest-pr-starrocks-89140">PR #89140｜回移／维护分支 / branch-4.1-cc</a></li><li class="toc-level-4"><a href="#digest-pr-starrocks-89126">PR #89126｜主线 / main</a></li><li class="toc-level-4"><a href="#digest-pr-starrocks-89148">PR #89148｜主线 / main</a></li><li class="toc-level-4"><a href="#digest-pr-starrocks-88127">PR #88127｜主线 / main</a></li><li class="toc-level-4"><a href="#digest-pr-starrocks-89121">PR #89121｜主线 / main</a></li></ol></nav></details><h2 id="digest-section-1">摘要</h2>
+<p>2026-12-31（北京时间）三库聚焦更新：筛选后 56 项，只关注性能优化、重大新功能及有官方明确修复证据的安全修复。合并记录不等于已发布；回移与原始改动关联展示，正式发布和预发布以官方公告为准。分类统计：安全修复 0 项、性能优化 56 项、重大新功能 0 项。</p>
+<p>DuckDB：优化 ColumnDataCollection 将 VARCHAR 字典向量物化为平坦行的追加路径：复制非内联字符串时按字典条目设置指针，再通过选择向量收集字符串描述符，避免逐行重复更新指针。</p>
+<p>ClickHouse：aiSimilarity 调整 LowCardinality 参数的运行时执行路径，仅对当前数据块中实际被行引用的字典值调用嵌入服务，不再处理过滤后未使用的字典项，相同值仍只发送一次。</p>
+<p>StarRocks：调整分区 Iceberg 表 UPDATE 和 MERGE INTO 的写入并行度，使其与 INSERT 一致，默认每核一个驱动，也可由 pipeline_sink_dop 指定；本地交换支持独立调整接收端数量，缓冲上限仍随上游驱动数确定。</p>
+<h2 id="digest-section-2">范围与证据</h2>
+<p>统计前一完整自然日：PR 按实际 merged_at；Release 与公开安全公告按 published_at。公开安全公告不覆盖未披露漏洞；GitHub Releases 不包含仅有 tag 或独立官网文章。模型仅依据标题与正文，未读取完整 diff；性能适用条件以所链官方证据为准。</p>
+<h2 id="digest-section-3">DuckDB</h2>
+<p>来源读取成功：40 条已合并 PR、0 条发布公告、0 条公开安全公告；开发默认分支 main。</p>
+<h3 id="digest-section-4">性能优化</h3>
+<p class="pr-title" id="digest-pr-duckdb-31047"><a href="https://github.com/duckdb/duckdb/pull/31047" rel="noreferrer">PR #31047｜主线 / main</a></p>
+<p>优化 ColumnDataCollection 将 VARCHAR 字典向量物化为平坦行的追加路径：复制非内联字符串时按字典条目设置指针，再通过选择向量收集字符串描述符，避免逐行重复更新指针。</p>
+<p>重要性与适用范围：适用于含重复非内联字符串且需要平坦物化的字典向量追加场景，可减少指针更新开销；不改变待复制字典条目的选择、大小阈值和段级字典复用策略。</p>
+<p>官方原文证据（保留基准及适用条件）：<br />
+When <code>ColumnDataCollection</code> materializes a VARCHAR dictionary as flat rows, it already copies each non-inlined string’s bytes once. It still sets the string pointer once per output row. For 2,048 rows backed by eight long strings, that means 2,048 pointer updates for eight copies.</p>
+<p>This change sets the pointer once per non-inlined dictionary entry as its bytes are copied into the collection’s heap. The output loop then gathers <code>string_t</code> descriptors through the selection vector. The existing size check bounds the local array to half a vector, so it uses the same 16 KiB of stack space as the old offsets array at the default vector size.</p>
+<p>This is independent of #30953. It leaves the choice of dictionary entries to copy, the size threshold and segment-level dictionary reuse unchanged. The regression tests cover shared string storage across a split append, NULLs, the 12/13-byte boundary and the identity-selection fallback.</p>
+<h3>Benchmark</h3>
+<p>状态：本日已合并；除下列明确发布证据外，未确认已进入发布版。</p>
+<p><a href="https://github.com/duckdb/duckdb/pull/31047" rel="noreferrer">本日合并 PR #31047｜主线 / main｜2026-12-31T10:33:18Z</a></p>
+<p class="pr-title" id="digest-pr-duckdb-31012"><a href="https://github.com/duckdb/duckdb/pull/31012" rel="noreferrer">PR #31012｜主线 / main</a></p>
+<p>为稀疏前缀范围过滤器增加二级位图索引，每64个位图字维护一个摘要位，范围查询可跳过整块空区域；对仅部分覆盖的块仍检查原始位图，避免将范围外命中误判为范围内命中。</p>
+<p>重要性与适用范围：适用于构建侧键聚集且簇间存在大间隙的连接查询，可减少范围检查中的空位图扫描。摘要仅在位图至少跨三块、平均每块少于四行，且两级位图不降低精度并符合既有位预算时构建。</p>
+<p>官方原文证据（保留基准及适用条件）：<br />
+Commit <code>9ea9b6c6539</code> introduced one summary bit per block of 64 bitmap words (4,096 buckets). A clear bit skips the entire block. A set bit proves a hit only for a fully covered block. For partial blocks, <code>LookupRange</code> checks the original words inside the range.</p>
+<h3>3. Cover larger clusters of build keys</h3>
+<p>Since <code>e0980f44906</code>, the summary is built when the bitmap spans at least three blocks, the build averages <strong>fewer than four rows per block</strong>, and both bitmap levels fit the existing bit budget without reducing precision. This covers clustered keys that leave large gaps even when the build has more rows than blocks. The commit also adds a [sparse join benchmark](https://github.com/duckdb/duckdb/blob/e0980f44906089761d57ff1dcaf205aebe7e8df3/benchmark/micro/pushdown/prefix_range_filter_sparse.bench</p>
+<p>状态：本日已合并；除下列明确发布证据外，未确认已进入发布版。</p>
+<p><a href="https://github.com/duckdb/duckdb/pull/31012" rel="noreferrer">本日合并 PR #31012｜主线 / main｜2026-12-31T11:56:25Z</a></p>
+<p class="pr-title" id="digest-pr-duckdb-30654"><a href="https://github.com/duckdb/duckdb/pull/30654" rel="noreferrer">PR #30654｜主线 / main</a></p>
+<p>对内存内执行的 RIGHT、FULL、RIGHT_SEMI 和 RIGHT_ANTI 哈希连接，在构建侧扫描结束后释放哈希表；若连接构建了物化字典，则保留哈希表及其内存预留，保障字典引用有效。</p>
+<p>重要性与适用范围：优化多级哈希连接的运行时内存生命周期，避免前序连接归还内存预留却仍持有哈希表，使后续连接按失真的可用内存选择不落盘执行，尤其适用于内存受限的查询。</p>
+<p>官方原文证据（保留基准及适用条件）：<br />
+An in-memory RIGHT, FULL, RIGHT_SEMI or RIGHT_ANTI hash join returns its memory reservation once it has scanned its build side, but keeps the hash table until the end of the query. Later hash joins are granted that memory, stay in memory instead of spilling, and run out of memory. TPC-DS Q78 at SF100 with <code>memory_limit = '10GB'</code> hits this on main.</p>
+<ul>
+<li>Reset the hash table when the source is done, as the other paths already do.</li>
+<li>Keep it, and its reservation, when the join built a materialized dictionary: a caching operator above may still hold the dictionary by reference, and its strings point into the hash table (the reason external joins never build one).</li>
+</ul>
+<p>Reproducer, out of memory on main and passing with this PR:</p>
+<pre><code class="language-sql">SET threads = 4;
+CREATE TABLE a AS SELECT range * 2 AS k, range AS v FROM range(1_000_000);
+CREATE TABLE b AS SELECT range * 3 AS k, range AS w FROM range(1_000_000);
+
+
+状态：本日已合并；除下列明确发布证据外，未确认已进入发布版。
+
+</code></pre>
+<p><a href="https://github.com/duckdb/duckdb/pull/30654" rel="noreferrer">本日合并 PR #30654｜主线 / main｜2026-12-31T12:06:53Z</a></p>
+<p class="pr-title" id="digest-pr-duckdb-30717"><a href="https://github.com/duckdb/duckdb/pull/30717" rel="noreferrer">PR #30717｜主线 / main</a></p>
+<p>在表达式扫描状态中复用 ExpressionExecutor，相同行表达式跨数据块执行时跳过重复加载，并将可折叠 VALUES 规划求值所用执行器移至循环外。</p>
+<p>重要性与适用范围：适用于多行不可折叠 VALUES，以及 LATERAL VALUES 等单行多数据块扫描，减少重复构造销毁执行器、查询设置和分配向量的开销；同时减少可折叠 VALUES 的规划求值开销。</p>
+<p>官方原文证据（保留基准及适用条件）：<br />
+On <code>main</code> (<code>01900372e87</code>), <a href="https://github.com/duckdb/duckdb/blob/01900372e87/src/execution/operator/scan/physical_expression_scan.cpp#L71-L83" rel="noreferrer"><code>PhysicalExpressionScan::EvaluateExpression()</code></a> constructs and destroys a fresh <code>ExpressionExecutor</code> for every row evaluated:</p>
+<ol>
+<li><strong>Multi-row non-foldable <code>VALUES</code> (<code>PhysicalExpressionScan::Execute</code>)</strong>: Every row constructs and destroys a new <code>ExpressionExecutor</code>, repeating <code>Settings::Get&lt;DebugVerifyVectorSetting&gt;</code> and reallocating its <code>expressions</code>/<code>states</code> vectors.</li>
+<li><strong>Single-row multi-chunk scans (<code>expressions.size() == 1</code>)</strong>: Every incoming chunk (e.g., <code>LATERAL (VALUES (...))</code>) tears down and rebuilds the same row's executor and expression states.</li>
+<li><strong>Plan-time foldable <code>VALUES</code> (<code>plan_expression_get.cpp</code>)</strong>: <a href="https://github.com/duckdb/duckdb/blob/01900372e87/src/execution/physical_plan/plan_expression_get.cpp#L41-L47" rel="noreferrer"><code>CreatePlan(LogicalExpressionGet)</code></a> creates a fresh <code>ExpressionExecutor</code> per row in its evaluation loop.</li>
+</ol>
+<p>This PR reuses one <code>ExpressionExecutor</code> in <code>ExpressionScanState</code> (skipping reloads when <code>loaded_expression_index</code> matches) and hoists a single executor out of the loop in <code>plan_expression_get.cpp</code>.</p>
+<p>状态：本日已合并；除下列明确发布证据外，未确认已进入发布版。</p>
+<p><a href="https://github.com/duckdb/duckdb/pull/30717" rel="noreferrer">本日合并 PR #30717｜主线 / main｜2026-12-31T12:18:10Z</a></p>
+<p class="pr-title" id="digest-pr-duckdb-29622"><a href="https://github.com/duckdb/duckdb/pull/29622" rel="noreferrer">PR #29622｜主线 / main</a></p>
+<p>为含NULL的Parquet字典列解码引入分支内SWAR快速路径，预先计算混合或空值组的有效值数量，打破跨组循环依赖，并保持全有效组的原有分支不变。</p>
+<p>重要性与适用范围：优化直接作用于Parquet字典列读取的运行时解码路径，适用于含空值及嵌套定义层级的数据；保留全有效分支结构，避免为稀疏或聚集空值分布额外增加分支开销。</p>
+<p>官方原文证据（保留基准及适用条件）：</p>
+<h2>Summary</h2>
+<p>Speed up <code>DictionaryDecoder::GetValidValues</code> when decoding Parquet dictionary columns with NULLs by introducing a stateless in-branch SWAR fast path (<code>DictionaryDecoder::GetValidValuesFastPath&lt;MAX_DEFINE_ONE&gt;</code>).</p>
+<h2>Approach</h2>
+<ul>
+<li><strong>Preserve mainline's branch structure</strong>: Keep the fast <code>all-valid</code> branch untouched so sparse and clustered NULL distributions retain full branch-predictor accuracy with zero extra overhead.</li>
+<li><strong>In-branch SWAR for mixed/NULL groups</strong>: Inside the mixed/NULL <code>else</code> branch, compute the group's <code>valid_count</code> upfront using <code>SwarWord::SumBytes</code> (<code>max_define == 1</code>) or <code>SwarWord::ZeroBytes</code> + <code>SwarWord::CountFlagged</code> (<code>max_define &gt;= 2</code>). This breaks the cross-group loop-carried dependency chain on <code>valid_count</code>, while extracting per-row validity flags directly from the already-loaded <code>define_word</code> / <code>mask</code> register.</li>
+</ul>
+<p>状态：本日已合并；除下列明确发布证据外，未确认已进入发布版。</p>
+<p><a href="https://github.com/duckdb/duckdb/pull/29622" rel="noreferrer">本日合并 PR #29622｜主线 / main｜2026-12-31T13:11:30Z</a></p>
+<p class="pr-title" id="digest-pr-duckdb-30608"><a href="https://github.com/duckdb/duckdb/pull/30608" rel="noreferrer">PR #30608｜主线 / main</a></p>
+<p>macOS的CPU编号估算改用苹果公开的pthread_cpu_number_np接口，增加编译期和运行时可用性检查，并统一线程标识哈希回退路径，恢复运行时按CPU分片。</p>
+<p>重要性与适用范围：适用于苹果平台上的并行扫描、块分配及缓冲池内存统计等路径，避免工作线程集中访问同一分片，缓解原子更新与缓存争用，恢复分片机制和访问局部性的作用。</p>
+<p>官方原文证据（保留基准及适用条件）：<br />
+all cores:</p>
+<ul>
+<li><code>TableScanGlobalState::progress[]</code> (<code>src/function/table/table_scan.cpp:501</code>, <code>582</code>) — all parallel scan workers hammer <code>progress[0]</code> with atomic <code>fetch_add</code> on every scanned chunk;</li>
+<li><code>BlockAllocator::GetLocalShard()</code> / <code>GetLocalShardGroup()</code> (<code>src/storage/block_allocator/block_allocator.cpp:1182</code>) — all cores collapse onto shard <code>0</code> and group <code>0</code>, defeating <code>TableScanScheduling::AFFINITY</code> (<code>ScanReadAheadPolicy::AFFINITY</code>), block-pool / allocation-cache sharding, and join bloom/filter pushdown locality;</li>
+<li><code>BufferPool::MemoryUsage::UpdateUsedMemory()</code> (<code>src/storage/buffer/buffer_pool.cpp:686</code>) — all cores contend on a single <code>alignas(128)</code> slot <code>memory_usage_caches[0]</code> instead of spreading across 64 cache lines;</li>
+<li><code>PhysicalHashJoin</code> <code>JoinBuildQueue::StartShard()</code> (<code>src/execution/operator/join/physical_hash_join.cpp:987</code>) and <code>ShardedCounter::Add()</code> (<code>src/parallel/sharded_counter.cpp:8</code>);</li>
+<li><code>TemporaryFileManager::WriteTemporaryBuffer()</code> (<code>src/storage/temporary_file_manager.cpp:544</code>).</li>
+</ul>
+<p>This PR replaces the <code>tpidrro_el0</code> inline assembly with Apple's public <code>pthread_cpu_number_np()</code> API (a 6-instruction userspace leaf function on arm64e with zero syscalls) with proper compile-time and runtime availability guards (<code>__MAC_11_0</code> and <code>__builtin_available</code>), and unifies the thread-id hash fallback path across POSIX/Apple platforms.</p>
+<p><strong>Before (<code>main</code>, <code>084bb6119c1</code>)</strong></p>
+<pre><code class="language-text">
+
+状态：本日已合并；除下列明确发布证据外，未确认已进入发布版。
+
+</code></pre>
+<p><a href="https://github.com/duckdb/duckdb/pull/30608" rel="noreferrer">本日合并 PR #30608｜主线 / main｜2026-12-31T13:18:53Z</a></p>
+<p class="pr-title" id="digest-pr-duckdb-31029"><a href="https://github.com/duckdb/duckdb/pull/31029" rel="noreferrer">PR #31029｜主线 / main</a></p>
+<p>优化 DICT_FSST 解压的长度与偏移缓冲区，使用未初始化数组避免冗余清零；将 FSST_ONLY 选择路径的累加状态移至局部变量，促进长度求和循环自动向量化。</p>
+<p>重要性与适用范围：改动直接作用于压缩字符串读取的运行时路径，减少缓冲区初始化及循环中的额外开销，适用于相关压缩列的扫描与选择操作，不代表所有查询均有同等收益。</p>
+<p>官方原文证据（保留基准及适用条件）：<br />
+decompress_offset += string_lengths[decompress_position]<br />
+// member reload/store + potential uint32_t* alias + bounds check -&gt; scalar loop</p>
+<pre><code>
+**After (this PR)**
+
+```text
+LoadStringLengths():
+    lengths = make_unsafe_uniq_array_uninitialized&lt;uint32_t&gt;(aligned_count)
+    UnPackBufferWithFrame(lengths.get(), ...)   // writes all aligned_count entries
+    validate total_bytes and lengths[0] == 0
+    string_lengths = std::move(lengths)         // published only after validation
+
+GetStringOffset():
+    offsets = make_unsafe_uniq_array_uninitialized&lt;uint32_t&gt;(dict_count)
+    lengths = string_lengths.get()
+    for i in 0 .. dict_count:
+        offsets[i] = offset; offset += lengths[i]
+    string_offsets = std::move(offsets)
+
+Select() [FSST_ONLY]:
+    lengths = string_lengths.get()
+    pos = decompress_position; offset = decompress_offset
+    for i in 0 .. sel_count:
+        for ; pos &lt; string_number; pos++:
+            offset += lengths[pos]              // auto-vectorized (4x NEON add.4s = 16 u32/iter)
+    decompress_position = pos; decompress_offset = offset
+</code></pre>
+<p>Benchmarks</p>
+<div class="table-scroll" role="region" aria-label="数据表格" tabindex="0"><table>
+<thead>
+<tr>
+<th>SQL Workload</th>
+<th style="text-align:right">Threads</th>
+<th style="text-align:right"><code>main</code> Median Latency (ms)</th>
+<th style="text-align:right">PR Median Latency (ms)</th>
+<th style="text-align:right">Δ Latency</th>
+<th style="text-align:right">Speedup</th>
+<th style="text-align:right"><code>main</code> IQR (ms)</th>
+<th style="text-align:right">PR IQR (ms)</th>
+<th style="text-align:right"><code>main</code> QPS</th>
+<th style="text-align:right">PR QPS</th>
+<th style="text-align:right">Δ QPS</th>
+</tr>
+</thead>
+</table></div>
+<p>状态：本日已合并；除下列明确发布证据外，未确认已进入发布版。</p>
+<p><a href="https://github.com/duckdb/duckdb/pull/31029" rel="noreferrer">本日合并 PR #31029｜主线 / main｜2026-12-31T13:28:49Z</a></p>
+<p class="pr-title" id="digest-pr-duckdb-31055"><a href="https://github.com/duckdb/duckdb/pull/31055" rel="noreferrer">PR #31055｜主线 / main</a></p>
+<p>在索引扫描尝试路径中增加实例级可扫描性预检查，使不可扫描索引在过滤条件改写前直接退出，并将行号缓冲区分配推迟至扫描初始化成功后。</p>
+<p>重要性与适用范围：适用于复合键ART等不可扫描索引，以及扫描初始化被拒绝的路径；通过跳过无效的过滤条件改写和缓冲区分配，减少持有索引读锁期间的无用工作与内存开销。</p>
+<p>官方原文证据（保留基准及适用条件）：<br />
+Hi team, on <code>main</code> (<code>dcb7f0c7bba</code>), <a href="https://github.com/duckdb/duckdb/blob/dcb7f0c7bba/src/execution/index/index_scan.cpp#L596-L618" rel="noreferrer"><code>IndexScan::TryScan</code></a> rewrites all scan filters into index keys and allocates a 16 KiB row-ID buffer under the index read lock before checking whether the index can be scanned, wasting work and memory on non-scannable indexes (such as compound-key ARTs) and declined scans.<br />
+This PR adds an instance-level early check so non-scannable indexes bail out before filter rewriting, and defers allocating the 16 KiB row-ID buffer until scan initialization succeeds.</p>
+<p><strong>Before (<code>main</code>, <code>dcb7f0c7bba</code>)</strong></p>
+<pre><code class="language-text">IndexScan::TryScan(input, index_type, entry, row_ids):
+    handle = entry.GetReadHandle&lt;BoundIndex&gt;()         // holds IndexEntry shared lock
+    scan_keys = GetScanKeys(input, index_type, index)  // IndexKeyMapper + expression copies + PreorderReplace + MatchPredicate
+
+
+状态：本日已合并；除下列明确发布证据外，未确认已进入发布版。
+
+</code></pre>
+<p><a href="https://github.com/duckdb/duckdb/pull/31055" rel="noreferrer">本日合并 PR #31055｜主线 / main｜2026-12-31T13:39:06Z</a></p>
+<p class="pr-title" id="digest-pr-duckdb-30793"><a href="https://github.com/duckdb/duckdb/pull/30793" rel="noreferrer">PR #30793｜主线 / main</a></p>
+<p>将可复用字典的随机 UUID 标识替换为线程本地分批领取的单调计数标识，并格式化为短字符串，减少字典创建路径中的随机数生成、系统熵获取和堆分配开销。</p>
+<p>重要性与适用范围：适用于创建可复用字典且仅需进程内身份判等的执行路径；通过批量领取标识摊薄全局原子操作成本，短字符串还可减轻下游缓存复制、哈希和比较的负担。</p>
+<p>官方原文证据（保留基准及适用条件）：<br />
+d heap-allocates a 36-byte <code>std::string</code> that exceeds SSO on all standard libraries. Every caller of <code>DictionaryVector::DictionaryId()</code> across the codebase only needs process-local identity equality.</p>
+<p>This PR replaces random UUID generation with a lock-free, thread-local batched monotonic 64-bit counter formatted as a short SSO decimal string.</p>
+<p><strong>Before (<code>main</code>, <code>f9eb10378db</code>)</strong></p>
+<pre><code class="language-text">DictionaryVector::CreateReusableDictionary(type, size):
+    UUID::GenerateRandomUUID()
+        RandomEngine engine                         // make_uniq&lt;RandomState&gt;() heap alloc + free
+            EntropySeed() / std::random_device      // Linux: SYS_getrandom syscall; macOS: arc4random global lock
+            pcg32::seed(...) + 4x NextRandomInteger()
+    UUID::ToString(...)                             // 36-byte std::string (&gt; SSO -&gt; heap alloc + free)
+                                                    // downstream caches copy/hash/compare 36-byte heap strings
+</code></pre>
+<p><strong>After (this PR)</strong></p>
+<pre><code class="language-text">DictionaryVector::CreateReusableDictionary(type, size):
+    NextDictionaryId()
+        if (local_batch.next == local_batch.end)    // once per 4,096 dictionaries per thread
+            global_next_id.fetch_add(4096, relaxed) // single atomic RMW
+        return to_string(++local_batch.next)        // 0 syscalls, 0 locks, 0 heap allocs (&lt;= 15B SSO up to 10^15 - 1)
+</code></pre>
+<p>Benchmarks</p>
+<h4>1. Single-Threaded SQL Execution Latency &amp; Throughput (1T)</h4>
+<p>状态：本日已合并；除下列明确发布证据外，未确认已进入发布版。</p>
+<p><a href="https://github.com/duckdb/duckdb/pull/30793" rel="noreferrer">本日合并 PR #30793｜主线 / main｜2026-12-31T13:49:11Z</a></p>
+<p class="pr-title" id="digest-pr-duckdb-30806"><a href="https://github.com/duckdb/duckdb/pull/30806" rel="noreferrer">PR #30806｜主线 / main</a></p>
+<p>优化自适应过滤运行时路径：以内联 SplitMix64 替代 RandomEngine，避免操作系统熵源调用；预先规划过滤器交换以跳过无用时钟读取，并在有效过滤器至多一个时跳过自适应处理。</p>
+<p>重要性与适用范围：减少过滤器排序过程中随机数初始化、计时及无意义重排的额外开销，适用于自适应过滤执行路径，尤其是分区统计裁剪后仅剩至多一个有效过滤器的扫描。</p>
+<p>官方原文证据（保留基准及适用条件）：<br />
+Hi team, on <code>main</code> (<code>f9eb10378db</code>), <a href="https://github.com/duckdb/duckdb/blob/f9eb10378db/src/execution/adaptive_filter.cpp#L99-L191" rel="noreferrer"><code>AdaptiveFilter</code></a> and <a href="https://github.com/duckdb/duckdb/blob/f9eb10378db/src/storage/table/scan_state.cpp#L325-L337" rel="noreferrer"><code>ScanFilterInfo</code></a> incur avoidable overhead: (1) lazily allocating <code>RandomEngine</code> with OS entropy at vector #25, (2) calling <code>steady_clock::now()</code> during warmup and non-swap execute intervals whose timings are discarded, and (3) timing/reordering row groups where zonemaps leave <code>&lt;= 1</code> active filter.</p>
+<p>This PR replaces <code>RandomEngine</code> with an inline SplitMix64 PRNG, pre-plans swaps (<code>PlanNextSwap()</code>) to skip unmeasured clock reads, and short-circuits <code>ScanFilterInfo</code> when <code>always_true_filters + 1 &gt;= filter_list.size()</code>.</p>
+<p><strong>Before (<code>main</code>, <code>f9eb10378db</code>)</strong></p>
+<pre><code class="language-text">ScanFilterInfo::BeginFilter() / EndFilter():
+    always delegates to AdaptiveFilter even when always_true_filters + 1 &gt;= filter_list.size()
+
+
+
+状态：本日已合并；除下列明确发布证据外，未确认已进入发布版。
+
+</code></pre>
+<p><a href="https://github.com/duckdb/duckdb/pull/30806" rel="noreferrer">本日合并 PR #30806｜主线 / main｜2026-12-31T13:59:35Z</a></p>
+<p class="pr-title" id="digest-pr-duckdb-30651"><a href="https://github.com/duckdb/duckdb/pull/30651" rel="noreferrer">PR #30651｜主线 / main</a></p>
+<p>为列去重统计的HyperLogLog基数增加惰性缓存，仅在底层寄存器变化时失效；全量采样时跳过Good-Turing外推，并以乘法替代平方运算，减少统计读取热路径计算。</p>
+<p>重要性与适用范围：优化查询规划阶段复制列统计信息的运行时路径，避免在表级统计锁内重复计算基数，主要有利于宽表查询及多个查询同时规划访问同一张表的场景，可减少规划开销与锁竞争。</p>
+<p>官方原文证据（保留基准及适用条件）：<br />
+Hi team, currently, every query planning pass copies per-column statistics in <a href="https://github.com/duckdb/duckdb/blob/084bb6119c1/src/storage/table/table_statistics.cpp#L196-L209" rel="noreferrer"><code>TableStatistics::CopyStats()</code></a> while holding the table-wide statistics lock, and calls <a href="https://github.com/duckdb/duckdb/blob/084bb6119c1/src/storage/statistics/distinct_statistics.cpp#L155-L171" rel="noreferrer"><code>DistinctStatistics::GetCount()</code></a> for each referenced column. Because the HyperLogLog cardinality is not cached, every call recomputes the full sketch estimate from scratch inside the exclusive lock—even when the table's data has not changed. This adds unnecessary planning latency on wide tables and creates lock contention when concurrent queries plan against the same table.</p>
+<p>This PR lazily caches the HyperLogLog cardinality on <code>DistinctStatistics</code> (keeping the HyperLogLog sketch itself compact) and invalidates it only when the underlying registers actually change, so inserts that do not alter the sketch keep the cache warm across concurrent readers. It also simplifies the hot-path math by skipping Good-Turing extrapolation when all rows are sampled and replacing <code>pow(x, 2)</code> with plain multiplication.</p>
+<p><strong>Before (<code>main</code>, <code>084bb6119c1</code>)</strong></p>
+<pre><code class="language-text">
+
+状态：本日已合并；除下列明确发布证据外，未确认已进入发布版。
+
+</code></pre>
+<p><a href="https://github.com/duckdb/duckdb/pull/30651" rel="noreferrer">本日合并 PR #30651｜主线 / main｜2026-12-31T14:10:42Z</a></p>
+<p class="pr-title" id="digest-pr-duckdb-30600"><a href="https://github.com/duckdb/duckdb/pull/30600" rel="noreferrer">PR #30600｜主线 / main</a></p>
+<p>将事务对象及其本地存储的分配与构造移至事务启动锁和事务锁之外，仅在持有事务锁时通过不抛异常的初始化方法设置快照字段，缩短事务启动路径的临界区。</p>
+<p>重要性与适用范围：优化针对频繁启动事务时的锁内分配和成员构造开销，有助于减少并发事务启动的锁竞争；收益取决于事务启动频率及争用程度，不代表所有查询均会加速。</p>
+<p>官方原文证据（保留基准及适用条件）：<br />
+Hi team, currently <a href="https://github.com/duckdb/duckdb/blob/084bb6119c1/src/transaction/duck_transaction_manager.cpp#L84-L116" rel="noreferrer"><code>DuckTransactionManager::StartTransaction()</code></a> allocates and constructs <code>DuckTransaction</code> (and its <code>LocalStorage</code>) while holding <code>start_transaction_lock</code> and <code>transaction_lock</code>; this PR moves construction before acquiring the locks and assigns the snapshot fields under <code>transaction_lock</code> via a <code>noexcept</code> <code>InitializeSnapshot()</code>. It also fixes an OOM hazard by updating <code>lowest_visibility_bound</code> after <code>active_transactions.push_back(...)</code>, so an allocation failure cannot leave it lowered while <code>active_transactions</code> is empty.</p>
+<p><strong>Before (<code>main</code>, <code>084bb6119c1</code>)</strong></p>
+<pre><code class="language-text">StartTransaction():
+    lock(start_transaction_lock)                // unless meta_transaction.IsReadOnly()
+    lock(transaction_lock)
+        assign start_time, transaction_id, view, catalog_version
+        if (active_transactions.empty())
+            lowest_visibility_bound = view.visibility_bound
+        transaction = make_uniq&lt;DuckTransaction&gt;(...)   // 2 heap allocs + LocalStorage + 5 mutexes + 5 maps under lock
+        active_transactions.push_back(std::move(transaction))
+    unlock(transaction_lock)
+    unlock(start_transaction_lock)
+</code></pre>
+<p><strong>After (this PR)</strong></p>
+<pre><code class="language-text">StartTransaction():
+    transaction = make_uniq&lt;DuckTransaction&gt;(*this, context)   // heap allocs + member construction outside locks
+
+
+
+状态：本日已合并；除下列明确发布证据外，未确认已进入发布版。
+
+</code></pre>
+<p><a href="https://github.com/duckdb/duckdb/pull/30600" rel="noreferrer">本日合并 PR #30600｜主线 / main｜2026-12-31T14:21:59Z</a></p>
+<p class="pr-title" id="digest-pr-duckdb-30718"><a href="https://github.com/duckdb/duckdb/pull/30718" rel="noreferrer">PR #30718｜主线 / main</a></p>
+<p>消除 TableIndexList::Bind 中的忙自旋，优化多个线程并发访问未绑定索引时的等待路径，减少等待线程的无效 CPU 消耗。</p>
+<p>重要性与适用范围：适用于多线程同时触发索引绑定的场景，针对等待线程反复争用存储锁的问题，缓解对读取线程及实际执行绑定线程的干扰。</p>
+<p>官方原文证据（保留基准及适用条件）：<br />
+Eliminate Busy-Spin in TableIndexList::Bind</p>
+<p>状态：本日已合并；除下列明确发布证据外，未确认已进入发布版。</p>
+<p><a href="https://github.com/duckdb/duckdb/pull/30718" rel="noreferrer">本日合并 PR #30718｜主线 / main｜2026-12-31T14:32:49Z</a></p>
+<p class="pr-title" id="digest-pr-duckdb-30790"><a href="https://github.com/duckdb/duckdb/pull/30790" rel="noreferrer">PR #30790｜主线 / main</a></p>
+<p>延迟分配Serializer::data，移除序列化器中未使用的成员，并在WriteAheadLog实例上缓存SerializationOptions，避免逐条日志重复初始化。</p>
+<p>重要性与适用范围：优化持久化数据库的WAL条目序列化路径，减少不必要的内存分配、对象构造析构及存储版本兼容表扫描，适用于需要写入WAL的事务工作负载。</p>
+<p>官方原文证据（保留基准及适用条件）：<br />
+This PR removes the dead members, lazily allocates <code>Serializer::data</code> and caches <code>SerializationOptions</code> on <code>WriteAheadLog</code>.</p>
+<p><strong>Before (<code>main</code>, <code>f9eb10378db</code>)</strong></p>
+<pre><code class="language-text">WriteAheadLogSerializer(wal, wal_type):
+    SerializationOptions options                     // unused member -&gt; StorageCompatibility::Default() (71-entry scan #1)
+    SerializationOptions(wal.GetDatabase())          // Default() (scan #2) + FromDatabase(db) (scan #3)
+    BinarySerializer(checksum_writer, options_p)
+        Serializer()
+            options = StorageCompatibility::Default() // scan #4, immediately overwritten by options = std::move(options_p)
+            SerializationData data                    // 8 std::deque + 1 unordered_map (16 mallocs on libstdc++)
+        vector&lt;DebugState&gt; debug_stack                // constructed/destroyed in Release builds
+        SerializationData data                        // dead shadowed member: 8 std::deque + 1 unordered_map (16 more mallocs)
+</code></pre>
+<p><strong>After (this PR)</strong></p>
+<pre><code class="language-text">WriteAheadLog(storage_manager, ...):                 // once per WAL instance
+    serialization_options = make_uniq&lt;SerializationOptions&gt;(storage_manager.GetAttached())
+
+WriteAheadLogSerializer(wal, wal_type):              // per WAL entry
+    BinarySerializer(checksum_writer, wal.GetSerializationOptions())
+        Serializer(std::move(options_p))             // direct move, 0 table scans
+
+
+状态：本日已合并；除下列明确发布证据外，未确认已进入发布版。
+
+</code></pre>
+<p><a href="https://github.com/duckdb/duckdb/pull/30790" rel="noreferrer">本日合并 PR #30790｜主线 / main｜2026-12-31T14:45:11Z</a></p>
+<p class="pr-title" id="digest-pr-duckdb-30835"><a href="https://github.com/duckdb/duckdb/pull/30835" rel="noreferrer">PR #30835｜主线 / main</a></p>
+<p>优化 ART 索引缓冲区的分配与释放：记录首个空闲位掩码字的提示位置，避免碎片化重填时反复从头扫描；使用尾零计数定位空闲位，并仅在缓冲区由满转为非满时插入空闲集合。</p>
+<p>重要性与适用范围：面向 ART 缓冲区碎片化后重新分配及频繁释放的运行时路径，减少重复位掩码扫描、空闲位查找和冗余哈希集合操作；适用范围是索引内存管理，不代表所有查询均会加速。</p>
+<p>官方原文证据（保留基准及适用条件）：<br />
+Hi team, in the current implementation (<code>main</code>, <code>f9eb10378db</code>), there are a few inefficiencies in fragmented ART buffer allocation and freeing:</p>
+<ul>
+<li><a href="https://github.com/duckdb/duckdb/blob/f9eb10378db/src/execution/index/fixed_size_buffer.cpp#L148-L202" rel="noreferrer"><code>FixedSizeBuffer::AllocateSegment()</code></a> restarts a linear bitmask scan from word <code>0</code> (up to 505 words for <code>Node7Leaf</code>) whenever <code>mask.RowIsValid(segment_count)</code> misses.</li>
+<li>Finding the lowest free bit in a word uses a 6-step <code>BASE[]</code>/<code>SHIFT[]</code> loop instead of a hardware trailing-zero count.</li>
+<li><a href="https://github.com/duckdb/duckdb/blob/f9eb10378db/src/execution/index/fixed_size_allocator.cpp#L96-L120" rel="noreferrer"><code>FixedSizeAllocator::Free()</code></a> unconditionally inserts into <code>buffers_with_free_space</code> on every non-emptying free, even when the buffer is already in the set.</li>
+</ul>
+<p>In this PR, we fix them by:</p>
+<ul>
+<li>Tracking a <code>first_free_word_hint</code> lower bound per <code>FixedSizeBuffer</code> (advanced on allocation, retreated on free) to turn fragmented refills into an amortized O(1) scan.</li>
+<li>Replacing <code>BASE[]</code>/<code>SHIFT[]</code> with <code>CountZeros&lt;validity_t&gt;::Trailing()</code> and clearing the bit via <code>entry &amp; (entry - 1)</code>.</li>
+<li>Guarding <code>buffers_with_free_space.insert()</code> with <code>was_full</code> (and using <code>mask.SetValidUnsafe()</code> in <code>FreeSegment()</code>).</li>
+</ul>
+<p><strong>Before (<code>main</code>, <code>f9eb10378db</code>)</strong></p>
+<pre><code class="language-text">
+
+状态：本日已合并；除下列明确发布证据外，未确认已进入发布版。
+
+</code></pre>
+<p><a href="https://github.com/duckdb/duckdb/pull/30835" rel="noreferrer">本日合并 PR #30835｜主线 / main｜2026-12-31T14:57:51Z</a></p>
+<p class="pr-title" id="digest-pr-duckdb-30800"><a href="https://github.com/duckdb/duckdb/pull/30800" rel="noreferrer">PR #30800｜主线 / main</a></p>
+<p>优化 ColumnData::SelectVector 的运行时扫描路径：仅初始化含匹配行的段，选中行读取完毕后提前结束，小规模平坦选择使用栈缓冲区重定位，较大选择按需分配堆内存。</p>
+<p>重要性与适用范围：主要适用于宽 VARCHAR 列中单个向量跨越多个存储段的稀疏选择扫描，减少无匹配段的初始化与块固定开销，并避免少量选中行触发不必要的整块选择向量堆分配。</p>
+<p>官方原文证据（保留基准及适用条件）：<br />
+Hi team, when a sparse selection spans multiple segments within a single vector (for example, wide <code>VARCHAR</code> columns where a 256 KiB block holds ~500–750 rows, so one vector crosses 3–4 segments), <a href="https://github.com/duckdb/duckdb/blob/f9eb10378db/src/storage/table/column_data.cpp#L263-L329" rel="noreferrer"><code>ColumnData::SelectVector()</code></a> currently does a lot of unnecessary work:</p>
+<ul>
+<li>It eagerly initializes and pins the first segment even when <code>sel_count == 0</code> or no selected rows fall in that segment.</li>
+<li>It eagerly initializes and pins every subsequent segment in the vector, even when a segment has zero matches or all selected rows have already been read.</li>
+<li>Whenever a selection crosses into a later segment, it heap-allocates a full 8 KiB <code>SelectionVector</code> (<code>rebased_sel.Initialize()</code>), even for a single row.</li>
+</ul>
+<p>This PR initializes segments lazily only when they contain matching rows, exits early once <code>sel_count == 0</code> or all selected rows have been read, and uses a 32-entry stack buffer to rebase small flat selections (falling back to a right-sized heap allocation when needed).</p>
+<p><strong>Before (<code>main</code>, <code>f9eb10378db</code>)</strong></p>
+<pre><code class="language-text">ColumnData::SelectVector(state, result, target_count, sel, sel_count, scan_type):
+
+
+状态：本日已合并；除下列明确发布证据外，未确认已进入发布版。
+
+</code></pre>
+<p><a href="https://github.com/duckdb/duckdb/pull/30800" rel="noreferrer">本日合并 PR #30800｜主线 / main｜2026-12-31T15:10:08Z</a></p>
+<p class="pr-title" id="digest-pr-duckdb-30747"><a href="https://github.com/duckdb/duckdb/pull/30747" rel="noreferrer">PR #30747｜主线 / main</a></p>
+<p>在WALWriteState中复用现有删除缓冲区，批量合并连续针对同一表的删除行标识，在容量不足、切表、遇到非删除操作或事务日志写入结束时刷出，不改变WAL格式，也不额外分配内存。</p>
+<p>重要性与适用范围：主要适用于跨多个向量的稀疏删除事务，可减少删除日志条目及固定封装开销，降低WAL写放大，并减少提交时重复序列化和日志重放时逐条反序列化、执行删除的开销。</p>
+<p>官方原文证据（保留基准及适用条件）：</p>
+<ol>
+<li><strong>High WAL write amplification &amp; entry-count inflation</strong>: Deleting 1 row per vector across 500 vectors writes 500 separate <code>DELETE_TUPLE</code> records (27,594 B and 503 WAL entries instead of 4,143 B and 4 entries—a 6.66× WAL bloat), increasing disk I/O and tripping <code>wal_autocheckpoint_entries</code> prematurely.</li>
+<li><strong>Repeated per-vector WAL serialization &amp; replay overhead</strong>: Every <code>DELETE_TUPLE</code> record runs a separate <code>WriteAheadLogSerializer</code> / <code>Checksum</code> / <code>Vector::Serialize</code> pass on commit, and a separate <code>DataChunk</code> deserialization + <code>DataTable::Delete()</code> (including <code>LockNewIndexShared</code> and <code>AppendToDeleteIndexes</code> fetches on indexed tables) on WAL replay.</li>
+</ol>
+<p>This PR buffers consecutive same-table <code>DeleteInfo</code> row IDs into <code>WALWriteState</code>'s existing <code>delete_chunk</code> (up to <code>STANDARD_VECTOR_SIZE</code> rows) and flushes a single <code>DELETE_TUPLE</code> WAL entry when the chunk would overflow, on table switch, before any non-delete undo entry, or at the end of <code>UndoBuffer::WriteToWAL()</code>. There is zero WAL format change and zero extra memory allocation beyond the existing <code>delete_chunk</code>.</p>
+<p><strong>Before (<code>main</code>, <code>fb14e859269</code>)</strong></p>
+<pre><code class="language-text">UndoBuffer::WriteToWAL(...)
+
+
+状态：本日已合并；除下列明确发布证据外，未确认已进入发布版。
+
+</code></pre>
+<p><a href="https://github.com/duckdb/duckdb/pull/30747" rel="noreferrer">本日合并 PR #30747｜主线 / main｜2026-12-31T15:18:55Z</a></p>
+<p class="pr-title" id="digest-pr-duckdb-30852"><a href="https://github.com/duckdb/duckdb/pull/30852" rel="noreferrer">PR #30852｜主线 / main</a></p>
+<p>将字符串向量的 StringHeap 改为按需分配，仅在首次遇到非内联字符串时创建；复制路径直接处理内联字符串和空值，短字符串写入与生成路径提前返回，避免不必要的堆访问。</p>
+<p>重要性与适用范围：优化实际执行中的字符串内存管理，适用于内联短字符串、空值以及短字符串常量和绑定参数，减少堆分配及逐行堆查找开销；非内联字符串仍按需使用堆存储。</p>
+<p>官方原文证据（保留基准及适用条件）：<br />
+auto &amp;string_heap = GetStringHeap(vector)                 // per-row buffer lookup + cast + eager 4 mallocs on 1st row of chunk<br />
+return string_heap.EmptyString(len)                       // checks len &lt;= 12 AFTER heap is already allocated</p>
+<pre><code>
+**After (this PR)**
+
+```text
+VectorStringBuffer(Allocator &amp;) / VectorStringBuffer(AllocatedData &amp;&amp;, count_t):
+    // heap stays nullptr; auxiliary_data stays nullptr (0 extra mallocs)
+
+VectorStringBuffer::CopyInternal(source, ..., copy_count):
+    optional_ptr&lt;StringHeap&gt; append_heap = heap
+    for i in 0..copy_count:
+        if !valid: continue
+        auto str = ldata[src]
+        if str.IsInlined(): tdata[dst] = str; continue        // 0 heap allocs for inlined strings and NULLs
+        if !append_heap: append_heap = GetHeap()              // lazy alloc on first non-inlined string
+        tdata[dst] = append_heap-&gt;AddBlobToHeap(...)
+
+VectorStringBuffer::SetValue(type, index, val):
+    if str.size() &lt;= string_t::INLINE_LENGTH:
+        return string_t(str.c_str(), str.size())              // 0 heap allocs for short constants / bound params
+    return GetHeap().AddBlobToHeap(str.c_str(), str.size())
+
+StringVector::EmptyString(vector, len) / AddStringOrBlob(vector, data):
+    if len &lt;= string_t::INLINE_LENGTH:
+        return string_t(len)                                  // 0 heap allocs, 0 GetStringHeap() lookups per row
+    return GetStringHeap(vector).CreateEmptyStringInHeap(len) // lazy alloc only when len &gt; 12
+</code></pre>
+<p>状态：本日已合并；除下列明确发布证据外，未确认已进入发布版。</p>
+<p><a href="https://github.com/duckdb/duckdb/pull/30852" rel="noreferrer">本日合并 PR #30852｜主线 / main｜2026-12-31T15:30:30Z</a></p>
+<p class="pr-title" id="digest-pr-duckdb-30124"><a href="https://github.com/duckdb/duckdb/pull/30124" rel="noreferrer">PR #30124｜主线 / main</a></p>
+<p>扩展 MonotonePreimageRule 的类型支持，使 TIMESTAMP_NS 列上的 year 等值条件可转换为时间范围过滤，改善扫描时的行组裁剪。</p>
+<p>重要性与适用范围：适用于按年份筛选纳秒时间戳列的查询；输入示例包含负无穷时间戳，范围过滤可帮助跳过无关行组，减少不必要的数据扫描。</p>
+<p>官方原文证据（保留基准及适用条件）：<br />
+In the above query, we should access only one row group; the reason is currently <code>MonotonePreimageRule</code> only supports limited types, this PR extends to more types.</p>
+<p>After this PR</p>
+<pre><code class="language-sql">memory D CREATE TABLE ts_ns_inf AS
+                    SELECT CASE WHEN range % 122880 = 0 AND range&lt; 450000 THEN '-infinity'::TIMESTAMP_NS
+                                ELSE (TIMESTAMP_NS '2010-01-01 00:00:00' + INTERVAL (range) HOUR)::TIMESTAMP_NS
+                           END AS t
+                    FROM range(500000);
+memory D EXPLAIN ANALYZE SELECT count(*) FROM ts_ns_inf WHERE year(t) = 2060;
+╭─ Summary ───────────╮
+│ Total Time: 0.0025s │
+╰─────────────────────╯
+╭─ Ungrouped Aggregate ────────────────────────────╮
+│ Aggregates: count_star()                         │
+│ 1 row                                        0µs │
+╰─────────────────────────┒┎───────────────────────╯
+╭─ Table Scan ────────────┚┖───────────────────────╮
+│ Table: memory.main.ts_ns_inf                     │
+│ Type: Sequential Scan                            │
+│ Filters:                                         │
+│ (t &gt;= '2060-01-01 00:00:00'::TIMESTAMP_NS) AND   │
+│ (t &lt;= '2060-12-31                                │
+│ 23:59:59.999999999'::TIMESTAMP_NS)               │
+│ Row Groups Scanned: 1 / 5                        │
+│ 8,784 rows                                   0µs │
+╰──────────────────────────────────────────────────╯
+</code></pre>
+<p>状态：本日已合并；除下列明确发布证据外，未确认已进入发布版。</p>
+<p><a href="https://github.com/duckdb/duckdb/pull/30124" rel="noreferrer">本日合并 PR #30124｜主线 / main｜2026-12-31T15:46:44Z</a></p>
+<p class="pr-title" id="digest-pr-duckdb-30792"><a href="https://github.com/duckdb/duckdb/pull/30792" rel="noreferrer">PR #30792｜主线 / main</a></p>
+<p>优化事务提交与清理热路径：合并事务锁获取，非删表提交跳过延迟表清理锁，待清理队列为空时采用原子读取快速路径，避免不必要的全局互斥锁开销。</p>
+<p>重要性与适用范围：主要适用于高并发、频繁提交的短事务负载，通过减少全局锁获取降低同步开销；延迟表清理与待清理队列的快速路径分别适用于无删表操作和队列为空的情况。</p>
+<p>官方原文证据（保留基准及适用条件）：<br />
+DrainPendingTeardowns()                      // &lt;-- global pending_teardowns_lock even when empty!</p>
+<pre><code>
+**After (this PR)**
+
+```text
+CommitTransaction():
+    PreFlushOptimisticBlocks()
+    ChangesMade() / IsReadOnly() / GetUndoProperties() / CanCheckpoint() / ShouldWriteToWAL()
+    if (has_changes):
+        lock(commit_lock) -&gt; AppendLocalStorage() / WriteToWAL()
+    lock(transaction_lock)                       // single acquisition; strict lock order: checkpoint -&gt; commit -&gt; txn
+        GetCheckpointType() / GetCommitTimestamp()
+        transaction.Commit():
+            drop_state.FinalizeCommit():
+                if (!dropped_tables.empty()):    // skips deferred_tables_lock on all non-DROP-TABLE commits
+                    DeferDroppedTables(dropped_tables)
+        RemoveTransaction() / QueueCleanup()
+    unlock(transaction_lock)
+    unlock(commit_lock)
+    CleanupTransactions()
+    DrainPendingTeardowns()                      // lock-free atomic acquire fast path when empty
+</code></pre>
+<p>Benchmarks</p>
+<h4>1. Multi-Threaded High-Concurrency SQL (16 Threads)</h4>
+<div class="table-scroll" role="region" aria-label="数据表格" tabindex="0"><table>
+<thead>
+<tr>
+<th>SQL Workload</th>
+<th style="text-align:right"><code>main</code> Avg Latency (µs)</th>
+<th style="text-align:right">PR Avg Latency (µs)</th>
+<th style="text-align:right">Δ Latency</th>
+<th style="text-align:right">Speedup</th>
+<th style="text-align:right"><code>main</code> QPS / TPS</th>
+<th style="text-align:right">PR QPS / TPS</th>
+<th style="text-align:right">Δ Throughput</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>rw_insert_16t</code> (16T <code>INSERT INTO t_i VALUES ($1, $2)</code>)</td>
+<td style="text-align:right">273.164</td>
+<td style="text-align:right">245.960</td>
+<td style="text-align:right">-9.96%</td>
+<td style="text-align:right">1.11×</td>
+<td style="text-align:right">58,331.11</td>
+<td style="text-align:right">63,785.32</td>
+<td style="text-align:right">+9.35%</td>
+</tr>
+</tbody>
+</table></div>
+<p>状态：本日已合并；除下列明确发布证据外，未确认已进入发布版。</p>
+<p><a href="https://github.com/duckdb/duckdb/pull/30792" rel="noreferrer">本日合并 PR #30792｜主线 / main｜2026-12-31T15:59:43Z</a></p>
+<h2 id="digest-section-25">ClickHouse</h2>
+<p>来源读取成功：145 条已合并 PR、5 条发布公告、0 条公开安全公告；开发默认分支 master。</p>
+<h3 id="digest-section-26">性能优化</h3>
+<p class="pr-title" id="digest-pr-clickhouse-148398"><a href="https://github.com/ClickHouse/ClickHouse/pull/148398" rel="noreferrer">PR #148398｜主线 / master</a></p>
+<p>aiSimilarity 调整 LowCardinality 参数的运行时执行路径，仅对当前数据块中实际被行引用的字典值调用嵌入服务，不再处理过滤后未使用的字典项，相同值仍只发送一次。</p>
+<p>重要性与适用范围：适用于对 LowCardinality 列筛选后调用 aiSimilarity 的查询，可减少无用文本处理和外部服务请求，避免未选中值占用查询 API 调用配额；其他 AI 函数不在此次改动范围内。</p>
+<p>官方原文证据（保留基准及适用条件）：<br />
+<strong>Cause.</strong> Filtering a <code>LowCardinality</code> column filters only its indexes, the dictionary stays whole. With one non-constant <code>LowCardinality</code> argument, the function ran on the whole dictionary of the block.</p>
+<p><strong>Change.</strong> <code>aiSimilarity</code> overrides <code>canBeExecutedOnDefaultArguments</code> to return <code>false</code>, as <code>throwIf</code> does. It then runs only on the dictionary values that the rows of the block use. A repeated value is still sent once.</p>
+<p><strong>Validation.</strong> The new test in <code>test_ai_functions</code> checks the exact texts that the mock server receives with a <code>WHERE</code>, after a lightweight <code>DELETE</code>, and with a row policy. It fails without the fix and passed 50 of 50 runs with it.</p>
+<p>I also compared the texts sent for 40 queries with a local stub provider, before and after the change:</p>
+<ul>
+<li><code>LowCardinality</code> as the first or the second argument, <code>LowCardinality(Nullable(String))</code>, <code>lower(x)</code>, <code>if</code>, <code>PREWHERE</code>, <code>JOIN</code>, <code>ARRAY JOIN</code> and <code>LIMIT</code> now send only the values that the selected rows use.</li>
+<li>The quota case of the issue (100000 rows, 200 selected, result cache off) makes 4 requests instead of 61, as with a <code>String</code> column. With <code>ai_function_max_api_calls_per_query = 5</code> all 200 rows get a score; before, the query failed or returned <code>NULL</code> for all of them.</li>
+</ul>
+<p>状态：本日已合并；除下列明确发布证据外，未确认已进入发布版。</p>
+<p><a href="https://github.com/ClickHouse/ClickHouse/pull/148398" rel="noreferrer">本日合并 PR #148398｜主线 / master｜2026-12-30T16:50:58Z</a></p>
+<p class="pr-title" id="digest-pr-clickhouse-144421"><a href="https://github.com/ClickHouse/ClickHouse/pull/144421" rel="noreferrer">PR #144421｜主线 / master</a></p>
+<p>优化 TimeSeries 表的 PromQL 查询处理：预先识别求值范围相同的重复子表达式，将向量结果转为可共享的命名子查询，避免重复规划和样本读取。</p>
+<p>重要性与适用范围：适用于同一求值范围内多次引用相同子表达式的 PromQL 查询，可减少重复处理与数据读取；标量表达式内部及原始范围选择器样本不共享，优化范围有明确限制。</p>
+<p>官方原文证据（保留基准及适用条件）：</p>
+<h3>Changelog entry (a <a href="https://github.com/ClickHouse/ClickHouse/blob/master/docs/changelog_entry_guidelines.md" rel="noreferrer">user-readable short description</a> of the changes that goes into CHANGELOG.md):</h3>
+<p>A PromQL query over a <code>TimeSeries</code> table that repeats a subexpression with the same evaluation range, such as <code>rate(x[5m]) + rate(x[5m])</code>, now plans and reads that subexpression once instead of once per occurrence.</p>
+<h3>Description</h3>
+<p>The PromQL converter converted every occurrence of a repeated subexpression on its own, so <code>rate(x[5m]) + rate(x[5m])</code> or <code>max by (...) (label_replace(x, ...)) or label_join(x, ...)</code> planned the selector twice and read its samples twice.</p>
+<p>A pre-pass now finds the subtrees that occur more than once with the same evaluation ranges and keeps the largest ones. The first occurrence of a kept subtree with a vector result becomes a named subquery that the other occurrences read, marked <code>MATERIALIZED</code> once it is read twice (the mechanism #113772 added for <code>or</code> and <code>topk</code>). Nothing inside a scalar expression is shared (#129161), and raw range-selector samples are not shared. It starts from the patch proposed in #143633 ([rebased here](htt</p>
+<p>状态：本日已合并；除下列明确发布证据外，未确认已进入发布版。</p>
+<p><a href="https://github.com/ClickHouse/ClickHouse/pull/144421" rel="noreferrer">本日合并 PR #144421｜主线 / master｜2026-12-30T17:05:42Z</a></p>
+<p class="pr-title" id="digest-pr-clickhouse-147566"><a href="https://github.com/ClickHouse/ClickHouse/pull/147566" rel="noreferrer">PR #147566｜主线 / master</a></p>
+<p>优化 PromQL 选择器的标签存储：检查父算子是否使用或返回指标名，若均不需要则省略该标签，减少范围函数和算术运算中的重复标签存储及相关开销。</p>
+<p>重要性与适用范围：适用于精确指定指标名、后续算子不需要该名称的多时间序列查询，要求表版本为11或更高；可降低CPU和内存开销，未知父算子仍按需要名称处理。</p>
+<p>官方原文证据（保留基准及适用条件）：<br />
+First of four PRs split from #147329.</p>
+<p>A PromQL selector stores all tags of each series. Then <code>rate</code>, arithmetic etc. store a second set without <code>__name__</code>.</p>
+<p>The selector now looks at its parents (<code>isMetricNameUsed</code>). If none of them can use or return the name, it stores the tags without it. Unknown parents count as using it.</p>
+<p>An identifier has one set of tags per query, so the shorter set is registered for <code>(&lt;scope&gt;, id)</code>, with the new <code>timeSeriesSelector</code> arguments <code>stored_tags_scope</code> and <code>remove_tags</code>.</p>
+<p>Against master of December 29 (median of 11 rounds; a copy of master varied by up to 7% in CPU, 3% in memory):</p>
+<div class="table-scroll" role="region" aria-label="数据表格" tabindex="0"><table>
+<thead>
+<tr>
+<th>Query</th>
+<th>CPU, 100,000 series</th>
+<th>Memory</th>
+<th>CPU, 500,000 series</th>
+<th>Memory</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>rate(a[5m]) / rate(b[5m])</code></td>
+<td>-26%</td>
+<td>-40%</td>
+<td>-33%</td>
+<td>-53%</td>
+</tr>
+<tr>
+<td><code>rate(a[5m])</code></td>
+<td>-17%</td>
+<td>-29%</td>
+<td>-16%</td>
+<td>-32%</td>
+</tr>
+<tr>
+<td><code>topk(5, rate(a[5m]))</code></td>
+<td>-34%</td>
+<td>-14%</td>
+<td>-41%</td>
+<td>-30%</td>
+</tr>
+<tr>
+<td>controls (the name is stored)</td>
+<td>-8%</td>
+<td>0%</td>
+<td>-2%</td>
+<td>+1%</td>
+</tr>
+</tbody>
+</table></div>
+<p>At 500,000 series the ratio was <code>rate(a[2m]) / rate(b[2m]) &gt; 0.01</code>. At 100,000 it isn't faster in wall time (+3% in CI's run of an earlier commit).</p>
+<p>Limits: an exact metric name (otherwise different series can become equal, which must stay an error) and a table of version 11 or later. <code>sum(rate(a[5m]))</code> gains only 6-9% of memory, more in the next PRs.</p>
+<p>Other open PRs:</p>
+<p>状态：本日已合并；除下列明确发布证据外，未确认已进入发布版。</p>
+<p><a href="https://github.com/ClickHouse/ClickHouse/pull/147566" rel="noreferrer">本日合并 PR #147566｜主线 / master｜2026-12-30T17:12:30Z</a></p>
+<p class="pr-title" id="digest-pr-clickhouse-148362"><a href="https://github.com/ClickHouse/ClickHouse/pull/148362" rel="noreferrer">PR #148362｜主线 / master</a></p>
+<p>优化宽表 Parquet 文件的读取路径：对带 ORDER BY 和较小 LIMIT 的查询，跳过不包含任何已选中行的数据页，减少无关数据读取。</p>
+<p>重要性与适用范围：适用于从宽表 Parquet 文件中排序选取少量结果的查询，可减少读取字节数，但可能增加对象存储请求次数，实际收益取决于数据分布与存储请求开销。</p>
+<p>官方原文证据（保留基准及适用条件）：<br />
+Queries with <code>ORDER BY</code> and a small <code>LIMIT</code> can read fewer bytes from wide Parquet files by skipping pages that contain none of the selected rows. This can increase the number of requests to object storage.</p>
+<hr />
+<p>Workflow [PR (https://s3.amazonaws.com/clickhouse-test-reports/praktika.html?PR=148362&amp;sha=latest&amp;name_0=PR)]</p>
+<p>状态：本日已合并；除下列明确发布证据外，未确认已进入发布版。</p>
+<p><a href="https://github.com/ClickHouse/ClickHouse/pull/148362" rel="noreferrer">本日合并 PR #148362｜主线 / master｜2026-12-30T17:30:36Z</a></p>
+<p class="pr-title" id="digest-pr-clickhouse-138951"><a href="https://github.com/ClickHouse/ClickHouse/pull/138951" rel="noreferrer">PR #138951｜主线 / master</a></p>
+<p>JSONExtract、JSONExtractKeysAndValues及数值提取函数在数字超出目标类型范围而返回默认值时，不再构造无用错误消息，并跳过相关嵌套节点的上下文拼接。</p>
+<p>重要性与适用范围：优化直接减少JSON数值提取运行时的错误格式化开销，适用于含超出目标整数或浮点类型范围数值的输入；JSON类型与CAST仍保留原有报错行为，不改变其诊断信息。</p>
+<p>官方原文证据（保留基准及适用条件）：</p>
+<h3>Changelog entry (a <a href="https://github.com/ClickHouse/ClickHouse/blob/master/docs/changelog_entry_guidelines.md" rel="noreferrer">user-readable short description</a> of the changes that goes into CHANGELOG.md):</h3>
+<p>The JSON functions <code>JSONExtract</code>, <code>JSONExtractKeysAndValues</code>, <code>JSONExtractInt</code>, <code>JSONExtractUInt</code> and <code>JSONExtractFloat</code> no longer format an error message for each number that does not fit the requested integer or floating-point type, since they return the default value for it. Extracting such numbers is up to 3.7 times faster.</p>
+<h3>Description</h3>
+<p>JSON functions return the default value for a number that does not fit the requested type and never read why. Still, for every such value, <code>tryGetNumericValueFromJSONElement</code> and the numeric nodes of <code>JSONExtractTree</code> formatted an error message with <code>fmt::format</code>. In <code>low_cardinality_from_json</code> query #3, <code>fmt</code> took 27% of the time.</p>
+<p>The change adds <code>build_error_messages</code> to <code>JSONExtractInsertSettings</code>, <code>true</code> by default. <code>JSONExtract</code> and <code>JSONExtractKeysAndValues</code> set it to <code>false</code>. <code>tryGetNumericValueFromJSONElement</code> takes the message as a nullable pointer, and <code>JSONExtractInt</code>, <code>JSONExtractUInt</code> and <code>JSONExtractFloat</code> pass <code>nullptr</code>. With the setting off, the <code>Tuple</code>, <code>Map</code> and <code>JSON</code> nodes do not append their context to the message either. The JSON type and <code>CAST</code> keep the default and throw the same messages. Other node</p>
+<p>状态：本日已合并；除下列明确发布证据外，未确认已进入发布版。</p>
+<p><a href="https://github.com/ClickHouse/ClickHouse/pull/138951" rel="noreferrer">本日合并 PR #138951｜主线 / master｜2026-12-30T18:49:25Z</a></p>
+<p class="pr-title" id="digest-pr-clickhouse-139292"><a href="https://github.com/ClickHouse/ClickHouse/pull/139292" rel="noreferrer">PR #139292｜主线 / master</a></p>
+<p>为 JSONArrayLength 的 JSON 输入增加常量折叠：分析器直接将调用替换为 NULL，避免读取该列；执行路径同时支持常量及 Dynamic、Variant 内的 JSON 值。</p>
+<p>重要性与适用范围：适用于对 JSON 对象列调用数组长度函数的查询，利用对象不可能是数组的类型信息省去列读取；该优化针对 JSON 输入，String 执行路径不变，也未扩展 Array 等类型支持。</p>
+<p>官方原文证据（保留基准及适用条件）：<br />
+This is PR 2 of the #139024 design (https://github.com/ClickHouse/ClickHouse/issues/139024#issuecomment-7562182370): &quot;<code>JSONArrayLength</code> returns <code>NULL</code> for <code>JSON</code> input without reading the column. It doesn't add support for other types such as <code>Array</code>.&quot;</p>
+<p>On master <code>JSONArrayLength(j)</code> with <code>j JSON</code> fails with <code>ILLEGAL_TYPE_OF_ARGUMENT</code>, and a <code>JSON</code> value inside <code>Dynamic</code> or <code>Variant</code> fails the same way at execution.</p>
+<p>Change, in <code>src/Functions/JSONArrayLength.cpp</code> only:</p>
+<ul>
+<li>The signature is <code>(String | JSON) -&gt; Nullable(UInt64)</code>. Other types are rejected as before.</li>
+<li><code>getConstantResultForNonConstArguments</code> returns a <code>NULL</code> constant for a <code>JSON</code> or <code>Nullable(JSON)</code> argument, as <code>isNull</code> does for a non-<code>Nullable</code> one. The analyzer replaces the call by that constant, so the column is not read.</li>
+<li><code>executeImpl</code> returns <code>NULL</code> for a <code>JSON</code> column. This covers a constant <code>JSON</code> argument and a <code>JSON</code> value inside <code>Dynamic</code> or <code>Variant</code>, which reach the function through the default adaptors. The result type for <code>Dynamic</code> stays <code>Dynamic</code>, as on master.</li>
+<li>The <code>String</code> path is unchanged. The function documentation says that <code>JSON</code> is accepted since version 26.12.</li>
+</ul>
+<p>状态：本日已合并；除下列明确发布证据外，未确认已进入发布版。</p>
+<p><a href="https://github.com/ClickHouse/ClickHouse/pull/139292" rel="noreferrer">本日合并 PR #139292｜主线 / master｜2026-12-30T19:10:49Z</a></p>
+<p class="pr-title" id="digest-pr-clickhouse-148468"><a href="https://github.com/ClickHouse/ClickHouse/pull/148468" rel="noreferrer">PR #148468｜主线 / master</a></p>
+<p>ROLLUP 与 CUBE 的变换利用键列和状态列的固定布局，不再搜索列；TTL 聚合在构造时解析并保存 GROUP BY、SET 所用列的位置。</p>
+<p>重要性与适用范围：适用于使用 ROLLUP、CUBE 或 TTL 聚合的执行路径，通过固定列布局和缓存列位置减少列查找工作；来源未提供基准数据，不能量化整体查询收益。</p>
+<p>官方原文证据（保留基准及适用条件）：<br />
+<code>RollupStep</code> and <code>CubeStep</code> also keep an <code>AggregationDescription</code> and <code>AggregationSettings</code>. Their input has the keys and then the states, so the transforms do not search for the columns.</p>
+<p><code>TTLAggregationAlgorithm</code> finds the columns of <code>TTL ... GROUP BY ... SET</code> in its constructor and keeps their positions. The names stay only where a block enters the algorithm and at the inputs and outputs of the expressions.</p>
+<p>状态：本日已合并；除下列明确发布证据外，未确认已进入发布版。</p>
+<p><a href="https://github.com/ClickHouse/ClickHouse/pull/148468" rel="noreferrer">本日合并 PR #148468｜主线 / master｜2026-12-30T21:06:48Z</a></p>
+<p class="pr-title" id="digest-pr-clickhouse-147561"><a href="https://github.com/ClickHouse/ClickHouse/pull/147561" rel="noreferrer">PR #147561｜主线 / master</a></p>
+<p>调整 INNER JOIN 条件提取逻辑，将类型仅能容纳 NULL 的 WHERE 合取条件保留在过滤器中，使恒空过滤提前终止执行，避免不必要的表读取。</p>
+<p>重要性与适用范围：适用于 WHERE 含恒为 NULL 条件的连接查询；即使另有条件、原本即可正常执行，也可减少读取。其他等式仍可提取为连接键，显式指定普通可空类型的 NULL 不受此调整影响。</p>
+<p>官方原文证据（保留基准及适用条件）：<br />
+As the issue suggests, a conjunct whose type holds only <code>NULL</code> now stays in the filter. Other equalities next to it still become JOIN keys, and so does a typed <code>NULL</code> such as <code>CAST(NULL AS Nullable(UInt64))</code>.</p>
+<p>Such a query also gets cheaper: a filter that is always <code>NULL</code> ends it before it reads. With a second condition in the <code>WHERE</code>, where master already worked, a join over a 20,000-row table read 20,000 rows and now reads 0.</p>
+<p>状态：本日已合并；除下列明确发布证据外，未确认已进入发布版。</p>
+<p><a href="https://github.com/ClickHouse/ClickHouse/pull/147561" rel="noreferrer">本日合并 PR #147561｜主线 / master｜2026-12-30T21:13:46Z</a></p>
+<p class="pr-title" id="digest-pr-clickhouse-146501"><a href="https://github.com/ClickHouse/ClickHouse/pull/146501" rel="noreferrer">PR #146501｜主线 / master</a></p>
+<p>在并行副本本地计划和直接连接右侧的局部优化过程中，不再传入自动并行副本的整查询计划构建器，避免直接连接每次执行时构建随后被丢弃的并行副本计划。</p>
+<p>重要性与适用范围：性能价值集中于启用自动并行副本的直接连接查询，可减少每次执行中的无效计划构建工作；该改动同时修正局部优化误用整查询计划的问题，但未提供量化性能收益。</p>
+<p>官方原文证据（保留基准及适用条件）：<br />
+Automatic parallel replicas get the plan with parallel replicas from a builder that is passed in the optimization settings and makes a plan of the whole query. Two nested optimization passes inherited these settings, although each of them optimizes only a part of the query:</p>
+<ul>
+<li>The local plan of parallel replicas (<code>parallel_replicas_plan_based = 0</code>). When a subquery used parallel replicas on its own, automatic parallel replicas were considered again inside its local plan, and could replace the initiator's share of the subquery with the plan of the whole query. The query failed with <code>THERE_IS_NO_COLUMN</code> in <code>QueryPlan::replaceNodeWithPlan</code>. This is the query of the issue.</li>
+<li>The right side of a direct join (<code>JoinStepLogicalLookup::optimize</code>). I did not see it fail, but the plan with parallel replicas was built and thrown away on every execution.</li>
+</ul>
+<p>Both passes now run without the builder.</p>
+<p><code>06415_autopr_not_applied_inside_local_plan</code> covers the issue and fails without the fix.</p>
+<p>状态：本日已合并；除下列明确发布证据外，未确认已进入发布版。</p>
+<p><a href="https://github.com/ClickHouse/ClickHouse/pull/146501" rel="noreferrer">本日合并 PR #146501｜主线 / master｜2026-12-30T23:03:41Z</a></p>
+<p class="pr-title" id="digest-pr-clickhouse-144108"><a href="https://github.com/ClickHouse/ClickHouse/pull/144108" rel="noreferrer">PR #144108｜主线 / master</a></p>
+<p>优化右侧连接键唯一的 RIGHT 和 FULL 哈希连接：在仅有一个析取项且无混合两侧条件时采用 RightAny 路径，省去左行复制偏移和哈希单元标记，并顺序读取存储块返回未匹配右行。</p>
+<p>重要性与适用范围：适用于右侧键唯一的外连接，也覆盖规划器交换两侧后的 LEFT JOIN；通过减少复制准备、标记分配和哈希表遍历开销，改善连接执行效率，但不适用于所有连接条件。</p>
+<p>官方原文证据（保留基准及适用条件）：<br />
+<code>RIGHT</code> and <code>FULL</code> hash joins are faster when all right join keys are unique. This includes a <code>LEFT JOIN</code> whose sides the planner swaps, as in TPC-H query 13. TPC-DS query 97 needs about 10% less CPU time at scale factor 10, and is 3% to 5% faster in CI at scale factor 1.</p>
+<h3>Description</h3>
+<p><code>HashJoin::onBuildPhaseFinish</code> already runs an <code>INNER</code> or <code>LEFT</code> <code>ALL</code> join as <code>RightAny</code> when every right key is unique (#84010). <code>RIGHT</code> and <code>FULL</code> joins were left out, so they built replication offsets for every left row, and the pass that returns the unmatched right rows walked every cell of the hash map.</p>
+<p>They are now promoted too, when the join has one disjunct and no condition mixing both sides. With unique keys a key and its right row are the same thing, so the probe marks the right row, no flag per hash table cell is allocated, and the unmatched pass reads the stored blocks in order (the per-row path of joins with <code>OR</code>, which now also stops at <code>max_block_size</code> within a block). AMAC lookups prefetch the flag of the matched row when the flags do not fit in L2, with the queue of #144261. Analysi</p>
+<p>状态：本日已合并；除下列明确发布证据外，未确认已进入发布版。</p>
+<p><a href="https://github.com/ClickHouse/ClickHouse/pull/144108" rel="noreferrer">本日合并 PR #144108｜主线 / master｜2026-12-31T01:13:11Z</a></p>
+<p class="pr-title" id="digest-pr-clickhouse-144170"><a href="https://github.com/ClickHouse/ClickHouse/pull/144170" rel="noreferrer">PR #144170｜主线 / master</a></p>
+<p>新增携带读者快照的 getCSNWithSnapshot 路径：当快照不高于已加载日志前缀时，对日志未知的事务直接在内存中返回未知，避免可见性检查读取 Keeper 日志尾部。</p>
+<p>重要性与适用范围：适用于事务内 SELECT 遇到已加载日志尚不认识的事务所创建或删除的数据分片，可减少可见性判断产生的 Keeper 请求；需要保存或使用实际 CSN 的调用方仍保留原有读取路径。</p>
+<p>官方原文证据（保留基准及适用条件）：<br />
+Stacked on #143592.</p>
+<p>&lt;img width=&quot;2320&quot; height=&quot;980&quot; alt=&quot;image&quot; src=&quot;https://github.com/user-attachments/assets/8362c906-fd57-4ef8-b1bc-c460091a024e&quot; /&gt;</p>
+<ul>
+<li><strong>Problem</strong>: A visibility check asks the transaction log for the CSN of the transaction that created or removed a part. When the loaded log does not know the transaction, <code>TransactionManager::getCSN</code> reads the Keeper <code>/log</code> tail, for every such part of every <code>SELECT</code>.</li>
+<li><strong>Change</strong>: <code>getCSNWithSnapshot</code> takes the reader's snapshot. For a snapshot at or below the loaded prefix, a transaction the log does not know is answered &quot;unknown&quot; from memory: if it committed, its CSN is above the snapshot, so the part is invisible either way. Callers that store or act on the CSN keep <code>getCSN</code> and its Keeper path.</li>
+<li><strong>Result</strong>: A <code>SELECT</code> that met such a part sent 3 Keeper requests (8 while the transaction was rolling back) and now sends none.</li>
+</ul>
+<p>状态：本日已合并；除下列明确发布证据外，未确认已进入发布版。</p>
+<p><a href="https://github.com/ClickHouse/ClickHouse/pull/144170" rel="noreferrer">本日合并 PR #144170｜主线 / master｜2026-12-31T02:45:15Z</a></p>
+<p class="pr-title" id="digest-pr-clickhouse-148090"><a href="https://github.com/ClickHouse/ClickHouse/pull/148090" rel="noreferrer">PR #148090｜主线 / master</a></p>
+<p>针对 UNIQUE KEY 表的 INSERT，将预期删除位图的写入移至分区写锁之外，锁内检查并仅在并发写入导致变化时重写；位图与校验和文件通过同一存储事务写入。</p>
+<p>重要性与适用范围：主要改善对象存储上多个客户端向同一分区插入时，位图上传占用写锁造成的吞吐瓶颈；本地磁盘测试无变化，DELETE、合并及忽略唯一键冲突的 INSERT 不适用。</p>
+<p>官方原文证据（保留基准及适用条件）：<br />
+Part of #103486. On top of #148064.</p>
+<p><strong>Before:</strong> an <code>INSERT</code> into a table with a <code>UNIQUE KEY</code> uploaded its delete bitmaps while it held the partition's write lock. On object storage, <code>INSERT</code>s into one partition ran at the speed of those uploads.</p>
+<p><strong>After:</strong> the <code>INSERT</code> writes the bitmaps it expects before it takes the lock. Under the lock it checks them, and writes them again only if another write changed them. The bitmaps and <code>checksums.txt</code> are written in one storage transaction, so a failure leaves no uploaded files behind.</p>
+<p><code>DELETE</code>s, merges and <code>INSERT</code>s with <code>unique_key_conflict_action = 'ignore'</code> still write their bitmaps under the lock.</p>
+<p><strong>Result:</strong> 8 clients inserting 10 rows per statement into one partition, S3 disk with local metadata and a filesystem cache, 20 ms per request: 6.7 → 9.7 <code>INSERT</code>s per second. No change on a local disk.</p>
+<h3>Changelog category (leave one):</h3>
+<ul>
+<li>Not for changelog (changelog entry is not required)</li>
+</ul>
+<p>🤖 Generated with Claude Code (https://claude.com/claude-code)</p>
+<hr />
+<p>状态：本日已合并；除下列明确发布证据外，未确认已进入发布版。</p>
+<p><a href="https://github.com/ClickHouse/ClickHouse/pull/148090" rel="noreferrer">本日合并 PR #148090｜主线 / master｜2026-12-31T05:38:58Z</a></p>
+<p class="pr-title" id="digest-pr-clickhouse-148407"><a href="https://github.com/ClickHouse/ClickHouse/pull/148407" rel="noreferrer">PR #148407｜主线 / master</a></p>
+<p>优化嵌套 eval 表函数的解析回退路径：记录按查询解析失败的位置，回退为表达式解析时不再重复尝试该位置，避免各层嵌套反复解析导致耗时急剧增长。</p>
+<p>重要性与适用范围：适用于嵌套 eval 参数按查询解析失败、需要回退为表达式的场景，直接减少查询解析阶段的重复工作，缓解深层嵌套输入造成的解析耗时问题。</p>
+<p>官方原文证据（保留基准及适用条件）：<br />
+<strong>Cause.</strong> The parser reads the argument of <code>eval</code> as a query and, if that fails, again as expressions. It remembered nothing of the first reading, so each level read the nested <code>eval</code> twice.</p>
+<p><strong>Change.</strong> The parser remembers where the query reading failed and does not repeat it there, as it already does for failed subqueries, literals and data types.</p>
+<p><strong>Validation.</strong> Parse time in a debug build:</p>
+<div class="table-scroll" role="region" aria-label="数据表格" tabindex="0"><table>
+<thead>
+<tr>
+<th>nested</th>
+<th>levels</th>
+<th>before</th>
+<th>after</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>the query above</td>
+<td>18</td>
+<td>4.5 s</td>
+<td>5 ms</td>
+</tr>
+</tbody>
+</table></div>
+<p>状态：本日已合并；除下列明确发布证据外，未确认已进入发布版。</p>
+<p><a href="https://github.com/ClickHouse/ClickHouse/pull/148407" rel="noreferrer">本日合并 PR #148407｜主线 / master｜2026-12-31T09:55:21Z</a></p>
+<p class="pr-title" id="digest-pr-clickhouse-148461"><a href="https://github.com/ClickHouse/ClickHouse/pull/148461" rel="noreferrer">PR #148461｜主线 / master</a></p>
+<p>为网页终端和 SSH 的历史查询读取设置等待时限，超时取消查询，并将历史查询解析与自动补全模型构建移至后台，减少首次提示符前的阻塞。</p>
+<p>重要性与适用范围：适用于依赖查询历史生成自动补全提示的交互会话，尤其是历史读取或解析较慢的场景；读取超时后会话不提供历史提示，以优先保证终端响应。</p>
+<p>官方原文证据（保留基准及适用条件）：<br />
+%2C%203%2F3%29)).</p>
+<p><strong>Cause.</strong> The web terminal and SSH read up to 700 queries of the user's history, parse them and build the autocomplete model before the first prompt. The model is on by default since #141164, which is in no release yet.</p>
+<p><strong>Change.</strong></p>
+<ul>
+<li>The history is still read before the prompt, but for about 3 seconds at most (the limit is checked every <code>interactive_delay</code>). Then the query is cancelled, and the session has no hints from the history.</li>
+<li>The queries are parsed and the model is built in the background, as in <code>clickhouse-client</code>.</li>
+<li>A query nested deeper than the default <code>max_parser_depth</code> is skipped. Before, one such query made the client drop the whole history.</li>
+</ul>
+<p>The fallback of <code>clickhouse-client</code> after <code>USER_SESSION_LIMIT_EXCEEDED</code> uses the same function. It also cancels the query after 3 seconds, but then waits for its end, because a reconnect would lose the temporary tables.</p>
+<p>状态：本日已合并；除下列明确发布证据外，未确认已进入发布版。</p>
+<p><a href="https://github.com/ClickHouse/ClickHouse/pull/148461" rel="noreferrer">本日合并 PR #148461｜主线 / master｜2026-12-31T10:46:35Z</a></p>
+<p class="pr-title" id="digest-pr-clickhouse-148654"><a href="https://github.com/ClickHouse/ClickHouse/pull/148654" rel="noreferrer">PR #148654｜主线 / master</a></p>
+<p>移除 MD5 和 SHA1 函数构造器中未使用的查询上下文参数，避免创建函数对象时按值传递 shared_ptr 产生的复制，同时保留 create(ContextPtr) 接口。</p>
+<p>重要性与适用范围：优化仅涉及 MD5 与 SHA1 函数对象的创建路径，减少无用的共享指针复制；FIPS 检查和 CPU 分派保持不变，现有证据不能说明哈希计算吞吐量有所提升。</p>
+<p>官方原文证据（保留基准及适用条件）：<br />
+Related: https://github.com/ClickHouse/ClickHouse/pull/116501</p>
+<p>The constructors of <code>FunctionMD5</code> and <code>FunctionSHA1</code> stopped using the query context when <code>ImplementationSelector</code> was removed. Both <code>create</code> methods still pass it to the constructors by value, copying a <code>shared_ptr</code> on each call.</p>
+<p>Keep the existing <code>create(ContextPtr)</code> signature and call both constructors without arguments. The FIPS checks and CPU dispatch stay unchanged.</p>
+<h3>Changelog category (leave one):</h3>
+<p>状态：本日已合并；除下列明确发布证据外，未确认已进入发布版。</p>
+<p><a href="https://github.com/ClickHouse/ClickHouse/pull/148654" rel="noreferrer">本日合并 PR #148654｜主线 / master｜2026-12-31T11:41:38Z</a></p>
+<p class="pr-title" id="digest-pr-clickhouse-147144"><a href="https://github.com/ClickHouse/ClickHouse/pull/147144" rel="noreferrer">PR #147144｜主线 / master</a></p>
+<p>优化外层查询不使用子查询输出列时的列裁剪：分析器改为保留常量1，而非首个投影列，规划器只读取其他子句需要的列，或选择代价最低的列，避免无谓读取宽字符串列。</p>
+<p>重要性与适用范围：适用于外层仅计数、不引用子查询输出列的查询，尤其是带LIMIT BY且首个投影列为宽字符串的场景，可减少无用数据读取；仍会保留其他子句所需的列。</p>
+<p>官方原文证据（保留基准及适用条件）：<br />
+When the outer query uses no column of a subquery, for example <code>SELECT count() FROM (SELECT wide, narrow FROM t LIMIT 1 BY narrow)</code>, the analyzer kept the first projection column, so a wide <code>String</code> could be read for nothing. Now it keeps the constant <code>1</code> instead, and the planner reads only the columns that the other clauses need, or the cheapest column, as for <code>count()</code> over a table.</p>
+<p>状态：本日已合并；除下列明确发布证据外，未确认已进入发布版。</p>
+<p><a href="https://github.com/ClickHouse/ClickHouse/pull/147144" rel="noreferrer">本日合并 PR #147144｜主线 / master｜2026-12-31T13:16:02Z</a></p>
+<p class="pr-title" id="digest-pr-clickhouse-146561"><a href="https://github.com/ClickHouse/ClickHouse/pull/146561" rel="noreferrer">PR #146561｜主线 / master</a></p>
+<p>优化 UNIQUE KEY 写入的分区锁持有路径：事务在 Keeper 提交且新数据部件的提交序号已写入内存后即释放锁，再写入各部件文件；客户端仍等待文件写入完成后才收到响应。</p>
+<p>重要性与适用范围：适用于多个客户端向同一分区并发执行 UNIQUE KEY 写入的场景，通过将提交序号文件写入移出分区锁保护区，减少后续写入等待；其他表的提交方式不变，启动恢复仍可从事务日志读取提交序号。</p>
+<p>官方原文证据（保留基准及适用条件）：<br />
+Part of #103486</p>
+<p><strong>Before:</strong> a UNIQUE KEY write held the partition's write lock until its commit number (csn) was synced to <code>txn_version.txt</code> of every part it created or removed. The next writer needs that number in memory only.</p>
+<p><strong>After:</strong></p>
+<ul>
+<li>the lock is released once the transaction is committed in Keeper and the new parts have the csn in memory.</li>
+<li>The files are written after that. The client is still answered only when they are written.</li>
+<li>If the server dies in between, the csn is read from the transaction log at startup, as before.</li>
+<li>Commits of other tables don't change.</li>
+</ul>
+<p><strong>Result:</strong> 32 clients inserting into one partition, <code>INSERT</code>s per second:</p>
+<div class="table-scroll" role="region" aria-label="数据表格" tabindex="0"><table>
+<thead>
+<tr>
+<th>Rows per <code>INSERT</code></th>
+<th>before</th>
+<th>after</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10</td>
+<td>64</td>
+<td>151</td>
+<td>2.4x</td>
+</tr>
+<tr>
+<td>1,000</td>
+<td>61</td>
+<td>128</td>
+<td>2.1x</td>
+</tr>
+<tr>
+<td>10,000</td>
+<td>44</td>
+<td>61</td>
+<td>1.4x</td>
+</tr>
+</tbody>
+</table></div>
+<p>&quot;Before&quot; is the PR below in the stack. Both together: 2.6x, 2.7x and 3.7x the rate of master.</p>
+<h3>Changelog category (leave one):</h3>
+<p>状态：本日已合并；除下列明确发布证据外，未确认已进入发布版。</p>
+<p><a href="https://github.com/ClickHouse/ClickHouse/pull/146561" rel="noreferrer">本日合并 PR #146561｜主线 / master｜2026-12-31T13:36:14Z</a></p>
+<p class="pr-title" id="digest-pr-clickhouse-144317"><a href="https://github.com/ClickHouse/ClickHouse/pull/144317" rel="noreferrer">PR #144317｜主线 / master</a></p>
+<p>调整新建TimeSeries表的内部索引粒度：标签表设为1024行、样本表设为720行，同时让PromQL选择器的标签查找任务至少读取8192行，优化选择性查询及写入、合并的CPU开销。</p>
+<p>重要性与适用范围：适用于新建TimeSeries表，选择性较高的PromQL查询可减少标签扫描，远程写入与样本合并可降低CPU消耗；旧版本表保留原有默认值，不应将收益泛化至所有查询。</p>
+<p>官方原文证据（保留基准及适用条件）：<br />
+New <code>TimeSeries</code> tables (version 17) create the inner tags table with <code>index_granularity = 1024</code> instead of 8192 and the inner samples table with <code>index_granularity = 720</code> instead of 256, and the tags lookup of a PromQL selector reads tasks of at least 8192 rows. Selective selectors run faster, and remote-write inserts and samples merges use less CPU. Tables of earlier versions keep their defaults.</p>
+<h3>Description</h3>
+<p>状态：本日已合并；除下列明确发布证据外，未确认已进入发布版。</p>
+<p><a href="https://github.com/ClickHouse/ClickHouse/pull/144317" rel="noreferrer">本日合并 PR #144317｜主线 / master｜2026-12-31T14:14:35Z</a></p>
+<p class="pr-title" id="digest-pr-clickhouse-134830"><a href="https://github.com/ClickHouse/ClickHouse/pull/134830" rel="noreferrer">PR #134830｜主线 / master</a></p>
+<p>哈希连接及 grace_hash 分桶改为先缓存右侧数据并估算不同键数量，再按估算大小构建哈希表，避免边插入边扩容，并在构建前检查落盘阈值和内存限制。</p>
+<p>重要性与适用范围：适用于右侧数据较大或受落盘阈值约束的连接，可减少哈希表反复扩容和过早落盘；内存充裕时还可采用更稀疏的表以加快探测，实际收益取决于工作负载。</p>
+<p>官方原文证据（保留基准及适用条件）：<br />
+ins.</p>
+<p>How it works:</p>
+<p>Master inserts each right block as it arrives, and a hash table doubles when it fills: old and new cells are in memory together, so master spills at half the threshold. This PR delays that build; it is not a new algorithm. Every hash join and <code>grace_hash</code> bucket stores its blocks and estimates their distinct keys with a HyperLogLog sketch. A round is one step: size the tables for that estimate, then insert the stored blocks.</p>
+<pre><code class="language-text">master    right block -&gt; insert -&gt; table doubles as it fills
+          spill at half the threshold, to leave room for a doubling
+
+this PR   right block -&gt; store it, count its keys
+          end of the right side -&gt; size the tables once, insert the stored blocks
+          spill before a round whose tables would not fit
+</code></pre>
+<p>The join checks its stored blocks and tables against the spill threshold and the memory limits, when a right block arrives and before a round. If they do not fit, it takes the first step that makes them fit:</p>
+<div class="table-scroll" role="region" aria-label="数据表格" tabindex="0"><table>
+<thead>
+<tr>
+<th>When</th>
+<th>What the join does</th>
+<th>What it costs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Memory is ample</td>
+<td>Stores the whole right side and builds once, with tables sized for the counted keys. Takes sparser tables, which are faster to probe, when there is room for them twice.</td>
+<td>Nothing</td>
+</tr>
+</tbody>
+</table></div>
+<p>状态：本日已合并；除下列明确发布证据外，未确认已进入发布版。</p>
+<p><a href="https://github.com/ClickHouse/ClickHouse/pull/134830" rel="noreferrer">本日合并 PR #134830｜主线 / master｜2026-12-31T14:36:11Z</a></p>
+<p><a href="https://github.com/ClickHouse/ClickHouse/releases/tag/v26.12.13.5-stable" rel="noreferrer">本日官方发布来源：v26.12.13.5-stable（正式发布）</a></p>
+<p><a href="https://github.com/ClickHouse/ClickHouse/releases/tag/v26.11.36.6-stable" rel="noreferrer">本日官方发布来源：v26.11.36.6-stable（正式发布）</a></p>
+<p><a href="https://github.com/ClickHouse/ClickHouse/releases/tag/v26.10.44.6-stable" rel="noreferrer">本日官方发布来源：v26.10.44.6-stable（正式发布）</a></p>
+<p><a href="https://github.com/ClickHouse/ClickHouse/releases/tag/v26.8.82.12-lts" rel="noreferrer">本日官方发布来源：v26.8.82.12-lts（正式发布）</a></p>
+<p><a href="https://github.com/ClickHouse/ClickHouse/releases/tag/v26.3.89.7-lts" rel="noreferrer">本日官方发布来源：v26.3.89.7-lts（正式发布）</a></p>
+<h2 id="digest-section-46">StarRocks</h2>
+<p>来源读取成功：175 条已合并 PR、0 条发布公告、0 条公开安全公告；开发默认分支 main。</p>
+<h3 id="digest-section-47">性能优化</h3>
+<p class="pr-title" id="digest-pr-starrocks-89036"><a href="https://github.com/StarRocks/starrocks/pull/89036" rel="noreferrer">PR #89036｜主线 / main</a></p>
+<p>调整分区 Iceberg 表 UPDATE 和 MERGE INTO 的写入并行度，使其与 INSERT 一致，默认每核一个驱动，也可由 pipeline_sink_dop 指定；本地交换支持独立调整接收端数量，缓冲上限仍随上游驱动数确定。</p>
+<p>重要性与适用范围：主要适用于按分区分配写入驱动的更新与合并操作，可缓解多个分区共享少量驱动造成的写入瓶颈。未分区表默认保留原并行度；普通分区写入不增加文件数，但启用多盐桶时文件数可能略增。</p>
+<p>官方原文证据（保留基准及适用条件）：</p>
+<h2>Why I'm doing:</h2>
+<p>UPDATE and MERGE INTO on a partitioned Iceberg table write with the DOP of the fragment that feeds the sink, a quarter of the cores by default, while INSERT writes with one driver per core. A partition is written by one driver of a node, so with few drivers several partitions share one, and the busiest driver decides how long the statement takes. <code>pipeline_sink_dop</code> has no effect on these statements either.</p>
+<h2>What I'm doing:</h2>
+<p>Give the row delta sink of a partitioned table the same DOP as an INSERT: one driver per core by default, or <code>pipeline_sink_dop</code> when it is set.</p>
+<ul>
+<li>The local exchange that keeps the rows of a data file on one driver (Iceberg V3) can now have more or fewer receivers than the fragment has drivers. Its buffer limit still follows the drivers that fill it, so it does not grow with the sink.</li>
+<li>An unpartitioned table keeps the DOP of the fragment by default, as more drivers would only split a small update into more files. <code>pipeline_sink_dop</code> now applies to it as well.</li>
+<li>The number of files does not change, as a partition still goes to one driver of a node. Only with <code>iceberg_row_delta_salt_buckets</code> above 1 it can grow a little, as the salted parts of a partition spread over more drivers.</li>
+</ul>
+<p>状态：本日已合并；除下列明确发布证据外，未确认已进入发布版。</p>
+<p><a href="https://github.com/StarRocks/starrocks/pull/89036" rel="noreferrer">本日合并 PR #89036｜主线 / main｜2026-12-30T16:04:29Z</a></p>
+<p><a href="https://github.com/StarRocks/starrocks/pull/89051" rel="noreferrer">本日合并 PR #89051｜回移／维护分支 / branch-4.2｜2026-12-31T00:31:12Z</a></p>
+<p class="pr-title" id="digest-pr-starrocks-89043"><a href="https://github.com/StarRocks/starrocks/pull/89043" rel="noreferrer">PR #89043｜回移／维护分支 / branch-4.2</a></p>
+<p>调整启用溢写时的内存预留核算，查询暂不计入自身尚未处理数据的算子预留；为聚合状态均为普通数据的流式预聚合设置低内存预算下限。</p>
+<p>重要性与适用范围：适用于启用溢写、算子较多且并行度较高的查询，减少过早进入低内存模式导致的预聚合失效和不必要溢写；其他查询的算子预留仍全额计入，以保留并发保护。</p>
+<p>官方原文证据（保留基准及适用条件）：</p>
+<ul>
+<li>Streaming pre-aggregation uses the memory of its still empty hash table as its budget, so it passes all rows through, even with a few hundred groups.</li>
+<li>Blocking aggregations spill although their data fits in memory.</li>
+</ul>
+<h2>What I'm doing:</h2>
+<ul>
+<li>A query ignores the reservation of its own operators that have not processed any data yet. An operator counts in full from its first chunk until it is closed, and the operators of other queries always count in full, so concurrent wide aggregations stay protected.</li>
+<li>Streaming pre-aggregation gets a budget of at least 2 MB in low-memory mode, or <code>streaming_agg_limited_memory_size</code> if that is lower. This applies only when all its aggregate states are plain data; states such as <code>array_agg</code> own memory that the hash table size does not show.</li>
+</ul>
+<p>状态：本日已合并；除下列明确发布证据外，未确认已进入发布版。</p>
+<p><a href="https://github.com/StarRocks/starrocks/pull/89043" rel="noreferrer">本日合并 PR #89043｜回移／维护分支 / branch-4.2｜2026-12-30T16:30:26Z</a></p>
+<p><a href="https://github.com/StarRocks/starrocks/pull/89001" rel="noreferrer">关联原始 PR #89001（历史合并 2026-12-30T15:16:28Z，不是本日新功能）</a></p>
+<p class="pr-title" id="digest-pr-starrocks-89049"><a href="https://github.com/StarRocks/starrocks/pull/89049" rel="noreferrer">PR #89049｜回移／维护分支 / branch-4.2</a></p>
+<p>回移聚合下推决策优化，使用分组统计并优先利用多列统计估算分组数；当预计分组数超过单实例行数且原聚合满足缩减条件时，阻止无效下推，并结合列相关性和连接放大程度限制适用范围。</p>
+<p>重要性与适用范围：适用于广播连接下多列高基数分组场景，可避免无法缩减数据的聚合带来额外开销；仅在统计估算可信、上层连接均可广播且行数放大受限时拒绝下推，保留相关列场景中可能有效的聚合。</p>
+<p>官方原文证据（保留基准及适用条件）：</p>
+<h2>What I'm doing:</h2>
+<ul>
+<li>Also refuse the push down when the pushed aggregation has more estimated groups than an instance has rows, if the original aggregation has at least 5 rows per group in every instance (<code>HIGH_CARDINALITY_PUSH_DOWN_MIN_REDUCTION</code>). This case is worse than the existing one, so the original aggregation need not reduce 100x.</li>
+<li>Estimate the groups with <code>StatisticsCalculator.computeGroupByStatistics</code>, which uses multi-column statistics if there are any.</li>
+<li>Trust the estimate only when the rows can fill all combinations of the columns. By <code>(ss_customer_sk, ss_sold_date_sk)</code> they cannot: the columns are correlated, the push down can still help, and it is kept.</li>
+<li>Without multi-column statistics correlated columns can still look independent, and then a push down that reduces is refused. That is cheap only if the plan without it neither shuffles nor multiplies the rows. So the push down is kept unless every join above the scan can broadcast its build side, and together they return at most 1.2 rows for a row of the scan (<code>PUSH_DOWN_REFUSAL_MAX_ROWS_MULTIPLIED</code>).</li>
+</ul>
+<p>状态：本日已合并；除下列明确发布证据外，未确认已进入发布版。</p>
+<p><a href="https://github.com/StarRocks/starrocks/pull/89049" rel="noreferrer">本日合并 PR #89049｜回移／维护分支 / branch-4.2｜2026-12-31T00:31:17Z</a></p>
+<p><a href="https://github.com/StarRocks/starrocks/pull/89028" rel="noreferrer">关联原始 PR #89028（历史合并 2026-12-30T15:56:44Z，不是本日新功能）</a></p>
+<p class="pr-title" id="digest-pr-starrocks-89022"><a href="https://github.com/StarRocks/starrocks/pull/89022" rel="noreferrer">PR #89022｜回移／维护分支 / branch-4.2</a></p>
+<p>FileBlockManager 对 S3FileSystem 的查询远程溢写不再创建或删除查询级目录，省去目录标记相关的 PUT、LIST 和 DELETE 请求，同时避免查询结束后遗留空目录标记。</p>
+<p>重要性与适用范围：适用于直接通过 S3FileSystem 执行查询远程溢写的场景，可减少溢写文件管理路径上的对象存储请求；HDFS、经 Hadoop 客户端访问的 S3 及共享数据表的导入溢写不受影响。</p>
+<p>官方原文证据（保留基准及适用条件）：<br />
+S3 needs no directory for a file, so <code>FileBlockManager</code> no longer creates or removes the per-query directory when the file system is <code>S3FileSystem</code>. Nothing is left behind however the query ends, and it saves requests: a LIST and a PUT per query on each CN, and a LIST per spill file plus the DELETE of the marker.</p>
+<p>Other file systems (HDFS, or S3 accessed through the Hadoop client) keep the directory and its cleanup.</p>
+<ul>
+<li>Load spill of shared-data tables is not affected before or after: it uses the starlet file system and a flat layout with no per-load directory.</li>
+<li>Markers left by earlier versions are not removed. They are 0-byte objects, no query reads them, and they can be deleted by hand: only keys directly under the volume location that are exactly <code>&lt;query id&gt;/</code> with size 0.</li>
+<li>The open source StarRocks code has the same problem, so this needs the usual sync.</li>
+</ul>
+<h3>Observability</h3>
+<p>状态：本日已合并；除下列明确发布证据外，未确认已进入发布版。</p>
+<p><a href="https://github.com/StarRocks/starrocks/pull/89022" rel="noreferrer">本日合并 PR #89022｜回移／维护分支 / branch-4.2｜2026-12-31T00:31:36Z</a></p>
+<p><a href="https://github.com/StarRocks/starrocks/pull/88976" rel="noreferrer">关联原始 PR #88976（历史合并 2026-12-30T11:49:52Z，不是本日新功能）</a></p>
+<p class="pr-title" id="digest-pr-starrocks-88894"><a href="https://github.com/StarRocks/starrocks/pull/88894" rel="noreferrer">PR #88894｜回移／维护分支 / branch-4.2</a></p>
+<p>在段扫描读取入口及 Lake 数据源每次子读取前检查取消状态，覆盖普通扫描、延迟物化补充读取及空结果重试，避免查询取消后继续预读和读取原始批次。</p>
+<p>重要性与适用范围：适用于选择性谓词导致单次输出需读取多个原始批次的场景，可减少取消查询后的无效扫描与资源占用；不影响其他连接器，也不会中断正在执行的同步 I/O。</p>
+<p>官方原文证据（保留基准及适用条件）：</p>
+<h2>Why I'm doing:</h2>
+<p>#81598 stops unnecessary work while <strong>opening</strong> lake segments. It does not cover a scan that has already entered the read loop. With a selective predicate, one request for an output chunk can consume many raw batches. A running scan task can therefore keep reading and retain its QueryContext reference after the fragment has been cancelled.</p>
+<h2>What I'm doing:</h2>
+<ul>
+<li>Check the existing optional cancellation flag at the start of <code>SegmentIterator::_read()</code>, before advancing read-ahead or issuing another raw read. This is shared by the ordinary and late-materialization refill paths, including retries that produce no rows.</li>
+<li>Check the runtime state before each child read in <code>LakeDataSource::get_next()</code>. This covers empty non-pushdown filter results and subsequent Lake calls while the connector accumulates sparse output, without changing unrelated connectors.</li>
+<li>Use the existing error return and real-time counter update path. A failed read is still reported as that failure; cancellation does not replace it after the fact. No new locks, per-row checks, metrics or forced cleanup are introduced. The normal scan task completion path still owns cleanup.</li>
+</ul>
+<p>This change does not interrupt an in-flight synchronous I/O call or change the cache-only warmup path.</p>
+<p>Fixes #88772</p>
+<h3>Regression coverage</h3>
+<p>状态：本日已合并；除下列明确发布证据外，未确认已进入发布版。</p>
+<p><a href="https://github.com/StarRocks/starrocks/pull/88894" rel="noreferrer">本日合并 PR #88894｜回移／维护分支 / branch-4.2｜2026-12-31T00:36:14Z</a></p>
+<p><a href="https://github.com/StarRocks/starrocks/pull/88891" rel="noreferrer">本日合并 PR #88891｜回移／维护分支 / branch-4.1｜2026-12-31T02:01:57Z</a></p>
+<p><a href="https://github.com/StarRocks/starrocks/pull/88774" rel="noreferrer">关联原始 PR #88774（历史合并 2026-12-30T03:46:55Z，不是本日新功能）</a></p>
+<p class="pr-title" id="digest-pr-starrocks-88918"><a href="https://github.com/StarRocks/starrocks/pull/88918" rel="noreferrer">PR #88918｜回移／维护分支 / branch-4.0</a></p>
+<p>为全局字典收集增加可动态调整的 tablet 数量上限，超限表跳过收集，覆盖 JSON 子字段；同时降低最小值/最大值统计收集上限，已缓存且有效的字典仍可使用。</p>
+<p>重要性与适用范围：面向 tablet 数量很大的表，限制全表元数据扫描规模与资源消耗；代价是超限表不再新建字典或最小值/最大值统计，字符串聚合及分组可能变慢，可调高配置保留优化。</p>
+<p>官方原文证据（保留基准及适用条件）：<br />
+Min/max collection uses the same kind of scan and already has a limit, <code>min_max_stats_collect_max_tablets</code> (#82909). Dictionary collection has none.</p>
+<h2>What I'm doing:</h2>
+<p>Add the mutable FE config <code>dict_collect_max_tablets</code> (default <code>50000</code>, <code>&lt;= 0</code> disables it). The dictionary loader skips a table that has more tablets than the limit.</p>
+<ul>
+<li>The check is in the loader, so it covers every path that starts a collection, including JSON subfields.</li>
+<li>A skipped column is not blacklisted. A later query checks again, so a raised limit or a smaller table takes effect without a restart.</li>
+<li>A dictionary that is already cached and valid is still used.</li>
+</ul>
+<p>Also lower the default of <code>min_max_stats_collect_max_tablets</code> from <code>100000</code> to <code>50000</code>, so both whole-table collections stop at the same size.</p>
+<p>After an upgrade, a table with more than 50000 tablets no longer gets new dictionaries or min/max stats by default, so its string aggregations and group-bys can become slower. Results do not change. Raise the two configs to keep the optimizations for such tables.</p>
+<p>Observability: the existing &quot;collected dictionary&quot; and &quot;remove dict&quot; logs are unchanged. A skip logs the table, the column, the tablet count and the limit.</p>
+<h2>What type of PR is this:</h2>
+<ul>
+<li>[x] BugFix</li>
+<li>[ ] Feature</li>
+<li>[ ] Enhancement</li>
+</ul>
+<p>状态：本日已合并；除下列明确发布证据外，未确认已进入发布版。</p>
+<p><a href="https://github.com/StarRocks/starrocks/pull/88918" rel="noreferrer">本日合并 PR #88918｜回移／维护分支 / branch-4.0｜2026-12-31T01:12:01Z</a></p>
+<p><a href="https://github.com/StarRocks/starrocks/pull/88917" rel="noreferrer">本日合并 PR #88917｜回移／维护分支 / branch-4.1｜2026-12-31T01:20:39Z</a></p>
+<p><a href="https://github.com/StarRocks/starrocks/pull/88544" rel="noreferrer">关联原始 PR #88544（历史合并 2026-12-30T06:07:29Z，不是本日新功能）</a></p>
+<p class="pr-title" id="digest-pr-starrocks-89046"><a href="https://github.com/StarRocks/starrocks/pull/89046" rel="noreferrer">PR #89046｜主线 / main</a></p>
+<p>哈希连接分区合并时改为逐列复制构建侧数据，每复制完一列即释放对应源列，避免整个构建侧同时保留两份，从而降低合并过程中的峰值内存。</p>
+<p>重要性与适用范围：主要面向需要合并构建侧数据的大型连接，降低复制阶段的内存压力；本次改动仅节省内存，来源中的查询耗时改善来自其他关联优化，不应归因于此。</p>
+<p>官方原文证据（保留基准及适用条件）：<br />
+Copy one column at a time, and free each source column once it is copied. Then only one column is held twice, not the whole build side.</p>
+<p>Together with #88564 and #88566, this PR cuts the peak memory of the larger joins by almost half. Each column includes the PRs to its left:</p>
+<div class="table-scroll" role="region" aria-label="数据表格" tabindex="0"><table>
+<thead>
+<tr>
+<th>Self-join</th>
+<th></th>
+<th>Before all three</th>
+<th>#88564</th>
+<th>#88566</th>
+<th>This PR</th>
+<th>Total change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Four integer columns, 60M build rows</td>
+<td>Peak memory</td>
+<td>4.6 GB</td>
+<td>3.7 GB</td>
+<td>4.0 GB</td>
+<td><strong>3.1 GB</strong></td>
+<td><strong>-32%</strong></td>
+</tr>
+<tr>
+<td></td>
+<td>Query time</td>
+<td>0.48 s</td>
+<td>0.50 s</td>
+<td>0.39 s</td>
+<td>0.40 s</td>
+<td>-16%</td>
+</tr>
+<tr>
+<td>Four integer columns, 70M build rows</td>
+<td>Peak memory</td>
+<td>7.3 GB</td>
+<td>6.6 GB</td>
+<td>5.0 GB</td>
+<td><strong>3.9 GB</strong></td>
+<td><strong>-47%</strong></td>
+</tr>
+<tr>
+<td></td>
+<td>Query time</td>
+<td>0.65 s</td>
+<td>0.69 s</td>
+<td>0.48 s</td>
+<td>0.48 s</td>
+<td>-25%</td>
+</tr>
+<tr>
+<td>One string column, 80M build rows</td>
+<td>Peak memory</td>
+<td>13.6 GB</td>
+<td>9.4 GB</td>
+<td>7.9 GB</td>
+<td><strong>7.1 GB</strong></td>
+<td><strong>-48%</strong></td>
+</tr>
+<tr>
+<td></td>
+<td>Query time</td>
+<td>1.23 s</td>
+<td>1.32 s</td>
+<td>0.97 s</td>
+<td>0.98 s</td>
+<td>-20%</td>
+</tr>
+<tr>
+<td>Merge during the build, 80M build rows</td>
+<td>Peak memory</td>
+<td>5.5 GB</td>
+<td>4.3 GB</td>
+<td>4.6 GB</td>
+<td>4.6 GB</td>
+<td>-15%</td>
+</tr>
+<tr>
+<td></td>
+<td>Query time</td>
+<td>6.3 s</td>
+<td>6.2 s</td>
+<td>5.7 s</td>
+<td>5.7 s</td>
+<td>-10%</td>
+</tr>
+</tbody>
+</table></div>
+<p>The numbers are <code>QueryPeakMemoryUsagePerNode</code> and <code>QueryExecutionWallTime</code>: medians of 10 runs, or 6 runs for the merge during the build. The queries are step 2 (with <code>b.k &lt;= 70000000</code> for 70M rows), step 3 and step 4 below. The shorter query times come from #88566; this PR only saves memory. At 60M rows, #88566 alone raised the peak a little, and this PR more than makes up for it.</p>
+<p>状态：本日已合并；除下列明确发布证据外，未确认已进入发布版。</p>
+<p><a href="https://github.com/StarRocks/starrocks/pull/89046" rel="noreferrer">本日合并 PR #89046｜主线 / main｜2026-12-31T01:24:50Z</a></p>
+<p class="pr-title" id="digest-pr-starrocks-87964"><a href="https://github.com/StarRocks/starrocks/pull/87964" rel="noreferrer">PR #87964｜主线 / main</a></p>
+<p>调整LDAP组提供者初始化逻辑，在FE检查点线程中不再调度周期刷新任务，避免临时元数据副本遗留后台刷新，同时保留用于写入检查点镜像的组提供者。</p>
+<p>重要性与适用范围：适用于配置LDAP组提供者且执行检查点的FE，可避免刷新任务随检查点持续累积，减少重复LDAP查询及各任务持有的用户组缓存开销，改善长期运行时的资源占用。</p>
+<p>官方原文证据（保留基准及适用条件）：</p>
+<ul>
+<li><code>LDAPGroupProvider.init()</code> registers the periodic refresh with <code>SCHEDULER</code>, which is static and shared by the whole FE. <code>GlobalStateMgr.destroyCheckpoint()</code> does not destroy the providers of the copy, so their refreshes keep running after the copy is gone. Each leaked provider also keeps its own user-to-group cache in memory.</li>
+</ul>
+<p>The leak is on whichever FE runs the checkpoint. With the default <code>checkpoint_only_on_leader = false</code>, <code>CheckpointController</code> prefers a non-leader FE, which fits #77203 seeing it on a follower or observer. That issue also lists image reload as a second path, but <code>GlobalStateMgr.loadImage()</code> is called only at FE startup and by the checkpoint.</p>
+<h2>What I'm doing:</h2>
+<p><code>LDAPGroupProvider.init()</code> returns without scheduling the refresh when it runs on the checkpoint thread. <code>RangerAccessController</code> already skips its policy refresher the same way.</p>
+<p>The provider itself stays in the copy, because the next image is written from it. Cancelling the refresh in <code>destroyCheckpoint()</code> would not be enough: the first run starts immediately, so every checkpoint would still send a query to the LDAP server.</p>
+<p>Fixes #77203</p>
+<p><strong>Tests</strong></p>
+<p><code>LDAPGroupProviderCheckpointTest</code> is new:</p>
+<p>状态：本日已合并；除下列明确发布证据外，未确认已进入发布版。</p>
+<p><a href="https://github.com/StarRocks/starrocks/pull/87964" rel="noreferrer">本日合并 PR #87964｜主线 / main｜2026-12-31T01:30:19Z</a></p>
+<p><a href="https://github.com/StarRocks/starrocks/pull/89081" rel="noreferrer">本日合并 PR #89081｜回移／维护分支 / branch-4.1｜2026-12-31T02:03:44Z</a></p>
+<p><a href="https://github.com/StarRocks/starrocks/pull/89082" rel="noreferrer">本日合并 PR #89082｜回移／维护分支 / branch-4.2｜2026-12-31T02:08:45Z</a></p>
+<p><a href="https://github.com/StarRocks/starrocks/pull/89083" rel="noreferrer">本日合并 PR #89083｜回移／维护分支 / branch-4.0｜2026-12-31T02:23:16Z</a></p>
+<p class="pr-title" id="digest-pr-starrocks-89014"><a href="https://github.com/StarRocks/starrocks/pull/89014" rel="noreferrer">PR #89014｜主线 / main</a></p>
+<p>移除存算分离表部分更新发布路径中的冗余冲突解析，以及仅用于跨发布保留状态的维护逻辑，避免重复索引查找。</p>
+<p>重要性与适用范围：优化直接作用于部分更新批量发布的运行时路径，减少每个数据段的索引查询开销；适用于存算分离部分更新负载，实际性能收益尚未测量。</p>
+<p>官方原文证据（保留基准及适用条件）：<br />
+In that BE UT run without the change, the check ran to its end 28 times in the shared-data tests, and each time it logged <code>#conflict-row:0</code>.</p>
+<h2>What I'm doing:</h2>
+<ul>
+<li>Remove <code>_resolve_conflict</code>, <code>_resolve_conflict_partial_update</code>, <code>_resolve_conflict_auto_increment</code> and the <code>need_resolve_conflict</code> parameter.</li>
+<li>Remove what only served a state kept across publishes: <code>_base_versions</code>, <code>_schema_version</code>, <code>_reset()</code> and the reload in <code>init()</code>.</li>
+<li>Add <code>test_batch_cross_publish_ignores_pruned_sibling_rows</code> for the split case above. The existing <code>test_resolve_conflict*</code> cases check the result through publish and are unchanged.</li>
+</ul>
+<p>A batch publish of partial updates now does one index lookup per segment instead of two. I have not measured the gain.</p>
+<p>状态：本日已合并；除下列明确发布证据外，未确认已进入发布版。</p>
+<p><a href="https://github.com/StarRocks/starrocks/pull/89014" rel="noreferrer">本日合并 PR #89014｜主线 / main｜2026-12-31T01:53:15Z</a></p>
+<p><a href="https://github.com/StarRocks/starrocks/pull/89097" rel="noreferrer">本日合并 PR #89097｜回移／维护分支 / branch-4.2｜2026-12-31T03:59:40Z</a></p>
+<p><a href="https://github.com/StarRocks/starrocks/pull/89077" rel="noreferrer">本日合并 PR #89077｜主线 / main｜2026-12-31T05:50:12Z</a></p>
+<p class="pr-title" id="digest-pr-starrocks-89090"><a href="https://github.com/StarRocks/starrocks/pull/89090" rel="noreferrer">PR #89090｜回移／维护分支 / branch-4.1-cc</a></p>
+<p>将外部表统计收集的单分区任务改为在同一查询内按列组建立独立CTE扫描分支，通过UNION ALL汇总，并按收集并行度配置分支宽度与流水线并行度，替代列组任务串行执行。</p>
+<p>重要性与适用范围：优化适用于未启用扫描上限的Iceberg单分区统计收集，可提高列扫描并发度；仍保持每分区一个查询，多分区批量任务、文件采样及其他连接器保留原路径。</p>
+<p>官方原文证据（保留基准及适用条件）：<br />
+tus.<br />
+2. Column branch split for 4.1's CTE path: 4.1 creates one <code>CollectTask</code> per <code>(partition, column group)</code> with <code>columnsPerScan = max(2, parallelism)</code> and <code>buildPartitionCTESQL</code> emits one <code>WITH base_cte_table AS (...)</code> query per group, then runs tasks serially. Change single-partition collection to one <code>CollectTask</code> per partition with one top-level <code>WITH</code> containing one CTE scan per column group (each CTE projects only its group's columns), and an outer <code>UNION ALL</code> over those CTEs. Do not emit multiple <code>WITH</code> clauses per statement. Use the same <code>width = max(C, ceil(column_count / statistic_collect_parallel))</code>, add <code>connector_table_analyze_columns_per_branch</code> (default 0) and <code>connector_table_analyze_branch_pipeline_dop_limit</code> (default 4), and use <code>pipeline_dop = min(branch_pipeline_dop_limit, max(1, P / branchCount))</code> for split tasks. Raise the collection job's effective <code>cbo_cte_max_limit</code> to at least <code>P+1</code> (restore in finally) so branch CTEs are not inlined into one scan per column. Keep one query per partition (no cross-partition packing) and preserve the existing single-group SQL when P=1 or only one branch is produced.<br />
+3. Keep unsupported paths on the existing single-scan shape: only split single-partition Iceberg scans with no active scan caps; keep multi-partition/batched tasks, file-unit sampling, Paimon and other connectors on the existing path.</p>
+<p>状态：本日已合并；除下列明确发布证据外，未确认已进入发布版。</p>
+<p><a href="https://github.com/StarRocks/starrocks/pull/89090" rel="noreferrer">本日合并 PR #89090｜回移／维护分支 / branch-4.1-cc｜2026-12-31T01:54:11Z</a></p>
+<p class="pr-title" id="digest-pr-starrocks-89038"><a href="https://github.com/StarRocks/starrocks/pull/89038" rel="noreferrer">PR #89038｜主线 / main</a></p>
+<p>针对分区 Iceberg V2 表的 UPDATE 和 MERGE INTO，将分区键与源文件分段生成的盐值共同用于数据重分布，使少量分区的写入分散至各节点更多写入驱动。</p>
+<p>重要性与适用范围：适用于修改分区过少、原有写入驱动大量空闲的场景，可缓解少数繁忙驱动限制执行速度的问题；规划器按行数、源文件数及打开文件数量限制拆分，分段长度需权衡并行度与文件数量。</p>
+<p>官方原文证据（保留基准及适用条件）：</p>
+<h2>Why I'm doing:</h2>
+<p>UPDATE and MERGE INTO on a partitioned Iceberg V2 table shuffle the rows by partition. One driver, or one per node for a transform such as <code>truncate</code> or <code>day</code>, writes a partition. A statement that changes one or a few partitions leaves most drivers idle, and the few busy ones decide how long it takes.</p>
+<h2>What I'm doing:</h2>
+<p>Spread the partitions of such a statement over the sink drivers of all nodes.</p>
+<p><strong>Shuffle.</strong> The rows are shuffled by partition plus a salt. The salt is computed from the source data file and from the segment of the file (<code>_pos DIV segment rows</code>) that the row is in. All rows of a segment reach one driver, which writes one data file per partition and one delete file per source file it has rows of. So the length of a segment trades speed for the number of files.</p>
+<p><strong>When it is used.</strong> <code>iceberg_row_delta_salt_buckets</code> gets the value 0, the new default, which lets the planner decide for a V2 table. 1 turns it off and a higher value fixes the salt buckets.</p>
+<ul>
+<li>The planner spreads a statement only if it changes too few partitions to keep the drivers busy. It limits the salt by the rows, by the source files, and by the files a driver would have open.</li>
+</ul>
+<p>状态：本日已合并；除下列明确发布证据外，未确认已进入发布版。</p>
+<p><a href="https://github.com/StarRocks/starrocks/pull/89038" rel="noreferrer">本日合并 PR #89038｜主线 / main｜2026-12-31T02:00:31Z</a></p>
+<p><a href="https://github.com/StarRocks/starrocks/pull/89094" rel="noreferrer">本日合并 PR #89094｜回移／维护分支 / branch-4.2｜2026-12-31T04:02:27Z</a></p>
+<p class="pr-title" id="digest-pr-starrocks-88900"><a href="https://github.com/StarRocks/starrocks/pull/88900" rel="noreferrer">PR #88900｜主线 / main</a></p>
+<p>调整结构体谓词列按行号读取的运行时路径，仅读取谓词需要的子字段，其余保留占位符，延迟到所有谓词过滤完成后再读取，减少未通过过滤行的子字段读取。</p>
+<p>重要性与适用范围：适用于结构体子字段参与谓词求值且采用按行号延迟物化的查询，可避免为最终被过滤的行读取无关子字段；普通按行号读取路径仍读取全部子字段，未提供量化性能数据。</p>
+<p>官方原文证据（保留基准及适用条件）：<br />
+This path is used since #77891. Before it, the same query failed with &quot;col size not equal to ordinal col size&quot;.</p>
+<h2>What I'm doing:</h2>
+<p>Read a predicate column by rowid the same way <code>next_batch()</code> does with the predicate path: read only the subfields that the predicate needs, and leave a placeholder of the right size in the others. <code>_finish_late_materialization()</code> already replaces the placeholders through <code>fetch_subfield_by_rowid()</code>, so the other subfields are now read only for the rows that pass all the predicates. Before, they were read for every row that reached this predicate.</p>
+<p>This is a new <code>fetch_values_by_rowid()</code> overload that takes the path. Only <code>FillSubfieldIterator::fetch_values_by_rowid_for_predicate_evaluate()</code> calls it, and the plain <code>fetch_values_by_rowid()</code> still reads every subfield.</p>
+<p>Tests:</p>
+<p>状态：本日已合并；除下列明确发布证据外，未确认已进入发布版。</p>
+<p><a href="https://github.com/StarRocks/starrocks/pull/88900" rel="noreferrer">本日合并 PR #88900｜主线 / main｜2026-12-31T02:59:28Z</a></p>
+<p><a href="https://github.com/StarRocks/starrocks/pull/89113" rel="noreferrer">本日合并 PR #89113｜回移／维护分支 / branch-4.1｜2026-12-31T03:39:19Z</a></p>
+<p><a href="https://github.com/StarRocks/starrocks/pull/89114" rel="noreferrer">本日合并 PR #89114｜回移／维护分支 / branch-4.2｜2026-12-31T03:39:42Z</a></p>
+<p class="pr-title" id="digest-pr-starrocks-89140"><a href="https://github.com/StarRocks/starrocks/pull/89140" rel="noreferrer">PR #89140｜回移／维护分支 / branch-4.1-cc</a></p>
+<p>将 S3A 输入流默认设为 classic，通过统一 Hadoop 配置重写覆盖 FE 与 CN 读取路径，避免 analytics 流持续保留已读对象相关状态造成堆内存累积，并保留用户显式配置。</p>
+<p>重要性与适用范围：适用于经 Hadoop S3A 读取外部目录的 FE 及 CN JNI 读取器，尤其是持续读取大量不同对象的场景，可缓解对象状态长期滞留导致的堆内存压力和频繁 Full GC。</p>
+<p>官方原文证据（保留基准及适用条件）：</p>
+<ul>
+<li><strong>FE</strong>: external catalog reads (Delta / Hive / Hudi / Paimon / Iceberg via Hadoop FS), especially query-triggered statistics collection on the leader. A production leader (, customer ticket ) reached 313,963 retained <code>InputStreamStatistics</code> + AAL <code>Blob</code>/<code>BlockStore</code> objects and 102.5M <code>ConcurrentHashMap$Node</code> (~7.3 GB of a 10.99 GB heap) → back-to-back Full GC; followers had 18k.</li>
+<li><strong>CN</strong>: JNI readers (hive / hudi / paimon / iceberg-metadata) load <code>hadoop-aws</code> 3.4.3 from <code>lib/hadoop/common</code>, so they are on the same default.</li>
+</ul>
+<p>Every enterprise line ships hadoop 3.4.3 (main, 26.3, 26.2, 4.1, 4.0, 3.5 since 3.5.14-ee via the backport of StarRocks/starrocks#69503) and nothing overrode the stream type. Flink kept <code>classic</code> as its default when it moved to 3.4.3 (FLINK-30975); we do the same rather than wait for an AAL release.</p>
+<h2>What I'm doing:</h2>
+<p><code>HadoopExt.rewriteConfiguration</code> now does <code>conf.setIfUnset(&quot;fs.s3a.input.stream.type&quot;, &quot;classic&quot;)</code>; <code>HadoopExtEPack.rewriteConfiguration</code> calls it after loading <code>hadoop.config.resources</code>.</p>
+<p>Why this one place covers both FE and CN:</p>
+<ul>
+<li>FE: <code>CloudConfiguration.applyToConfiguration</code> calls <code>rewriteConfiguration</code> for every catalog/storage <code>CloudConfiguration</code>.</li>
+</ul>
+<p>状态：本日已合并；除下列明确发布证据外，未确认已进入发布版。</p>
+<p><a href="https://github.com/StarRocks/starrocks/pull/89140" rel="noreferrer">本日合并 PR #89140｜回移／维护分支 / branch-4.1-cc｜2026-12-31T04:31:19Z</a></p>
+<p class="pr-title" id="digest-pr-starrocks-89126"><a href="https://github.com/StarRocks/starrocks/pull/89126" rel="noreferrer">PR #89126｜主线 / main</a></p>
+<p>为delete_tablet、vacuum和vacuum_full增加进程退出检查，在远程元数据及事务日志读取间及时取消任务；FE保留尚未完成数据删除的分片并重试，删除元数据开始后不再中断delete_tablet。</p>
+<p>重要性与适用范围：优化共享数据模式下CN优雅退出时等待后台清理任务的运行时路径，适用于缩容、升级及分区版本较多的场景；配套重试机制避免取消删除后遗留无人追踪的文件，不代表查询性能提升。</p>
+<p>官方原文证据（保留基准及适用条件）：</p>
+<h2>What I'm doing:</h2>
+<p>BE:</p>
+<ul>
+<li><code>delete_tablet</code>, <code>vacuum</code> and <code>vacuum_full</code> check between the reads of remote metadata and txn logs whether the process is exiting. If it is, they stop and return <code>CANCELLED</code>.</li>
+<li><code>delete_tablet</code> does not check any more once it starts to delete metadata, so an interrupted request can simply be sent again.</li>
+<li><code>vacuum</code> checks at the places that already check the RPC deadline, so it stops in the same states as after a timeout. The commit of an incremental round now also checks once for each tablet.</li>
+</ul>
+<p>FE:</p>
+<ul>
+<li><code>StarMgrMetaSyncer</code> keeps the shards of an existing table in StarMgr until their data is deleted, and tries them again in the next round (<code>star_mgr_meta_sync_interval_sec</code>, 600 s by default). The shards of dropped tables and partitions are already handled this way.</li>
+<li>With <code>meta_sync_force_delete_shard_meta = true</code> the shards are still deleted even if the data is not, as before.</li>
+</ul>
+<p>After an interrupted task, the FE sends <code>delete_tablet</code> again in the next round of the syncer, vacuums the partition again in a later round, and runs <code>vacuum_full</code> again after its usual interval.</p>
+<p>状态：本日已合并；除下列明确发布证据外，未确认已进入发布版。</p>
+<p><a href="https://github.com/StarRocks/starrocks/pull/89126" rel="noreferrer">本日合并 PR #89126｜主线 / main｜2026-12-31T04:58:47Z</a></p>
+<p><a href="https://github.com/StarRocks/starrocks/pull/89154" rel="noreferrer">本日合并 PR #89154｜回移／维护分支 / branch-4.2｜2026-12-31T05:50:46Z</a></p>
+<p class="pr-title" id="digest-pr-starrocks-89148"><a href="https://github.com/StarRocks/starrocks/pull/89148" rel="noreferrer">PR #89148｜主线 / main</a></p>
+<p>为 LogicalRawValuesOperator 补充构建器，修复大 IN 谓词转为连接后计划克隆失败、跳过视图物化视图改写的问题，使适用查询改用物化视图而非扫描基表；克隆时共享不可变常量列表。</p>
+<p>重要性与适用范围：适用于包含大 IN 谓词、且可通过视图改写命中物化视图的查询。改动恢复原本被异常跳过的优化路径，验证中执行计划由扫描基表转为扫描物化视图，结果保持一致，但未提供耗时收益数据。</p>
+<p>官方原文证据（保留基准及适用条件）：<br />
+SET large_in_predicate_threshold = 2;<br />
+SELECT k, v FROM v WHERE k IN (1, 2, 3);   -- does not use mv</p>
+<pre><code>
+The cause:
+
+1. `LargeInPredicateToJoinRule` rewrites a large `IN` to a join with a `LogicalRawValuesOperator`.
+2. `QueryOptimizer.viewBasedMvRuleRewrite` clones the plan that keeps the views before it rewrites it. `MvUtils.cloneExpression` needs a builder for every operator, and `LogicalRawValuesOperator` has none, so it throws `not implement builder: LOGICAL_RAW_VALUES`.
+3. The exception is caught and only written to the MV rewrite trace, and the view-based rewrite is skipped.
+
+## What I'm doing:
+
+Add a builder to `LogicalRawValuesOperator`, as `LogicalValuesOperator` already has. The constants are shared between copies, because the list can be very long and is never modified.
+
+This is also needed by #85317, which clones the plans of the views that are inlined back.
+
+Tests: `ViewBasedMvRewriteLargeInTest` checks that the query above uses the MV with an ordinary and with a large `IN`, and that a clone of the operator keeps its values and limit.
+
+The problem was reproduced on a build of main without this fix: the plan scans `t` and `RAW_VALUES` instead of `mv`. On a build with this fix, the same query scans `mv` and returns the same rows. The operator has no builder on 4.2, 4.1 and 4.0 either, but those branches have not been tested.
+
+
+
+状态：本日已合并；除下列明确发布证据外，未确认已进入发布版。
+
+</code></pre>
+<p><a href="https://github.com/StarRocks/starrocks/pull/89148" rel="noreferrer">本日合并 PR #89148｜主线 / main｜2026-12-31T06:31:05Z</a></p>
+<p><a href="https://github.com/StarRocks/starrocks/pull/89167" rel="noreferrer">本日合并 PR #89167｜回移／维护分支 / branch-4.1｜2026-12-31T08:20:56Z</a></p>
+<p><a href="https://github.com/StarRocks/starrocks/pull/89168" rel="noreferrer">本日合并 PR #89168｜回移／维护分支 / branch-4.0｜2026-12-31T08:31:26Z</a></p>
+<p><a href="https://github.com/StarRocks/starrocks/pull/89169" rel="noreferrer">本日合并 PR #89169｜回移／维护分支 / branch-4.2｜2026-12-31T08:40:53Z</a></p>
+<p class="pr-title" id="digest-pr-starrocks-88127"><a href="https://github.com/StarRocks/starrocks/pull/88127" rel="noreferrer">PR #88127｜主线 / main</a></p>
+<p>优化连接键哈希计算：16字节定长键及长度至少8字节的Slice键改用64位CRC32C处理路径，短Slice仍使用原有32位路径，避免额外混合计算开销。</p>
+<p>重要性与适用范围：直接优化哈希连接的运行时键哈希路径，适用于INT128、DECIMAL128、16字节组合键及较长字符串键，利用现代x86_64和ARM64处理器的硬件CRC32C指令吞吐能力。</p>
+<p>官方原文证据（保留基准及适用条件）：</p>
+<h2>Why I'm doing:</h2>
+<p>In <code>be/src/exec/join/join_hash_map_helper.h</code>, <code>JoinKeyHash</code> currently falls back to 32-bit <code>crc_hash_32</code> for both 16-byte fixed-length keys (<code>INT128</code>, <code>DECIMAL128</code>, and 16-byte composite join keys) and variable-length <code>Slice</code> keys of any length. Processing 32 bits per CRC instruction leaves half of the hardware CRC32C throughput unused on modern x86_64 (SSE4.2 <code>_mm_crc32_u64</code>) and ARM64 (<code>__crc32cd</code>) processors.</p>
+<h2>What I'm doing:</h2>
+<ul>
+<li><strong><code>be/src/exec/join/join_hash_map_helper.h</code> (zero raw intrinsics):</strong>
+<ul>
+<li>Added <code>JoinKeyHash&lt;T, 16&gt;</code> delegating to <code>crc_hash_64(&amp;value, static_cast&lt;int32_t&gt;(sizeof(T)), CRC_SEED)</code> from <code>base/hash/hash.h</code> (which unrolls compile-time 16-byte inputs into two 64-bit hardware CRC32C instructions + <code>phmap_mix&lt;8&gt;()</code>).</li>
+<li>Updated <code>JoinKeyHash&lt;Slice&gt;</code> to keep <code>crc_hash_32</code> for short slices (<code>slice.size &lt; 8</code>, avoiding the extra <code>phmap_mix&lt;8&gt;()</code> over <code>crc_hash_32</code> and allowing compiler loop unrolling) and delegate <code>slice.size &gt;= 8</code> to <code>crc_hash_64</code>.</li>
+</ul>
+</li>
+<li><strong>Unit tests (<code>be/test/exec/join_hash_key_hash_test.cpp</code>, registered in <code>JOIN_CORE_TEST_FILES</code>):</strong></li>
+</ul>
+<p>状态：本日已合并；除下列明确发布证据外，未确认已进入发布版。</p>
+<p><a href="https://github.com/StarRocks/starrocks/pull/88127" rel="noreferrer">本日合并 PR #88127｜主线 / main｜2026-12-31T08:34:44Z</a></p>
+<p><a href="https://github.com/StarRocks/starrocks/pull/89192" rel="noreferrer">本日合并 PR #89192｜回移／维护分支 / branch-4.2｜2026-12-31T11:26:18Z</a></p>
+<p class="pr-title" id="digest-pr-starrocks-89121"><a href="https://github.com/StarRocks/starrocks/pull/89121" rel="noreferrer">PR #89121｜主线 / main</a></p>
+<p>优化规划器收集策略依赖表锁的遍历：每条语句仅查询一次各表策略，并按策略重写继承状态对视图体去重；Ranger请求日志仅在启用DEBUG时执行字符串转换。</p>
+<p>重要性与适用范围：适用于重复引用视图、涉及Ranger行过滤或列掩码策略的外部表查询，可减少规划阶段的重复遍历和策略请求；锁集合不变，分析器仍逐引用应用并审计策略。</p>
+<p>官方原文证据（保留基准及适用条件）：<br />
+2. At every external table it reached, it looked up the table's policies again: one Ranger request for the row filter and one per visible column for masking.</p>
+<p>On main a reference usually has its own parsed body, so the walk is already linear in the references, but it still looks the policies up at every reference, and falls back to all bodies when a reference has none.</p>
+<h2>What I'm doing:</h2>
+<ul>
+<li>Look up each table's policies once per statement, and walk each view body once for each value of &quot;inherits the policy rewrite&quot;. What a table's policies read does not depend on which reference reached the table, and the lock set is a set. Bodies are tracked by identity, not by view: the pre-pass resolves external tables only 16 views deep, so the body of a reference past that depth has its external tables unresolved while a shallower reference to the same view has them resolved, and both must be walked. The bodies the pre-pass files for a view are the same objects at every reference, so on the fallback each is still walked once.</li>
+<li>Log the Ranger access request with a placeholder, so <code>toString()</code> runs only when DEBUG is on; that call is also on the analyzer's path.</li>
+</ul>
+<p>The lock set is unchanged. The analyzer still looks up, applies and audits the policies at every reference.</p>
+<p>状态：本日已合并；除下列明确发布证据外，未确认已进入发布版。</p>
+<p><a href="https://github.com/StarRocks/starrocks/pull/89121" rel="noreferrer">本日合并 PR #89121｜主线 / main｜2026-12-31T10:03:48Z</a></p>
+<footer>基于开源项目官方公开来源生成的中文日报。合并不等同于已发布，release 回移不作为新增功能。</footer></main></div></body></html>
